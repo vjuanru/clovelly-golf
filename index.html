@@ -406,6 +406,12 @@ nav.tabs button[aria-current=true]::after{display:none}
 
 .crest{width:34px;height:34px;object-fit:contain;filter:drop-shadow(0 2px 6px #0008)}
 .ttl h1{display:flex;align-items:center;gap:10px}.ttl h1 .crest{width:38px;height:38px}
+
+.recrow2{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:8px}
+.recrow3{display:grid;grid-template-columns:56px minmax(0,.8fr) minmax(0,1.2fr);gap:8px;align-items:center}
+.recrow3 .mini{width:56px;height:56px;border-radius:50%;display:grid;place-items:center}.recrow3 .mini svg.ic{position:static;width:24px;height:24px}
+.grn{min-height:56px;font-size:16px;white-space:nowrap;padding:0 10px}.recrow3 .grn{font-size:15px}.recrow3{grid-template-columns:56px minmax(0,1fr) minmax(0,1.1fr)}
+.recrow .btn{min-height:56px}
 </style>
 </head>
 <body>
@@ -600,11 +606,12 @@ function renderPanel(){
       <div class="seg">${[["L","Left"],["C","Middle"],["R","Right"]].map(([k,n])=>`<button data-side="${k}" class="${(U.side||"C")===k?"sel":""}">${n}</button>`).join("")}</div>
       <div class="row2"><button class="btn g" data-stoprec>Cancel</button><button class="btn y" data-placeby>Place my ball</button></div>`}`;
     }else{const nL=CLUBS.filter(c=>st[c[0]].learned).length;
-      const top=`<div class="recrow"><button class="glass mini" data-mini aria-label="${U.mini?"Show the coach panel":"Minimise the panel"}" aria-expanded="${!U.mini}"><svg class="ic" viewBox="0 0 24 24"><path d="${U.mini?"M6 15l6-6 6 6":"M6 9l6 6 6-6"}"/></svg></button><button class="btn y rec1" data-record>Record shot</button></div>`;
+      const G=`<button class="btn g grn" data-green>On the green</button>`,REC=`<button class="btn y rec1" data-record>Record shot</button>`;
+      const top=U.mini?`<div class="recrow3"><button class="glass mini" data-mini aria-label="Show the coach panel" aria-expanded="false"><svg class="ic" viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg></button>${G}${REC}</div>`:`<div class="recrow2">${G}${REC}</div>`;
       html=U.mini?top:top+`<div class="tipc"><div class="tiph"><span>${IC.spark} Coach tip</span><span class="tsc">${t.played?`${vsPar(t.score-t.par)} · thru ${t.played}`:"Hole "+h}</span></div>
       <div class="upd"><i></i>${nL?`Based on your ${nL} learned club${nL>1?"s":""}`:"Starting guesses until you log a few shots"}</div>
       <p class="tipt">${rec?`Try a <b>${esc(clubName(rec.id).toLowerCase().replace(/^./,c=>c.toUpperCase()))}</b> on <b>hole ${h}</b>, ${rem} m to the pin. ${esc(rec.why)}`:""}</p><i class="ball" aria-hidden="true"></i></div>
-    <div class="row2"><button class="btn g" data-green>On the green</button><button class="btn g" data-score>Score only</button></div>`}
+    <div class="recrow"><button class="glass mini" data-mini aria-label="Minimise the panel" aria-expanded="true"><svg class="ic" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button><button class="btn g" data-score>Score only</button></div>`}
   }
   const kind=H.done?"done":U.pend?"pend":U.club?"club":U.mini?"mini":"idle",ph0=$("panel").offsetHeight;
   $("panel").innerHTML=html;document.documentElement.style.setProperty("--ph",$("panel").offsetHeight+"px");
