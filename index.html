@@ -9,27 +9,27 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Clovelly">
-<meta name="theme-color" content="#0f3d2e">
+<meta name="theme-color" content="#0B110D">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="manifest" href="manifest.json">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;
 --bg:light-dark(#ffffff,#0a1a13);--ink:light-dark(#10261c,#eaf3ec);--mut:light-dark(#5b6f63,#9db3a5);
---deep:#0f3d2e;--fw:#5fae68;--flag:#ffd23f;--red:#e5484d;--card:light-dark(#eef4ef,#12291e);--line:light-dark(#d7e3da,#24412f)}
+--deep:#0f3d2e;--fw:#5fae68;--flag:#D0F500;--red:#E23C47;--card:light-dark(#eef4ef,#12291e);--line:light-dark(#d7e3da,#24412f)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{overscroll-behavior-y:none}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Barlow,system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(70px + env(safe-area-inset-bottom))}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Urbanist,system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(70px + env(safe-area-inset-bottom))}
 button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;min-height:44px;border-radius:12px;touch-action:manipulation}
 button:focus-visible,input:focus-visible{outline:3px solid var(--flag);outline-offset:2px}
 input{font:inherit;font-size:16px;color:inherit}
-.num{font-family:"Barlow Condensed",Barlow,sans-serif;font-weight:700}
+.num{font-family:Urbanist,Urbanist,sans-serif;font-weight:700}
 header{background:var(--deep);color:#fff;padding:calc(8px + env(safe-area-inset-top)) 10px 8px;position:sticky;top:0;z-index:4}
 header .row{display:flex;align-items:center;gap:6px;max-width:640px;margin:0 auto}
 header .mid{flex:1;line-height:1.1}
-header h1{font:700 24px/1 "Barlow Condensed",sans-serif;margin:0}
+header h1{font:700 24px/1 Urbanist,sans-serif;margin:0}
 header small{color:#b9d4c3;font-size:13px}
 header .tot{text-align:right;line-height:1}
 header .tot b{font-size:26px;display:block}
@@ -53,7 +53,7 @@ nav.tabs button[aria-current=true]{color:var(--deep);background:var(--flag)}
 .hint span{background:#0f3d2ecc;color:#fff;border-radius:999px;padding:5px 12px;font-size:14px;font-weight:600}
 .ctl{display:grid;gap:8px;margin-top:10px}
 .tip{background:var(--card);border-radius:14px;padding:9px 12px;font-size:15px}
-.tip b{color:light-dark(#0f3d2e,#ffd23f)}
+.tip b{color:light-dark(#0f3d2e,#D0F500)}
 .note{font-size:14px;color:var(--mut)}
 .clubs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
 .clubs button{background:var(--card);font-weight:700;border:2px solid transparent;padding:4px 2px;line-height:1.05;min-height:52px;font-size:17px}
@@ -72,7 +72,7 @@ nav.tabs button[aria-current=true]{color:var(--deep);background:var(--flag)}
 .fine button{background:var(--card);font-size:22px;font-weight:700;min-height:50px}
 .sheetbg{position:fixed;inset:0;background:#0008;display:flex;align-items:flex-end;justify-content:center;z-index:10}
 .sheet{background:var(--bg);width:100%;max-width:560px;border-radius:22px 22px 0 0;padding:16px 14px calc(16px + env(safe-area-inset-bottom));display:grid;gap:10px;max-height:90svh;overflow:auto}
-.sheet h2{margin:0;font:700 28px/1.05 "Barlow Condensed",sans-serif}
+.sheet h2{margin:0;font:700 28px/1.05 Urbanist,sans-serif}
 .lies{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .lies button{background:var(--card);font-weight:600;text-align:left;padding:8px 12px;display:flex;align-items:center;gap:10px;min-height:54px;border:3px solid transparent}
 .lies button.guess{border-color:var(--flag)}
@@ -82,7 +82,7 @@ nav.tabs button[aria-current=true]{color:var(--deep);background:var(--flag)}
 .stepper .num{font-size:84px;line-height:1;width:110px;text-align:center}
 .chk{display:flex;gap:10px;align-items:center;min-height:44px}
 .chk input{width:22px;height:22px}
-h2.sec{font:700 30px/1.05 "Barlow Condensed",sans-serif;margin:8px 0 4px}
+h2.sec{font:700 30px/1.05 Urbanist,sans-serif;margin:8px 0 4px}
 .bars{display:grid;gap:8px;margin-top:10px}
 .bar{display:grid;grid-template-columns:40px minmax(0,1fr) 62px;align-items:center;gap:8px}
 .bar .t{position:relative;height:26px;background:var(--card);border-radius:8px}
@@ -102,7 +102,7 @@ h2.sec{font:700 30px/1.05 "Barlow Condensed",sans-serif;margin:8px 0 4px}
 .card div{padding:3px 0;background:var(--bg);border-radius:4px}
 .card .h{color:var(--mut)}
 .setup{background:var(--deep);color:#fff;border-radius:22px;padding:18px;display:grid;gap:14px;margin-top:4px}
-.setup h2{margin:0;font:700 40px/1.02 "Barlow Condensed",sans-serif}
+.setup h2{margin:0;font:700 40px/1.02 Urbanist,sans-serif}
 .tees{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .tees button{background:#ffffff1a;color:#fff;font-weight:700;border:2px solid transparent;padding:6px}
 .tees button small{display:block;font-weight:500;color:#cfe3d6;font-size:13px}
@@ -117,10 +117,10 @@ body.playing{overflow:hidden;padding-bottom:0}body.playing header{display:none}
 #pills{position:absolute;inset:0;pointer-events:none}
 #world .fake{display:none}#world.noimg .fake{display:inline}
 .credit{position:absolute;right:8px;bottom:calc(var(--ph,190px) + 4px);font-size:10px;color:#fff;opacity:.7;text-shadow:0 1px 2px #000;pointer-events:none}
-.pill{position:absolute;transform:translate(-50%,-50%);background:#1b211dee;color:#fff;border:3px solid #fff;border-radius:999px;padding:0 14px;font:700 30px/1.2 "Barlow Condensed",sans-serif}
+.pill{position:absolute;transform:translate(-50%,-50%);background:#1b211dee;color:#fff;border:3px solid #fff;border-radius:999px;padding:0 14px;font:700 30px/1.2 Urbanist,sans-serif}
 .pill.s{font-size:20px;padding:0 9px;border-width:2px}
-.pill small{display:block;font:600 11px/1.1 Barlow,sans-serif;text-align:center;margin:-3px 0 2px;opacity:.85}
-.tag{position:absolute;transform:translate(-50%,-50%);background:#1b211dcc;color:#fff;border-radius:8px;padding:0 6px;font:600 13px/1.5 Barlow,sans-serif;white-space:nowrap}
+.pill small{display:block;font:600 11px/1.1 Urbanist,sans-serif;text-align:center;margin:-3px 0 2px;opacity:.85}
+.tag{position:absolute;transform:translate(-50%,-50%);background:#1b211dcc;color:#fff;border-radius:8px;padding:0 6px;font:600 13px/1.5 Urbanist,sans-serif;white-space:nowrap}
 .glass{background:#1b211de6;color:#fff;border-radius:16px;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 .top{position:absolute;top:calc(env(safe-area-inset-top) + 10px);left:10px;right:10px;display:grid;grid-template-columns:48px minmax(0,1fr) 48px;gap:8px;align-items:start;pointer-events:none}
 .top>*{pointer-events:auto}
@@ -136,14 +136,14 @@ body.playing{overflow:hidden;padding-bottom:0}body.playing header{display:none}
 .panel{position:absolute;left:0;right:0;bottom:0;background:#141a16f2;color:#fff;border-radius:22px 22px 0 0;padding:12px 12px 10px;display:grid;gap:8px}
 .panel .btn.g{background:#ffffff1a;color:#fff}.rec1{min-height:58px;font-size:20px}
 .place{display:grid;grid-template-columns:1fr 64px;gap:6px}.place input{min-height:50px;border-radius:12px;border:2px solid #ffffff33;background:#ffffff14;color:#fff;padding:0 12px;font-weight:700;font-size:18px}.place input::placeholder{color:#ffffff88;font-weight:500}.place button{background:#ffffff1a;color:#fff;font-weight:700}
-.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:#ffffff10;border-radius:14px;padding:4px}.seg button{color:#fff;font-weight:600;min-height:42px}.seg button.sel{background:#ffd23f;color:#10261c}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:#ffffff10;border-radius:14px;padding:4px}.seg button{color:#fff;font-weight:600;min-height:42px}.seg button.sel{background:#D0F500;color:#10261c}
 .prow{display:flex;gap:12px;align-items:center}
 .who{flex:none;text-align:center;line-height:1;min-width:58px}.who b{font-size:30px;display:block}.who span{font-size:12px;opacity:.7}
-.pmain{flex:1;font-size:15px;line-height:1.3}.pmain b{color:#ffd23f}.big2{font-size:34px;color:#fff!important}.pm{opacity:.7;font-size:14px}
+.pmain{flex:1;font-size:15px;line-height:1.3}.pmain b{color:#D0F500}.big2{font-size:34px;color:#fff!important}.pm{opacity:.7;font-size:14px}
 .crow{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}.crow::-webkit-scrollbar{display:none}
 .crow button{flex:none;min-width:56px;background:#ffffff14;color:#fff;font-weight:700;border:2px solid transparent;line-height:1.05;padding:4px 6px;min-height:50px}
 .crow button small{display:block;font-weight:500;font-size:12px;opacity:.7}
-.crow button.rec{border-color:#ffd23f}.crow button.sel{background:#ffd23f;color:#10261c}
+.crow button.rec{border-color:#D0F500}.crow button.sel{background:#D0F500;color:#10261c}
 .panel .fine input{background:#ffffff14;border-color:#ffffff33;color:#fff}.panel .fine button{background:#ffffff1a;color:#fff}
 
 /* ---- showstopper ---- */
@@ -153,7 +153,7 @@ body.playing{overflow:hidden;padding-bottom:0}body.playing header{display:none}
 .vwrap,.vwrap svg{position:absolute;inset:0;width:100%;height:100%}
 .hl{cursor:pointer}.hl:hover polyline+polyline{stroke-width:6}
 .hello{position:absolute;left:0;right:0;top:0;padding:calc(env(safe-area-inset-top) + 18px) 18px 46px;background:linear-gradient(#0d241acc,#0d241a00);color:#fff;pointer-events:none}
-.hello h1{font:700 clamp(38px,10vw,56px)/1 "Barlow Condensed",sans-serif;margin:0;letter-spacing:-.01em}
+.hello h1{font:700 clamp(38px,10vw,56px)/1 Urbanist,sans-serif;margin:0;letter-spacing:-.01em}
 .hello p{margin:8px 0 0;max-width:34ch;font-size:16px;line-height:1.35;text-shadow:0 1px 3px #000a}
 .key{position:absolute;left:12px;bottom:12px;display:flex;flex-wrap:wrap;gap:6px 10px;background:#0d241acc;color:#fff;border-radius:12px;padding:6px 10px;font-size:13px}
 .key i{display:inline-block;width:14px;height:4px;border-radius:2px;margin-right:5px;vertical-align:middle}
@@ -168,10 +168,10 @@ main:not(.home) .spills{padding:0;margin:10px 0}
 .spill b{font-size:34px;line-height:1}.spill i{font-style:normal;font-size:20px}.spill span{display:block;font-size:13px;color:var(--mut)}
 .pad{padding:0 14px;max-width:640px;margin:0 auto}
 .cardx{background:var(--card);border-radius:20px;padding:14px;margin:12px 0}
-.cardx h3{margin:0;font:700 22px/1.1 "Barlow Condensed",sans-serif}
+.cardx h3{margin:0;font:700 22px/1.1 Urbanist,sans-serif}
 .take{margin:4px 0 10px;font-size:15px;line-height:1.35}.take.big{font-size:17px;font-weight:600}
-.chart{width:100%;height:auto;display:block}.chart .grid{stroke:var(--line)}.chart .ax{fill:var(--mut);font:12px Barlow}.chart .parline{stroke:#9aa7a0;stroke-dasharray:4 5}
-.chart .tline{fill:none;stroke:#2b8a52;stroke-width:2.5;stroke-linejoin:round}.chart .dot{fill:#2b8a52;stroke:var(--card);stroke-width:2}.chart .pt{cursor:pointer}.chart .pt:hover .dot{r:7}.chart .lab{fill:var(--ink);font:700 14px "Barlow Condensed"}
+.chart{width:100%;height:auto;display:block}.chart .grid{stroke:var(--line)}.chart .ax{fill:var(--mut);font:12px Urbanist}.chart .parline{stroke:#9aa7a0;stroke-dasharray:4 5}
+.chart .tline{fill:none;stroke:#2b8a52;stroke-width:2.5;stroke-linejoin:round}.chart .dot{fill:#2b8a52;stroke:var(--card);stroke-width:2}.chart .pt{cursor:pointer}.chart .pt:hover .dot{r:7}.chart .lab{fill:var(--ink);font:700 14px Urbanist}
 .mixbar{display:flex;gap:2px;height:26px;border-radius:8px;overflow:hidden}.mixbar .seg{min-height:0;border-radius:0;padding:0}
 .legend{display:flex;flex-wrap:wrap;gap:2px 12px;margin-top:8px}.legend button{min-height:36px;font-size:14px;display:flex;align-items:center;gap:6px;padding:0}.legend i{width:12px;height:12px;border-radius:3px}
 .div{display:grid;gap:3px}.drow{display:grid;grid-template-columns:26px minmax(0,1fr) 44px;align-items:center;gap:8px;min-height:30px;padding:0;border-radius:6px}.drow:hover{background:var(--line)}
@@ -182,7 +182,7 @@ main:not(.home) .spills{padding:0;margin:10px 0}
 .rrow{display:grid;grid-template-columns:56px 1fr 20px;align-items:center;gap:10px;width:100%;background:var(--card);text-align:left;padding:10px 12px;margin-top:8px;border-radius:16px}.rrow>b{font-size:36px}.rrow i{font-style:normal;color:var(--mut);font-size:22px}
 .empty{background:var(--card);border-radius:20px;padding:16px;display:grid;gap:10px}
 .backup summary{list-style:none;cursor:pointer;min-height:44px;display:flex;align-items:center}.backup summary::-webkit-details-marker{display:none}.backup[open]{display:grid;gap:8px}
-.backup textarea{width:100%;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font:14px Barlow;padding:8px}
+.backup textarea{width:100%;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font:14px Urbanist;padding:8px}
 .shead{display:flex;align-items:center;justify-content:space-between}.xbtn{width:44px;height:44px;border-radius:50%;background:var(--card);font-size:18px}
 .minibox{position:relative;background:#143A2B;border-radius:16px;overflow:hidden}.mini{display:block;width:100%;height:min(46svh,380px)}
 .minitag{position:absolute;left:8px;bottom:8px;background:#0d241acc;color:#fff;border-radius:10px;padding:3px 8px;font-size:13px}
@@ -191,24 +191,169 @@ main:not(.home) .spills{padding:0;margin:10px 0}
 .holes18 .u b{color:#C23B5E}.holes18 .o b{color:#2B5DA8}
 .story{position:fixed;inset:0;z-index:20;background:radial-gradient(120% 80% at 50% 0%,#1f5a40,#0d241a 70%);color:#fff;display:flex;flex-direction:column}
 .stop{display:flex;align-items:center;gap:10px;padding:calc(env(safe-area-inset-top) + 10px) 12px 0}.stop .xbtn{background:#ffffff1f;color:#fff}
-.dots{flex:1;display:flex;gap:4px}.dots i{flex:1;height:3px;border-radius:2px;background:#ffffff40}.dots i.on{background:#ffd23f}
+.dots{flex:1;display:flex;gap:4px}.dots i{flex:1;height:3px;border-radius:2px;background:#ffffff40}.dots i.on{background:#D0F500}
 .slides{flex:1;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.slides::-webkit-scrollbar{display:none}
 .slide{flex:0 0 100%;scroll-snap-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;gap:10px}
-.slide p{max-width:30ch;font-size:18px;margin:0;opacity:.9}.kick{font-size:16px;color:#ffd23f;font-weight:600}
+.slide p{max-width:30ch;font-size:18px;margin:0;opacity:.9}.kick{font-size:16px;color:#D0F500;font-weight:600}
 .huge{font-size:clamp(110px,34vw,170px);line-height:.9}.wreath{width:220px;margin-bottom:-40px}
 .rings{display:flex;gap:18px}.ring{position:relative;width:130px;text-align:center}.ring svg{width:130px;height:130px;transform:rotate(-90deg)}
-.rbg{fill:none;stroke:#ffffff26;stroke-width:9}.rfg{fill:none;stroke:#ffd23f;stroke-width:9;stroke-linecap:round}
+.rbg{fill:none;stroke:#ffffff26;stroke-width:9}.rfg{fill:none;stroke:#D0F500;stroke-width:9;stroke-linecap:round}
 .ring b{position:absolute;left:0;right:0;top:44px;font-size:34px}.ring span{display:block;font-size:14px;opacity:.85}
 @media(prefers-reduced-motion:no-preference){.rfg{animation:draw 1s ease-out}@keyframes draw{from{stroke-dashoffset:var(--c)}}}
 .snav{display:flex;justify-content:space-between;padding:0 12px calc(env(safe-area-inset-bottom) + 14px)}.snav button{width:52px;height:52px;border-radius:50%;background:#ffffff1f;color:#fff;font-size:26px}
 .burst{position:fixed;inset:0;z-index:30;pointer-events:none}
-.toast{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 74px);transform:translateX(-50%);z-index:31;background:#143A2B;color:#fff;border:2px solid #ffd23f;border-radius:999px;padding:8px 18px;font-weight:700;box-shadow:0 8px 30px #0006;transition:opacity .4s,transform .4s;white-space:nowrap}
+.toast{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 74px);transform:translateX(-50%);z-index:31;background:#143A2B;color:#fff;border:2px solid #D0F500;border-radius:999px;padding:8px 18px;font-weight:700;box-shadow:0 8px 30px #0006;transition:opacity .4s,transform .4s;white-space:nowrap}
 .toast.out{opacity:0;transform:translate(-50%,-10px)}
 @media(prefers-reduced-motion:no-preference){.toast{animation:pop .3s cubic-bezier(.2,1.4,.4,1)}@keyframes pop{from{transform:translate(-50%,-14px) scale(.9);opacity:0}}
 .sheet{animation:spring .34s cubic-bezier(.2,1.25,.35,1)}@keyframes spring{from{transform:translateY(60px);opacity:.3}}}
 body:not(.playing) header{display:none}
 @media(min-width:600px){.stats{grid-template-columns:repeat(4,minmax(0,1fr))}.clubs{grid-template-columns:repeat(7,minmax(0,1fr))}}
 @media(prefers-reduced-motion:no-preference){.sheet{animation:up .18s ease-out}@keyframes up{from{transform:translateY(30px);opacity:.4}}}
+
+/* ===== GOLF-X style: lime + dark glass over the valley ===== */
+:root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark;--bg:#0B110D;--ink:#fff;--mut:#ffffff99;--card:#ffffff0d;--line:#ffffff17;--deep:#1a221c;--flag:#D0F500;--lime:#D0F500;--red:#E23C47;--amber:#F5B914;--glass:#141c16b8}
+body{background:#0B110D;color:#fff;font-family:Urbanist,system-ui,sans-serif;font-weight:500;letter-spacing:.005em;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:-60px;z-index:-1;background:url(course.jpg) 40% 40%/cover;filter:blur(36px) brightness(.32) saturate(1.2)}
+.num{font-family:Urbanist,sans-serif;font-weight:600;letter-spacing:-.01em}
+.ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;display:inline-block;vertical-align:-4px;flex:none}
+.glass{background:var(--glass);color:#fff;border:1px solid #ffffff1a;-webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4)}
+.chip{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 12px;border-radius:999px;font-size:13px;font-weight:600;white-space:nowrap}
+.chip.lime{background:var(--lime);color:#0d130f}.chip.dark{background:#0d130fb3;color:#fff;border:1px solid #ffffff1f}
+.chip.live{background:var(--red);color:#fff}.chip.live i{width:7px;height:7px;border-radius:50%;background:#fff}
+@media(prefers-reduced-motion:no-preference){.chip.live i{animation:blink 1.4s ease-in-out infinite}@keyframes blink{50%{opacity:.25}}}
+/* buttons */
+.btn{border-radius:999px;font-weight:700;letter-spacing:.01em;background:#ffffff14;color:#fff;transition:transform .12s}.btn:active{transform:scale(.97)}
+.btn.y{background:var(--lime);color:#0d130f;box-shadow:0 8px 28px #d0f50038}
+.btn.g,.panel .btn.g{background:#ffffff12;color:#fff;border:1px solid #ffffff1a}
+/* nav: text tabs with a lime underline */
+nav.tabs{background:#0d130fd9;-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border-top:1px solid #ffffff14;gap:0;padding:4px 8px calc(4px + env(safe-area-inset-bottom))}
+nav.tabs button{color:#ffffff80;font-weight:600;font-size:15px;position:relative;border-radius:0}
+nav.tabs button[aria-current=true]{background:none;color:#fff}
+nav.tabs button[aria-current=true]::after{content:"";position:absolute;left:50%;bottom:6px;width:22px;height:3px;border-radius:2px;background:var(--lime);transform:translateX(-50%)}
+/* play screen */
+.stage{background:#1d2a1f}
+.shade{position:absolute;left:0;right:0;top:0;height:210px;background:linear-gradient(#0b110de6,#0b110d99 45%,#0b110d00);pointer-events:none}
+.top{grid-template-columns:48px minmax(0,1fr) 48px;align-items:center}
+.ib{display:grid;place-items:center;font-size:0}.ib .ic{width:22px;height:22px}
+.topmid{display:flex;justify-content:center;gap:6px}.topmid [hidden]{display:none}
+.ttl{position:absolute;left:16px;right:16px;top:calc(env(safe-area-inset-top) + 66px);pointer-events:none;color:#fff}
+.ttl h1,.hello h1{font:600 34px/1.05 Urbanist,sans-serif;margin:0;letter-spacing:-.02em;text-shadow:0 2px 12px #0008}
+.meta{display:flex;align-items:center;gap:6px;margin-top:6px;font-size:14px;color:#ffffffcc;flex-wrap:wrap}.meta .ic{width:17px;height:17px;vertical-align:0}.meta span{margin-right:10px}
+.tools{position:absolute;right:12px;top:44%;display:grid;gap:8px;background:none;padding:0}
+.tools button{width:46px;height:46px;border-radius:50%;display:grid;place-items:center}
+.dialrow{position:absolute;left:0;right:0;bottom:calc(var(--ph,190px) + 12px);display:grid;justify-items:center;gap:8px;pointer-events:none}
+.dialrow>*{pointer-events:auto}
+.ypill{border-radius:999px;padding:5px 14px;font-size:13px;color:#ffffffb3;display:flex;gap:8px;align-items:baseline}.ypill b{color:#fff;font-size:16px;font-weight:700}
+.dial{display:flex;align-items:center;gap:4px;border-radius:999px;padding:6px}
+.dial>button{width:46px;height:46px;border-radius:50%;background:#ffffff12;border:1px solid #ffffff1a;font-size:22px;color:#fff}
+.dv{width:60px;text-align:center;line-height:1}.dv b{display:block;font-size:22px;font-weight:600}.dv span{font-size:12px;color:#ffffff99}
+.dball{width:70px;height:70px;border-radius:50%;display:grid;place-content:center;text-align:center;line-height:1;margin:-14px 0;
+ background:radial-gradient(circle,#ffffff2e 1.2px,transparent 1.8px) 0 0/7px 7px,radial-gradient(circle at 35% 30%,#3a4a3c,#151d17 70%);border:1px solid #ffffff33;box-shadow:0 0 0 4px #0d130f80,0 10px 30px #0009}
+.dball b{font-size:32px;font-weight:700}.dball span{font-size:11px;color:#ffffffaa}
+.credit{bottom:calc(var(--ph,190px) + 2px);left:0;right:0;text-align:center;font-size:9px;opacity:.55}
+.pill{background:#fff;color:#0d130f;border:0;border-radius:999px;padding:3px 11px;font:700 16px/1.2 Urbanist,sans-serif;box-shadow:0 4px 14px #0007;white-space:nowrap;display:flex;align-items:baseline;gap:3px}
+.pill::after{content:"m";font-size:12px;font-weight:600}
+.pill small{order:3;display:inline;margin:0 0 0 5px;font:600 12px Urbanist,sans-serif;color:#0d130f99}
+.pill.s{font-size:13px;padding:2px 9px}.pill.s small{font-size:11px}
+.tag{background:#0d130fcc;border:1px solid #ffffff26;border-radius:999px;padding:1px 9px;font:600 12px/1.6 Urbanist,sans-serif}.tag small{opacity:.65;margin-left:4px}
+.panel{background:#0f1611f2;-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);border:1px solid #ffffff14;border-bottom:0;border-radius:30px 30px 0 0;padding:20px 14px 12px}
+.panel::before{content:"";position:absolute;left:50%;top:8px;width:38px;height:4px;border-radius:2px;background:#ffffff38;transform:translateX(-50%)}
+.tipc{position:relative;overflow:hidden;border-radius:24px;background:linear-gradient(#ffffff0d,#ffffff05);border:1px solid #ffffff12;padding:12px 14px 40px}
+.tiph{display:flex;justify-content:space-between;align-items:center;font-size:18px;font-weight:700}.tiph .spark{width:20px;height:20px;fill:#fff;stroke:none;margin-right:4px}
+.tsc{font-size:13px;font-weight:600;color:#ffffffb3;background:#ffffff12;border-radius:999px;padding:3px 10px}
+.upd{display:flex;align-items:center;gap:6px;font-size:12px;color:#ffffff99;margin-top:2px}.upd i{width:7px;height:7px;border-radius:50%;background:var(--lime);box-shadow:0 0 8px var(--lime)}
+.tipt{margin:8px 0 0;font-size:16px;line-height:1.4;color:#ffffffcc;position:relative;z-index:1}.tipt b{color:#fff;font-weight:700}
+.ball{position:absolute;left:50%;bottom:-212px;width:250px;height:250px;margin-left:-125px;border-radius:50%;
+ background:radial-gradient(circle,#0d130f40 1.6px,transparent 2.2px) 0 0/9px 9px,radial-gradient(circle at 50% 12%,#f2ff9e,#D0F500 30%,#7e9600 68%,#2e3a00);box-shadow:0 -10px 60px 10px #d0f5004d}
+.tipc::after{content:"";position:absolute;left:-10%;right:-10%;bottom:-40px;height:80px;background:radial-gradient(ellipse at 50% 100%,#d0f50040,transparent 70%);pointer-events:none}
+.rec1{min-height:56px;font-size:18px}
+.pmain b{color:var(--lime)}.big2{color:#fff!important;font-weight:700!important}
+.who b{font-weight:700}
+.crow button,.clubs button{background:#ffffff0f;border:1px solid #ffffff17;border-radius:16px}.crow button.rec,.clubs button.rec{border-color:var(--lime)}.crow button.sel{background:var(--lime);color:#0d130f}
+.seg{border-radius:999px}.seg button{border-radius:999px}.seg button.sel{background:var(--lime);color:#0d130f}
+.place input,.panel .fine input,.fine input{border-radius:16px;background:#ffffff0f;border:1px solid #ffffff26;color:#fff}
+/* sheets */
+.sheetbg{background:#000a;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+.sheet{background:#111914f7;color:#fff;border:1px solid #ffffff14;border-bottom:0;border-radius:30px 30px 0 0;padding-top:12px;-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px)}
+.sheet::before{content:"";justify-self:center;width:38px;height:4px;border-radius:2px;background:#ffffff38;margin-bottom:2px}
+.sheet h2{font:700 28px/1.1 Urbanist,sans-serif;letter-spacing:-.02em}
+.xbtn{background:#ffffff12;color:#fff;border:1px solid #ffffff1a;display:grid;place-items:center}
+.lies button,.stepper button,.chips button,.holes18 button,.kpis div,.card div{background:#ffffff0d;border:1px solid #ffffff14;color:#fff}
+.lies button{border-radius:18px}.lies button.guess{border-color:var(--lime);background:#d0f50014}
+.chips button{border-radius:999px}.chips button.sel{background:#fff;color:#0d130f}
+.kpis div,.holes18 button{border-radius:16px}.holes18 .u b{color:#FF6B78}.holes18 .o b{color:#7FB2F0}
+.minibox{border-radius:22px;border:1px solid #ffffff14}
+.minitag{background:#0d130fcc;border-radius:999px;padding:4px 10px}
+/* home */
+#app.home{padding:0}
+.hero{height:calc(100svh - var(--navh,60px));min-height:600px;background:#141d16}
+.hero .shade{height:300px;z-index:1}
+.hbar{position:absolute;z-index:2;left:14px;right:14px;top:calc(env(safe-area-inset-top) + 10px);display:grid;grid-template-columns:48px 1fr 48px;align-items:center}
+.av{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#2c3a2f,#1a231c);border:2px solid #ffffff40;font-weight:700;font-size:18px}
+.brand{justify-self:center;display:flex;align-items:center;gap:8px;font-weight:800;font-size:20px;letter-spacing:.06em;text-transform:uppercase}
+.mark{width:24px;height:24px;border-radius:50%;background:radial-gradient(circle,#0d130f55 1px,transparent 1.5px) 0 0/5px 5px,radial-gradient(circle at 35% 30%,#f2ff9e,#D0F500 45%,#8aa600);box-shadow:0 0 12px #d0f50066}
+.hello{z-index:2;top:calc(env(safe-area-inset-top) + 66px);padding:0 16px;background:none}
+.hello h1{font-size:clamp(32px,9vw,44px)}
+.chips2{display:flex;gap:6px;margin-bottom:10px}
+.startbox{position:absolute;z-index:2;left:10px;right:10px;bottom:12px;border-radius:30px;padding:14px;gap:10px}
+.hline{margin:0 2px;font-size:15px;line-height:1.35;color:#ffffffd9}
+.key{position:static;background:none;padding:0 2px;font-size:12px;color:#ffffffb3;gap:4px 12px}
+.teeseg{background:#ffffff0d;border:1px solid #ffffff14;border-radius:999px;padding:4px}
+.teeseg button{border-radius:999px;display:grid;grid-template-columns:auto auto;column-gap:7px;justify-content:center;align-items:center;min-height:48px;color:#fff}
+.teeseg .tm{grid-row:1/3;width:12px;height:12px;border-radius:50%}.tmY{background:#F5B914}.tmW{background:#fff}.tmR{background:var(--red)}
+.teeseg b{font-size:15px;text-align:left}.teeseg small{text-align:left;font-size:12px!important;color:#ffffff8c!important;grid-column:2}
+.teeseg button.sel{background:#fff;color:#0d130f}.teeseg button.sel small{color:#0d130f99!important}
+.btn.big{min-height:54px;font-size:17px}
+/* stats */
+.pad,main{max-width:640px}
+h2.sec{font:700 34px/1.05 Urbanist,sans-serif;letter-spacing:-.02em;margin:14px 0 6px}
+h3.sh,.cardx h3{display:flex;align-items:center;gap:8px;font:700 19px/1.2 Urbanist,sans-serif;margin:16px 0 10px;color:#fff}
+.cardx h3{margin:0 0 2px}
+.cardx{background:#ffffff0a;border:1px solid #ffffff12;border-radius:26px;padding:16px;margin:12px 0;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.take{color:#ffffffbf}.note,.muted{color:#ffffff80}
+.spills{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:0 12px 16px}
+main:not(.home) .spills{padding:0;margin:0 0 6px}
+.home .spills{margin-top:14px}
+.spill{display:grid;grid-template-columns:44px 1fr;grid-template-rows:auto auto;column-gap:10px;align-items:center;background:#ffffff0a;border:1px solid #ffffff14;border-radius:22px;padding:12px;color:#fff}
+.spill em{grid-row:1/3;width:44px;height:44px;border-radius:14px;border:1px solid #ffffff26;display:grid;place-items:center}
+.spill span{font-size:13px;color:#ffffff99;line-height:1.1}.spill b{font-size:28px;line-height:1.1;font-weight:600}.spill i{font-style:normal;font-size:18px;font-weight:600;margin-left:1px}
+.spill b,.spill i{grid-column:2}.spill i{display:none}
+.chart .grid{stroke:#ffffff14}.chart .ax{fill:#ffffff80;font:12px Urbanist}.chart .parline{stroke:#ffffff55}
+.chart .tline{stroke:var(--lime);stroke-width:2.5}.chart .dot{fill:var(--lime);stroke:#0d130f}.chart .lab{fill:#fff;font:700 14px Urbanist}
+.tbars{display:flex;gap:3px;align-items:flex-end;height:120px;margin:6px 0 12px}
+.tbars button,.tbars i{flex:1;height:100%;min-height:0;padding:0;border-radius:4px;display:flex;align-items:flex-end}
+.tbars button span{width:100%;border-radius:4px;display:block}
+.tbars i{background:#ffffff12;height:70%;align-self:flex-end}
+.tleg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.tleg span{display:flex;align-items:center;gap:6px;font-size:13px;color:#ffffffa6}.tleg span i{width:9px;height:9px;border-radius:2px}.tleg b{display:block;font-size:24px;margin-top:2px}
+.mixbar{border-radius:999px;height:20px}
+.legend button{color:#ffffffbf}
+.drow:hover{background:#ffffff0a}.dtrack .mid{background:#ffffff55}
+.vbars span{background:linear-gradient(#e4ff5c,#8aa600);border-radius:8px 8px 3px 3px}.vbars b{color:#fff}.vbars small{color:#ffffff80}
+.rrow{background:#ffffff0a;border:1px solid #ffffff12;border-radius:22px;color:#fff}.rrow>b{font-weight:600}
+.empty{background:#ffffff0a;border:1px solid #ffffff12;border-radius:26px}
+.backup textarea{background:#ffffff0a;border-color:#ffffff26;color:#fff;font-family:Urbanist}
+/* clubs */
+.cchips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:10px -16px 12px;padding:0 16px}.cchips::-webkit-scrollbar{display:none}
+.cchips button{flex:none;border-radius:999px;border:1px solid #d0f50066;color:var(--lime);padding:0 14px;min-height:36px;font-weight:600;font-size:14px}
+.cchips button.sel{background:#d0f5001f;border-color:var(--lime)}
+.cgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.cgrid div{background:#ffffff0a;border:1px solid #ffffff12;border-radius:20px;padding:12px 10px}
+.cgrid span{font-size:13px;color:#ffffff99}.cgrid b{display:block;font-size:30px;line-height:1.1;margin-top:6px}.cgrid b i{font-style:normal;font-size:14px;color:#ffffff80;margin-left:3px;font-weight:600}
+.bar .t{background:#ffffff0d;border-radius:999px}.bar .f{background:linear-gradient(90deg,#8aa600,#D0F500);border-radius:999px}.bar .f.d{background:repeating-linear-gradient(45deg,#D0F500 0 5px,transparent 5px 10px);opacity:.4}
+.bar .r{background:#fff;opacity:.5;height:4px;top:11px}.bar b{color:#fff}
+/* story + toast */
+.story{background:radial-gradient(120% 70% at 50% 100%,#2c3a0f,#0b110d 70%)}
+.toast{background:#141c16;border-color:var(--lime)}
+
+.ib{position:relative}.ib .ic{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}
+.tools{top:calc(env(safe-area-inset-top) + 160px)}
+.credit{bottom:auto;top:calc(env(safe-area-inset-top) + 142px);left:auto;right:12px;text-align:right;max-width:46%}
+.tiph .spark{width:22px;height:22px;vertical-align:-5px}
+.spill{grid-template-columns:44px auto 1fr}.spill em{grid-row:1/3}.spill span{grid-column:2/4}.spill b{grid-column:2}.spill i{display:block;grid-column:3;align-self:end;margin-bottom:4px}
+
+.stage svg.ic{position:static;inset:auto;width:20px;height:20px;display:inline-block}.stage .meta svg.ic{width:17px;height:17px}.stage .tiph svg.spark{width:22px;height:22px}
+.stage .ib svg.ic{position:absolute;left:50%;top:50%;right:auto;bottom:auto;width:22px;height:22px}
+.tools button svg.ic{width:22px;height:22px}
 </style>
 </head>
 <body>
@@ -239,10 +384,14 @@ const HOLES=[
 [3,14,172,148,133,"Tight par 3. Tricky pin positions."],
 [4,2,390,379,360,"Longest par 4. Drive down the right, water by the green."],
 [4,12,280,257,243,"Straight drive, pitch to a raised green. Fairway bunkers."]];
-const OSM={"h":{"1":[[-259,-37],[-415,-143],[-559,-91]],"2":[[-481,-65],[-681,-16],[-747,18]],"3":[[-788,-29],[-974,201]],"4":[[-899,175],[-1080,330],[-1162,376]],"5":[[-1125,397],[-895,219],[-801,71]],"6":[[-773,77],[-796,225]],"7":[[-786,299],[-715,84],[-609,17]],"8":[[-586,63],[-711,209]],"9":[[-679,236],[-502,45],[-360,-20],[-296,-13]],"10":[[-208,-60],[-242,-259],[-31,-384]],"11":[[45,-376],[-19,-475],[-53,-456]],"12":[[-44,-442],[-349,-285]],"13":[[-404,-307],[-134,-449]],"14":[[-138,-479],[-419,-403]],"15":[[-355,-387],[-572,-241],[-697,-135],[-738,-85]],"16":[[-744,-144],[-841,-46]],"17":[[-763,-16],[-579,-146],[-443,-221]],"18":[[-414,-290],[-248,-62]]},"b":[[[-737,-9],[-729,-8],[-724,-13],[-730,-14],[-735,-13],[-737,-10],[-737,-9]],[[-743,-1],[-740,3],[-735,1],[-734,-3],[-738,-4],[-742,-3],[-743,-1]],[[-770,37],[-767,41],[-763,40],[-763,34],[-768,32],[-770,36],[-770,37]],[[-782,48],[-782,53],[-777,50],[-773,48],[-775,44],[-781,46],[-782,48]],[[-803,90],[-806,93],[-801,95],[-797,92],[-797,89],[-799,88],[-802,89],[-803,90]],[[-851,-58],[-850,-55],[-846,-55],[-842,-59],[-841,-63],[-842,-64],[-845,-65],[-846,-63],[-846,-60],[-847,-59],[-849,-60],[-851,-58]],[[-828,-51],[-827,-46],[-823,-46],[-821,-48],[-821,-51],[-821,-55],[-824,-55],[-827,-55],[-828,-52],[-828,-51]],[[-961,197],[-958,200],[-956,199],[-955,195],[-954,192],[-958,189],[-961,189],[-962,191],[-961,194],[-961,197]],[[-977,182],[-973,182],[-970,183],[-968,181],[-969,178],[-971,176],[-972,174],[-975,173],[-976,175],[-976,177],[-977,179],[-979,180],[-979,181],[-978,182],[-977,182]],[[-956,156],[-953,156],[-952,153],[-951,150],[-948,148],[-946,146],[-946,144],[-948,143],[-950,142],[-952,141],[-955,144],[-957,147],[-958,148],[-960,150],[-961,152],[-958,154],[-956,156],[-956,156]],[[-810,223],[-808,222],[-806,220],[-804,219],[-806,217],[-808,218],[-809,218],[-810,216],[-812,216],[-812,218],[-812,221],[-811,223],[-810,223]],[[-801,214],[-799,212],[-797,209],[-795,208],[-794,206],[-795,203],[-798,202],[-800,203],[-801,205],[-803,207],[-805,209],[-806,211],[-804,214],[-801,214]],[[-617,34],[-615,34],[-613,34],[-611,34],[-610,32],[-611,29],[-613,28],[-615,28],[-617,32],[-617,34],[-617,34]],[[-623,31],[-620,31],[-620,28],[-618,26],[-618,25],[-620,23],[-622,23],[-624,25],[-624,29],[-623,31],[-623,31]],[[-619,8],[-615,7],[-614,6],[-615,3],[-618,3],[-620,5],[-621,7],[-620,8],[-619,8]],[[-706,17],[-703,20],[-697,17],[-695,15],[-696,12],[-701,12],[-705,14],[-706,17]]],"w":[[[-739,-122],[-756,-105],[-766,-102],[-793,-81],[-790,-68],[-776,-69],[-760,-61],[-755,-53],[-736,-56],[-717,-61],[-700,-94],[-687,-111],[-694,-117],[-714,-100],[-724,-75],[-745,-70],[-754,-84],[-744,-100],[-735,-107],[-731,-122],[-739,-122]],[[-1139,390],[-1135,379],[-1139,372],[-1145,364],[-1142,356],[-1130,348],[-1124,344],[-1116,354],[-1120,368],[-1127,379],[-1134,386],[-1138,391],[-1139,390]],[[-189,-477],[-161,-489],[-135,-498],[-116,-504],[-95,-509],[-85,-516],[-71,-525],[-68,-537],[-78,-551],[-94,-554],[-116,-540],[-140,-525],[-164,-513],[-185,-501],[-195,-494],[-196,-482],[-189,-477]],[[-581,-208],[-597,-202],[-599,-191],[-589,-186],[-585,-192],[-573,-197],[-562,-196],[-545,-210],[-537,-219],[-549,-227],[-560,-222],[-572,-211],[-581,-208]],[[-512,-239],[-502,-228],[-487,-231],[-480,-235],[-474,-241],[-464,-250],[-448,-255],[-437,-260],[-430,-264],[-426,-280],[-432,-288],[-447,-288],[-457,-275],[-466,-270],[-475,-264],[-488,-260],[-506,-250],[-512,-242],[-512,-239]],[[-63,-373],[-68,-378],[-68,-390],[-62,-398],[-53,-404],[-45,-404],[-42,-398],[-43,-392],[-51,-385],[-55,-382],[-59,-374],[-63,-373]],[[-296,-464],[-300,-477],[-307,-481],[-318,-474],[-330,-467],[-332,-458],[-318,-456],[-309,-459],[-298,-461],[-296,-464]],[[-280,-464],[-263,-462],[-243,-463],[-224,-468],[-218,-467],[-215,-474],[-223,-482],[-237,-485],[-255,-484],[-273,-482],[-288,-482],[-293,-474],[-285,-463],[-280,-464]],[[-835,419],[-831,413],[-833,407],[-840,405],[-845,409],[-844,417],[-838,420],[-835,419]],[[-820,404],[-815,401],[-815,395],[-820,392],[-825,394],[-826,400],[-822,404],[-820,404]],[[-832,401],[-830,397],[-832,392],[-837,392],[-840,395],[-839,400],[-834,402],[-832,401]]],"wl":[[[-273,-525],[-68,-647],[77,-729],[134,-741],[208,-757],[273,-786],[310,-802]],[[-1072,286],[-1054,272],[-1035,252],[-1014,228],[-1001,195],[-983,162],[-944,119],[-903,79],[-866,41],[-846,3],[-866,-33],[-865,-68],[-819,-110],[-715,-173],[-605,-265],[-495,-343],[-452,-391],[-426,-435],[-343,-475],[-273,-525]],[[-1498,575],[-1406,521],[-1322,453],[-1219,407],[-1175,404],[-1142,395],[-1123,348],[-1100,312],[-1073,293],[-1072,286]],[[310,-802],[344,-809]]]};
+const OSM={"h":{"1":[[-259,-37],[-415,-143],[-559,-91]],"2":[[-481,-65],[-681,-16],[-747,18]],"3":[[-788,-29],[-974,201]],"4":[[-899,175],[-1080,330],[-1162,376]],"5":[[-1125,397],[-895,219],[-801,71]],"6":[[-773,77],[-796,225]],"7":[[-786,299],[-715,84],[-609,17]],"8":[[-586,63],[-711,209]],"9":[[-679,236],[-502,45],[-360,-20],[-296,-13]],"10":[[-208,-60],[-242,-259],[-31,-384]],"11":[[45,-376],[-19,-475],[-53,-456]],"12":[[-44,-442],[-349,-285]],"13":[[-404,-307],[-134,-449]],"14":[[-138,-479],[-419,-403]],"15":[[-355,-387],[-572,-241],[-697,-135],[-738,-85]],"16":[[-744,-144],[-841,-46]],"17":[[-763,-16],[-579,-146],[-443,-221]],"18":[[-414,-290],[-248,-62]]},
+"b":[[[-737,-9],[-729,-8],[-724,-13],[-730,-14],[-735,-13],[-737,-10],[-737,-9]],[[-743,-1],[-740,3],[-735,1],[-734,-3],[-738,-4],[-742,-3],[-743,-1]],[[-770,37],[-767,41],[-763,40],[-763,34],[-768,32],[-770,36],[-770,37]],[[-782,48],[-782,53],[-777,50],[-773,48],[-775,44],[-781,46],[-782,48]],[[-803,90],[-806,93],[-801,95],[-797,92],[-797,89],[-799,88],[-802,89],[-803,90]],[[-851,-58],[-850,-55],[-846,-55],[-842,-59],[-841,-63],[-842,-64],[-845,-65],[-846,-63],[-846,-60],[-847,-59],[-849,-60],[-851,-58]],[[-828,-51],[-827,-46],[-823,-46],[-821,-48],[-821,-51],[-821,-55],[-824,-55],[-827,-55],[-828,-52],[-828,-51]],[[-961,197],[-958,200],[-956,199],[-955,195],[-954,192],[-958,189],[-961,189],[-962,191],[-961,194],[-961,197]],[[-977,182],[-973,182],[-970,183],[-968,181],[-969,178],[-971,176],[-972,174],[-975,173],[-976,175],[-976,177],[-977,179],[-979,180],[-979,181],[-978,182],[-977,182]],[[-956,156],[-953,156],[-952,153],[-951,150],[-948,148],[-946,146],[-946,144],[-948,143],[-950,142],[-952,141],[-955,144],[-957,147],[-958,148],[-960,150],[-961,152],[-958,154],[-956,156],[-956,156]],[[-810,223],[-808,222],[-806,220],[-804,219],[-806,217],[-808,218],[-809,218],[-810,216],[-812,216],[-812,218],[-812,221],[-811,223],[-810,223]],[[-801,214],[-799,212],[-797,209],[-795,208],[-794,206],[-795,203],[-798,202],[-800,203],[-801,205],[-803,207],[-805,209],[-806,211],[-804,214],[-801,214]],[[-617,34],[-615,34],[-613,34],[-611,34],[-610,32],[-611,29],[-613,28],[-615,28],[-617,32],[-617,34],[-617,34]],[[-623,31],[-620,31],[-620,28],[-618,26],[-618,25],[-620,23],[-622,23],[-624,25],[-624,29],[-623,31],[-623,31]],[[-619,8],[-615,7],[-614,6],[-615,3],[-618,3],[-620,5],[-621,7],[-620,8],[-619,8]],[[-706,17],[-703,20],[-697,17],[-695,15],[-696,12],[-701,12],[-705,14],[-706,17]]],
+"w":[[[-739,-122],[-756,-105],[-766,-102],[-793,-81],[-790,-68],[-776,-69],[-760,-61],[-755,-53],[-736,-56],[-717,-61],[-700,-94],[-687,-111],[-694,-117],[-714,-100],[-724,-75],[-745,-70],[-754,-84],[-744,-100],[-735,-107],[-731,-122],[-739,-122]],[[-1139,390],[-1135,379],[-1139,372],[-1145,364],[-1142,356],[-1130,348],[-1124,344],[-1116,354],[-1120,368],[-1127,379],[-1134,386],[-1138,391],[-1139,390]],[[-189,-477],[-161,-489],[-135,-498],[-116,-504],[-95,-509],[-85,-516],[-71,-525],[-68,-537],[-78,-551],[-94,-554],[-116,-540],[-140,-525],[-164,-513],[-185,-501],[-195,-494],[-196,-482],[-189,-477]],[[-581,-208],[-597,-202],[-599,-191],[-589,-186],[-585,-192],[-573,-197],[-562,-196],[-545,-210],[-537,-219],[-549,-227],[-560,-222],[-572,-211],[-581,-208]],[[-512,-239],[-502,-228],[-487,-231],[-480,-235],[-474,-241],[-464,-250],[-448,-255],[-437,-260],[-430,-264],[-426,-280],[-432,-288],[-447,-288],[-457,-275],[-466,-270],[-475,-264],[-488,-260],[-506,-250],[-512,-242],[-512,-239]],[[-63,-373],[-68,-378],[-68,-390],[-62,-398],[-53,-404],[-45,-404],[-42,-398],[-43,-392],[-51,-385],[-55,-382],[-59,-374],[-63,-373]],[[-296,-464],[-300,-477],[-307,-481],[-318,-474],[-330,-467],[-332,-458],[-318,-456],[-309,-459],[-298,-461],[-296,-464]],[[-280,-464],[-263,-462],[-243,-463],[-224,-468],[-218,-467],[-215,-474],[-223,-482],[-237,-485],[-255,-484],[-273,-482],[-288,-482],[-293,-474],[-285,-463],[-280,-464]],[[-835,419],[-831,413],[-833,407],[-840,405],[-845,409],[-844,417],[-838,420],[-835,419]],[[-820,404],[-815,401],[-815,395],[-820,392],[-825,394],[-826,400],[-822,404],[-820,404]],[[-832,401],[-830,397],[-832,392],[-837,392],[-840,395],[-839,400],[-834,402],[-832,401]]],
+"wl":[[[-273,-525],[-68,-647],[77,-729],[134,-741],[208,-757],[273,-786],[310,-802]],[[-1072,286],[-1054,272],[-1035,252],[-1014,228],[-1001,195],[-983,162],[-944,119],[-903,79],[-866,41],[-846,3],[-866,-33],[-865,-68],[-819,-110],[-715,-173],[-605,-265],[-495,-343],[-452,-391],[-426,-435],[-343,-475],[-273,-525]],[[-1498,575],[-1406,521],[-1322,453],[-1219,407],[-1175,404],[-1142,395],[-1123,348],[-1100,312],[-1073,293],[-1072,286]],[[310,-802],[344,-809]]]};
 const TEES={Y:["Yellow",2],W:["White",3],R:["Red",4]};
 const CLUBS=[["D","Driver",210],["3W","3 wood",190],["5W","5 wood",175],["H","Hybrid",165],["4i","4 iron",160],["5i","5 iron",150],["6i","6 iron",140],["7i","7 iron",130],["8i","8 iron",120],["9i","9 iron",110],["PW","Pitching wedge",100],["GW","Gap wedge",85],["SW","Sand wedge",70],["LW","Lob wedge",55]];
-const LIES={F:["Fairway","#5fae68"],R:["Rough","#2c6a3a"],B:["Bunker","#ead9a6"],G:["On the green","#8fd883"],H:["Holed it!","#ffd23f"],W:["Water (+1)","#3d8fd6"],O:["Out of bounds / lost (+1)","#e5484d"]};
+const LIES={F:["Fairway","#5fae68"],R:["Rough","#2c6a3a"],B:["Bunker","#ead9a6"],G:["On the green","#8fd883"],H:["Holed it!","#D0F500"],W:["Water (+1)","#3d8fd6"],O:["Out of bounds / lost (+1)","#E23C47"]};
+const IC={"x": "<svg class=\"ic\" viewBox=\"0 0 24 24\"><path d=\"M6 6l12 12M18 6L6 18\"/></svg>", "grid": "<svg class=\"ic\" viewBox=\"0 0 24 24\"><circle cx=\"7.5\" cy=\"7.5\" r=\"3\"/><circle cx=\"16.5\" cy=\"7.5\" r=\"3\"/><circle cx=\"7.5\" cy=\"16.5\" r=\"3\"/><circle cx=\"16.5\" cy=\"16.5\" r=\"3\"/></svg>", "fit": "<svg class=\"ic\" viewBox=\"0 0 24 24\"><circle cx=\"12\" cy=\"12\" r=\"5\"/><path d=\"M12 2v4M12 18v4M2 12h4M18 12h4\"/></svg>", "undo": "<svg class=\"ic\" viewBox=\"0 0 24 24\"><path d=\"M9 14L4 9l5-5\"/><path d=\"M4 9h10a6 6 0 010 12h-3\"/></svg>", "plus": "<svg class=\"ic\" viewBox=\"0 0 24 24\"><path d=\"M12 5v14M5 12h14\"/></svg>", "cal": "<svg class=\"ic\" viewBox=\"0 0 24 24\"><rect x=\"3.5\" y=\"5\" width=\"17\" height=\"15\" rx=\"3\"/><path d=\"M3.5 10h17M8 3v4M16 3v4\"/></svg>", "clock": "<svg class=\"ic\" viewBox=\"0 0 24 24\"><circle cx=\"12\" cy=\"12\" r=\"8.5\"/><path d=\"M12 7.5V12l3 2\"/></svg>", "flag": "<svg class=\"ic\" viewBox=\"0 0 24 24\"><path d=\"M6 21V4l11 4-11 4\"/></svg>", "bolt": "<svg class=\"ic\" viewBox=\"0 0 24 24\"><path d=\"M13 3L5 13.5h6L10 21l8-10.5h-6z\"/></svg>", "trend": "<svg class=\"ic\" viewBox=\"0 0 24 24\"><path d=\"M4 17l6-6 4 4 6-7\"/><path d=\"M15 8h5v5\"/></svg>", "target": "<svg class=\"ic\" viewBox=\"0 0 24 24\"><circle cx=\"12\" cy=\"12\" r=\"8.5\"/><circle cx=\"12\" cy=\"12\" r=\"3.5\"/></svg>", "tee": "<svg class=\"ic\" viewBox=\"0 0 24 24\"><circle cx=\"12\" cy=\"6.5\" r=\"3.5\"/><path d=\"M9 11.5h6l-2 3v6h-2v-6z\"/></svg>", "club": "<svg class=\"ic\" viewBox=\"0 0 24 24\"><path d=\"M16 3l-6 14\"/><path d=\"M10 17c-1.3 1.9-4 2.8-5.6 2-.4-1 .6-2.2 2.2-2.6L10 16\"/></svg>", "spark": "<svg class=\"ic spark\" viewBox=\"0 0 24 24\"><path d=\"M10 3l1.8 5.2L17 10l-5.2 1.8L10 17l-1.8-5.2L3 10l5.2-1.8zM18 14l.9 2.1L21 17l-2.1.9L18 20l-.9-2.1L15 17l2.1-.9z\"/></svg>", "arrow": "<svg class=\"ic\" viewBox=\"0 0 24 24\"><path d=\"M7 17L17 7M9 7h8v8\"/></svg>"};
 const NAMES={"-3":"Albatross","-2":"Eagle","-1":"Birdie","0":"Par","1":"Bogey","2":"Double bogey","3":"Triple bogey"};
 
 let S={bag:["D","3W","5W","H","5i","6i","7i","8i","9i","PW","GW","SW"],tee:"Y",rounds:{},cur:null};
@@ -354,17 +503,19 @@ function playRender(){
   if(!$("stage")||$("stage").dataset.k!==key){
     $("play").innerHTML=`<div class="stage" id="stage" data-k="${key}"><svg id="svg"><g id="world"></g><g id="ovl"></g></svg>
     <div id="pills"></div><div class="credit">Imagery: Esri, Maxar, Earthstar Geographics · Map data: OpenStreetMap</div>
-    <div class="top"><button class="glass ib" data-end aria-label="End round">✕</button>
-      <div><div class="glass hsel"><button data-go="${h>1?h-1:18}" aria-label="Previous hole">‹</button><b class="num">${ord(h)}</b><button data-go="${h<18?h+1:1}" aria-label="Next hole">›</button></div>
-      <div class="glass hinfo" id="hinfo"></div></div>
-      <button class="glass ib" data-card aria-label="Scorecard">▦</button></div>
-    <div class="tools glass"><button data-fit aria-label="Reset view">⌖</button><button data-undo aria-label="Undo last shot">↶</button><button data-score aria-label="Enter score">＋</button></div>
-    <div class="dbox glass" id="dbox"></div>
+    <div class="shade" aria-hidden="true"></div>
+    <div class="top"><button class="glass ib" data-end aria-label="End round">${IC.x}</button>
+      <div class="topmid"><span class="chip lime">Now playing</span><span class="chip live" id="live"><i></i>Live</span></div>
+      <button class="glass ib" data-card aria-label="Scorecard">${IC.grid}</button></div>
+    <div class="ttl"><h1>Clovelly</h1><div class="meta" id="hinfo"></div></div>
+    <div class="tools"><button class="glass" data-fit aria-label="Reset view">${IC.fit}</button><button class="glass" data-undo aria-label="Undo last shot">${IC.undo}</button><button class="glass" data-score aria-label="Enter score">${IC.plus}</button></div>
+    <div class="dialrow"><div class="ypill glass" id="dbox"></div>
+      <div class="dial glass"><button data-go="${h>1?h-1:18}" aria-label="Previous hole">‹</button><div class="dv"><b>${HOLES[h-1][0]}</b><span>Par</span></div><div class="dball"><b>${h}</b><span>Hole</span></div><div class="dv"><b>${HOLES[h-1][1]}</b><span>Hcp</span></div><button data-go="${h<18?h+1:1}" aria-label="Next hole">›</button></div></div>
     <div class="panel" id="panel"></div></div>`;
     $("world").innerHTML=worldSvg(r,h);bindStage();PK="";
   }
   const sk=key+":"+H.shots.length+":"+H.done;
-  $("hinfo").innerHTML=`Par ${HOLES[h-1][0]} <span>·</span> ${len(r,h)} m <span>·</span> SI ${HOLES[h-1][1]}`;
+  $("hinfo").innerHTML=`${IC.cal}<span>${new Date().toLocaleDateString(undefined,{day:"numeric",month:"short",year:"numeric"})}</span>${IC.flag}<span>${len(r,h)} m · ${TEES[r.tee][0]} tees</span>`;$("live").hidden=!me();
   renderPanel();
   if(sk!==PK){PK=sk;fitView();resetTarget()}
   draw();
@@ -383,21 +534,24 @@ function renderPanel(){
   }else{const isTee=bp.x===0&&bp.y===0,rec=recommend(rem,isTee,par);
     const mp=me();
     if(U.club){const sofar=mp?Math.round(dist(U.from||bp,mp)):null;
-      html=`<div class="prow"><div class="pmain"><b class="num big2">● ${esc(clubName(U.club))}</b><br><span class="pm">${mp?`Recording · ${sofar} m so far. Walk to your ball.`:"At your ball, type how far you are from the green (from your GPS app or a marker). Or tap the map."}</span></div></div>
+      html=`<div class="prow"><div class="pmain"><span class="chip live"><i></i>Recording</span><br><b class="num big2">${esc(clubName(U.club))}</b><br><span class="pm">${mp?`Recording · ${sofar} m so far. Walk to your ball.`:"At your ball, type how far you are from the green (from your GPS app or a marker). Or tap the map."}</span></div></div>
       ${mp?`<button class="btn y" data-recnext>I'm at my ball · record next shot</button><div class="row2"><button class="btn g" data-atgreen>It's on the green</button><button class="btn g" data-stoprec>Cancel</button></div>`:`
       <div class="place"><input id="togreen" type="number" inputmode="decimal" placeholder="Distance to green" value="${esc(U.tg||"")}" aria-label="Distance to the middle of the green"><button data-unit aria-label="Switch metres or yards">${S.unit==="yd"?"yds":"m"}</button></div>
       <div class="seg">${[["L","Left"],["C","Middle"],["R","Right"]].map(([k,n])=>`<button data-side="${k}" class="${(U.side||"C")===k?"sel":""}">${n}</button>`).join("")}</div>
       <div class="row2"><button class="btn g" data-stoprec>Cancel</button><button class="btn y" data-placeby>Place my ball</button></div>`}`;
-    }else html=`<div class="prow">${who}<div class="pmain">${rec?`Try <b>${esc(clubName(rec.id))}</b>. ${esc(rec.why)}`:""}</div></div>
-    <button class="btn y rec1" data-record>● Record shot</button>
-    <div class="row2"><button class="btn g" data-green>On the green</button><button class="btn g" data-score>Score only</button></div>`;
+    }else{const nL=CLUBS.filter(c=>st[c[0]].learned).length;
+      html=`<div class="tipc"><div class="tiph"><span>${IC.spark} Coach tip</span><span class="tsc">${t.played?`${vsPar(t.score-t.par)} · thru ${t.played}`:"Hole "+h}</span></div>
+      <div class="upd"><i></i>${nL?`Based on your ${nL} learned club${nL>1?"s":""}`:"Starting guesses until you log a few shots"}</div>
+      <p class="tipt">${rec?`Try a <b>${esc(clubName(rec.id).toLowerCase().replace(/^./,c=>c.toUpperCase()))}</b> on <b>hole ${h}</b>, ${rem} m to the pin. ${esc(rec.why)}`:""}</p><i class="ball" aria-hidden="true"></i></div>
+    <button class="btn y rec1" data-record>Record shot</button>
+    <div class="row2"><button class="btn g" data-green>On the green</button><button class="btn g" data-score>Score only</button></div>`}
   }
   $("panel").innerHTML=html;document.documentElement.style.setProperty("--ph",$("panel").offsetHeight+"px");
-  $("dbox").innerHTML=`<b class="num">${rem}</b><span>to pin</span>`;
+  $("dbox").innerHTML=`<span>To pin</span><b>${rem} m</b>`;
 }
 function stageSize(){const s=$("stage");return{W:s.clientWidth,H:s.clientHeight}}
 function fitView(){const r=cur(),h=r.hole,f=frame(h,r.tee),H=hs(r,h),bp=ballPos(r,h),{W,H:Hh}=stageSize();
-  const top=118,bot=($("panel")?.offsetHeight||200)+24;
+  const top=150,bot=($("panel")?.offsetHeight||200)+112;
   let y0=-15,y1=f.pin.y+18;if(!H.done&&bp.y>60)y0=Math.min(bp.y-30,f.pin.y-80);
   const pts=[...f.P,bp,f.pin].filter(p=>p.y>=y0-20&&p.y<=y1+20);const x0=Math.min(...pts.map(p=>p.x))-28,x1=Math.max(...pts.map(p=>p.x))+28;
   const aw=W-24,ah=Math.max(120,Hh-top-bot),s=Math.min(aw/(x1-x0),ah/(y1-y0));
@@ -419,7 +573,7 @@ function worldSvg(r,h){const f=frame(h,r.tee),T=f.T,u=f.u,n=f.n;let s=`<rect x="
   s+=`<circle cx="0" cy="${-f.pin.y}" r="14" fill="#8fd883" stroke="#6fbf63" stroke-width="2" vector-effect="non-scaling-stroke"/>`;
   for(const g of f.B)s+=`<polygon points="${pl(g)}" fill="#ead9a6" stroke="#cdb978" stroke-width="1" vector-effect="non-scaling-stroke"/>`;
   s+=`</g>`;
-  s+=`<path d="${corridor(f.P,HOLES[h-1][0]>3?21:15)}" fill="#ffffff0d" stroke="#fff" stroke-opacity=".8" stroke-width="1.6" stroke-linejoin="round" vector-effect="non-scaling-stroke"/><circle cx="0" cy="${-f.pin.y}" r="15" fill="none" stroke="#fff" stroke-opacity=".9" stroke-width="1.6" vector-effect="non-scaling-stroke"/>`;
+  s+=`<path d="${corridor(f.P,HOLES[h-1][0]>3?21:15)}" fill="#ffffff0f" stroke="#fff" stroke-opacity=".85" stroke-width="2" stroke-linejoin="round" vector-effect="non-scaling-stroke"/><circle cx="0" cy="${-f.pin.y}" r="15" fill="none" stroke="#fff" stroke-opacity=".9" stroke-width="1.6" vector-effect="non-scaling-stroke"/>`;
   for(const m of [50,100,150,200])if(f.pin.y-m>25)s+=`<circle cx="0" cy="${-f.pin.y}" r="${m}" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1" stroke-dasharray="4 6" vector-effect="non-scaling-stroke"/>`;
   return s}
 function corridor(P,w){const N=P.length,d=[],nl=[];for(let i=1;i<N;i++){const dx=P[i].x-P[i-1].x,dy=P[i].y-P[i-1].y,l=Math.hypot(dx,dy)||1;d.push([dx/l,dy/l]);nl.push([-dy/l,dx/l])}
@@ -440,23 +594,23 @@ function draw(){const r=cur();if(!r||!$("stage")||!V)return;const h=r.hole,f=fra
   $("svg").setAttribute("viewBox",`0 0 ${W} ${Hh}`);
   $("world").setAttribute("transform",`translate(${W/2} ${Hh/2}) rotate(${V.rot*180/Math.PI}) scale(${V.s}) translate(${-V.cx} ${V.cy})`);
   let s="",pills="",p={x:0,y:0};const P=toScr(f.pin);
-  H.shots.forEach(sh=>{const a=toScr(sh.from||p),b=toScr(sh.to),col=sh.lie==="O"?"#e5484d":sh.lie==="W"?"#9fd0ff":"#fff";
-    s+=`<line x1="${a.X}" y1="${a.Y}" x2="${b.X}" y2="${b.Y}" stroke="${col}" stroke-width="2.5" stroke-linecap="round" ${sh.lie==="O"?'stroke-dasharray="6 6"':""}/><circle cx="${b.X}" cy="${b.Y}" r="5" fill="${col}" stroke="#0f3d2e" stroke-width="2"/>`;
-    pills+=`<div class="tag" style="left:${(a.X+b.X)/2}px;top:${(a.Y+b.Y)/2}px">${esc(sh.club||"")} ${sh.d||""}</div>`;
+  H.shots.forEach(sh=>{const a=toScr(sh.from||p),b=toScr(sh.to),col=sh.lie==="O"?"#E23C47":sh.lie==="W"?"#9fd0ff":"#fff";
+    s+=`<line x1="${a.X}" y1="${a.Y}" x2="${b.X}" y2="${b.Y}" stroke="${col}" stroke-width="2.5" stroke-linecap="round" ${sh.lie==="O"?'stroke-dasharray="6 6"':""}/><circle cx="${b.X}" cy="${b.Y}" r="4.5" fill="${col}" stroke="#0d130f" stroke-width="1.5"/>`;
+    pills+=`<div class="tag" style="left:${(a.X+b.X)/2}px;top:${(a.Y+b.Y)/2}px">${sh.d||""} m<small>${esc(sh.club||"")}</small></div>`;
     p=sh.lie==="O"?(sh.from||p):sh.to});
-  s+=`<line x1="${P.X}" y1="${P.Y}" x2="${P.X}" y2="${P.Y-34}" stroke="#fff" stroke-width="2.5"/><path d="M${P.X} ${P.Y-34} l18 6 l-18 6z" fill="#ffd23f"/><circle cx="${P.X}" cy="${P.Y}" r="4" fill="#fff"/>`;
+  s+=`<line x1="${P.X}" y1="${P.Y}" x2="${P.X}" y2="${P.Y-34}" stroke="#fff" stroke-width="2.5"/><path d="M${P.X} ${P.Y-34} l18 6 l-18 6z" fill="#D0F500"/><circle cx="${P.X}" cy="${P.Y}" r="9" fill="#D0F500" fill-opacity=".25"/><circle cx="${P.X}" cy="${P.Y}" r="4" fill="#D0F500" stroke="#0d130f" stroke-width="1.5"/>`;
   if(U.club&&U.from)p=U.from;const B=toScr(p),mp=me();
   if(mp){const M=toScr(mp);s+=`<circle cx="${M.X}" cy="${M.Y}" r="${Math.max(8,(G.acc||5)*V.s)}" fill="#3d8fd6" fill-opacity=".18"/><circle cx="${M.X}" cy="${M.Y}" r="7" fill="#3d8fd6" stroke="#fff" stroke-width="2.5"/>`}
-  if(!H.done&&U.club&&!U.pend&&mp){const M=toScr(mp);s+=`<line x1="${B.X}" y1="${B.Y}" x2="${M.X}" y2="${M.Y}" stroke="#ffd23f" stroke-width="3" stroke-dasharray="7 6"/>`;pills+=`<div class="pill" style="left:${(B.X+M.X)/2}px;top:${(B.Y+M.Y)/2}px">${Math.round(dist(p,mp))}<small>${esc(clubName(U.club))}</small></div>`}
+  if(!H.done&&U.club&&!U.pend&&mp){const M=toScr(mp);s+=`<line x1="${B.X}" y1="${B.Y}" x2="${M.X}" y2="${M.Y}" stroke="#D0F500" stroke-width="3" stroke-dasharray="7 6"/>`;pills+=`<div class="pill" style="left:${(B.X+M.X)/2}px;top:${(B.Y+M.Y)/2}px">${Math.round(dist(p,mp))}<small>${esc(clubName(U.club))}</small></div>`}
   if(!H.done){
-    if(U.pend){const Q=toScr(U.pend);s+=`<line x1="${B.X}" y1="${B.Y}" x2="${Q.X}" y2="${Q.Y}" stroke="#ffd23f" stroke-width="3" stroke-dasharray="7 6"/><circle cx="${Q.X}" cy="${Q.Y}" r="10" fill="#ffd23f" stroke="#0f3d2e" stroke-width="2"/>`;
+    if(U.pend){const Q=toScr(U.pend);s+=`<line x1="${B.X}" y1="${B.Y}" x2="${Q.X}" y2="${Q.Y}" stroke="#D0F500" stroke-width="3" stroke-dasharray="7 6"/><circle cx="${Q.X}" cy="${Q.Y}" r="10" fill="#D0F500" stroke="#0f3d2e" stroke-width="2"/>`;
       pills+=`<div class="pill" style="left:${(B.X+Q.X)/2}px;top:${(B.Y+Q.Y)/2}px">${Math.round(dist(p,U.pend))}</div>`}
-    else if(TG&&!U.club){const T=toScr(TG);s+=`<line x1="${B.X}" y1="${B.Y}" x2="${T.X}" y2="${T.Y}" stroke="#fff" stroke-width="2.5"/><circle cx="${T.X}" cy="${T.Y}" r="26" fill="#ffffff22" stroke="#fff" stroke-width="2.5"/><circle cx="${T.X}" cy="${T.Y}" r="2.5" fill="#fff"/>`;
+    else if(TG&&!U.club){const T=toScr(TG);s+=`<line x1="${B.X}" y1="${B.Y}" x2="${T.X}" y2="${T.Y}" stroke="#fff" stroke-width="2.5"/><circle cx="${T.X}" cy="${T.Y}" r="26" fill="#D0F50022" stroke="#D0F500" stroke-width="2"/><circle cx="${T.X}" cy="${T.Y}" r="4" fill="#D0F500"/>`;
       const isTee=p.x===0&&p.y===0,d1=dist(p,TG);
       pills+=`<div class="pill" style="left:${(B.X+T.X)/2}px;top:${(B.Y+T.Y)/2}px">${Math.round(d1)}<small>${esc(clubFor(d1,isTee))}</small></div>`;
-      for(const L of plan(f,TG)){const a=toScr(L.a),b=toScr(L.b);s+=`<line x1="${a.X}" y1="${a.Y}" x2="${b.X}" y2="${b.Y}" stroke="#fff" stroke-width="2" stroke-dasharray="6 6" stroke-opacity=".9"/>${L.b!==f.pin?`<circle cx="${b.X}" cy="${b.Y}" r="5" fill="none" stroke="#fff" stroke-width="2"/>`:""}`;
+      for(const L of plan(f,TG)){const a=toScr(L.a),b=toScr(L.b);s+=`<line x1="${a.X}" y1="${a.Y}" x2="${b.X}" y2="${b.Y}" stroke="#fff" stroke-width="2" stroke-dasharray="6 6" stroke-opacity=".9"/>${L.b!==f.pin?`<circle cx="${b.X}" cy="${b.Y}" r="4.5" fill="#fff" stroke="#0d130f" stroke-width="1.5"/>`:""}`;
         pills+=`<div class="pill s" style="left:${(a.X+b.X)/2}px;top:${(a.Y+b.Y)/2}px">${Math.round(L.d)}<small>${esc(L.c)}</small></div>`}}
-    s+=`<circle cx="${B.X}" cy="${B.Y}" r="9" fill="#e5484d" stroke="#fff" stroke-width="3"/>`;
+    s+=`<circle cx="${B.X}" cy="${B.Y}" r="13" fill="#fff" fill-opacity=".22"/><circle cx="${B.X}" cy="${B.Y}" r="7.5" fill="#fff" stroke="#0d130f" stroke-width="2"/>`;
   }
   $("ovl").innerHTML=s;$("pills").innerHTML=pills;
 }
@@ -493,8 +647,12 @@ function clubsView(){
   let gap=null;for(let i=1;i<lv.length;i++){const g=lv[i-1][1]-lv[i][1];if(!gap||g>gap.g)gap={g,a:lv[i-1][0][1],b:lv[i][0][1]}}
   const mk=Object.entries(miss).filter(([,m])=>m.n>=3).sort((a,b)=>Math.abs(b[1].avg)-Math.abs(a[1].avg))[0];
   const take=lv.length<2?"Log a few shots with each club and your real distances replace the guesses below.":`${gap&&gap.g>=18?`Biggest gap in your bag: ${gap.g} m between your ${gap.a.toLowerCase()} and ${gap.b.toLowerCase()}.`:"Your distances are nicely spread through the bag."}${mk&&Math.abs(mk[1].avg)>=6?` Your ${clubName(mk[0]).toLowerCase()} tends to finish ${Math.round(Math.abs(mk[1].avg))} m ${mk[1].avg>0?"right":"left"}.`:""}`;
-  return `<h2 class="sec">How far you hit it</h2><p class="take big">${esc(take)}</p><p class="note">The middle of your last 15 good shots per club. Striped bars are still starting guesses (fewer than 3 shots). The dark band runs from your shortest to your longest. ${tot} shots logged so far.</p>
-  <div class="bars">${bag.map(([id,n])=>{const e=st[id];return`<div class="bar"><span class="num" title="${esc(n)}">${esc(id)}</span><div class="t"><div class="f ${e.learned?"":"d"}" style="width:${e.est/mx*100}%"></div>${e.n>1?`<div class="r" style="left:${e.min/mx*100}%;width:${Math.max(1,(e.max-e.min)/mx*100)}%"></div>`:""}</div><b class="num">${e.est} m<br><small class="muted" style="font-family:Barlow;font-weight:500">${e.n} shot${e.n===1?"":"s"}${miss[id]&&miss[id].n>=3&&Math.abs(miss[id].avg)>=4?`, ${Math.round(Math.abs(miss[id].avg))} m ${miss[id].avg>0?"R":"L"}`:""}</small></b></div>`}).join("")}</div>
+  const ca=bag.find(c=>c[0]===U.ca)||bag.find(c=>st[c[0]].learned)||bag[0],cs=ca?st[ca[0]]:null,cm=ca&&miss[ca[0]];
+  const card=ca?`<article class="cardx ca"><h3>${IC.club} Club analytics</h3><div class="cchips">${bag.map(([id,n])=>`<button data-ca="${id}" class="${id===ca[0]?"sel":""}">${esc(n)}</button>`).join("")}</div>
+    <div class="cgrid"><div><span>Typical</span><b class="num">${cs.est}<i>m</i></b></div><div><span>Longest</span><b class="num">${cs.max??"–"}${cs.max?"<i>m</i>":""}</b></div><div><span>Spread</span><b class="num">${cs.n>1?"±"+Math.round((cs.max-cs.min)/2):"–"}${cs.n>1?"<i>m</i>":""}</b></div></div>
+    <p class="note">${cs.learned?`From your last ${cs.n} good shots.`:cs.n?`${cs.n} shot${cs.n>1?"s":""} logged. Learned after 3.`:"Still a starting guess. Log shots with it to learn it."}${cm&&cm.n>=3&&Math.abs(cm.avg)>=4?` Tends to finish ${Math.round(Math.abs(cm.avg))} m ${cm.avg>0?"right":"left"}.`:""}</p></article>`:"";
+  return `<h2 class="sec">Your bag</h2>${card}<h3 class="sh">${IC.trend} How far you hit it</h3><p class="take big">${esc(take)}</p><p class="note">The middle of your last 15 good shots per club. Striped bars are still starting guesses (fewer than 3 shots). The dark band runs from your shortest to your longest. ${tot} shots logged so far.</p>
+  <div class="bars">${bag.map(([id,n])=>{const e=st[id];return`<div class="bar"><span class="num" title="${esc(n)}">${esc(id)}</span><div class="t"><div class="f ${e.learned?"":"d"}" style="width:${e.est/mx*100}%"></div>${e.n>1?`<div class="r" style="left:${e.min/mx*100}%;width:${Math.max(1,(e.max-e.min)/mx*100)}%"></div>`:""}</div><b class="num">${e.est} m<br><small class="muted" style="font-family:Urbanist;font-weight:500">${e.n} shot${e.n===1?"":"s"}${miss[id]&&miss[id].n>=3&&Math.abs(miss[id].avg)>=4?`, ${Math.round(Math.abs(miss[id].avg))} m ${miss[id].avg>0?"R":"L"}`:""}</small></b></div>`}).join("")}</div>
   <h2 class="sec" style="margin-top:22px">Clubs in your bag</h2><p class="note">Tap to add or remove. Only these show when you play.</p>
   <div class="chips">${CLUBS.map(([id,n])=>`<button data-bag="${id}" class="${S.bag.includes(id)?"sel":""}">${esc(n)}</button>`).join("")}</div>
   <p class="note" style="margin-top:16px">Out of bounds shots and shots you mark as a mishit are left out.</p>`;
@@ -535,22 +693,27 @@ function courseSvg(){const A=holeAgg(),th=ROT*Math.PI/180,c=Math.cos(th),s=Math.
     g+=`<g class="hl" data-hole="${h}"><polyline points="${line}" fill="none" stroke="transparent" stroke-width="40" stroke-linecap="round" stroke-linejoin="round"/>
       <polyline points="${line}" fill="none" stroke="${col||"#fff"}" stroke-opacity="${col?.95:.55}" stroke-width="${col?5:2.5}" stroke-dasharray="${col?"":"5 6"}" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>`;
     const e=pts[pts.length-1],t=pts[0];
-    g+=`<circle cx="${e[0]}" cy="${-e[1]}" r="10" fill="#fff" fill-opacity=".9"/><g transform="translate(${t[0]} ${-t[1]}) rotate(${-ROT})"><circle r="15" fill="#143A2B" stroke="${col||"#fff"}" stroke-width="2.5"/><text y="5.5" text-anchor="middle" fill="#fff" font-size="16" font-weight="700" font-family="Barlow Condensed">${h}</text></g></g>`}
+    g+=`<circle cx="${e[0]}" cy="${-e[1]}" r="10" fill="#fff" fill-opacity=".9"/><g transform="translate(${t[0]} ${-t[1]}) rotate(${-ROT})"><circle r="15" fill="#143A2B" stroke="${col||"#fff"}" stroke-width="2.5"/><text y="5.5" text-anchor="middle" fill="#fff" font-size="16" font-weight="700" font-family=Urbanist>${h}</text></g></g>`}
   return `<svg id="valley" viewBox="${x0} ${y0} ${x1-x0} ${y1-y0}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Clovelly course map. Tap a hole to see how you play it."><rect x="-4000" y="-4000" width="8000" height="8000" fill="#143A2B"/><g transform="rotate(${ROT})">${g}</g></svg>`}
 function greet(){const h=new Date().getHours();return h<12?"Good morning":h<17?"Good afternoon":"Good evening"}
 function statPills(){const rs=DONE(),T=rs.map(totals),full=T.filter(t=>t.played===18);
   const avg=k=>full.length?full.reduce((a,t)=>a+t[k],0)/full.length:null,fir=T.reduce((a,t)=>[a[0]+t.fir,a[1]+t.firN],[0,0]),gir=T.reduce((a,t)=>[a[0]+t.gir,a[1]+t.girN],[0,0]);
-  const P=[[avg("score"),"Average score",0,"trend"],[avg("putts"),"Putts a round",1,"putts"],[fir[1]?fir[0]/fir[1]*100:null,"Fairways hit",0,"mix","%"],[gir[1]?gir[0]/gir[1]*100:null,"Greens in regulation",0,"mix","%"]];
-  return `<div class="spills">${P.map(([v,l,dp,go,u])=>`<button class="spill" data-goto="${go}"><b class="num" ${v==null?"":`data-count="${v.toFixed(dp)}" data-dp="${dp}"`}>${v==null?"–":v.toFixed(dp)}</b>${u&&v!=null?`<i class="num">${u}</i>`:""}<span>${l}</span></button>`).join("")}</div>`}
+  const P=[[avg("score"),"Avg score",0,"trend","","bolt"],[avg("putts"),"Putts a round",1,"putts","","flag"],[fir[1]?fir[0]/fir[1]*100:null,"Fairways",0,"tees","%","trend"],[gir[1]?gir[0]/gir[1]*100:null,"GIR",0,"mix","%","target"]];
+  return `<div class="spills">${P.map(([v,l,dp,go,u,ic])=>`<button class="spill" data-goto="${go}"><em>${IC[ic]}</em><span>${l}</span><b class="num" ${v==null?"":`data-count="${v.toFixed(dp)}" data-dp="${dp}"`}>${v==null?"–":v.toFixed(dp)}</b>${u&&v!=null?`<i class="num">${u}</i>`:""}</button>`).join("")}</div>`}
 function homeView(){
   const L=k=>HOLES.reduce((a,h)=>a+h[TEES[k][1]],0),open=Object.values(S.rounds).filter(r=>!r.done).sort((a,b)=>b.started-a.started)[0];
-  return `<section class="hero"><div class="vwrap">${courseSvg()}</div><div class="hello"><h1>${greet()}</h1><p>${esc(headline())}</p></div>
-    <div class="key"><span><i style="background:#E0607E"></i>Under par</span><span><i style="background:#fff"></i>Around par</span><span><i style="background:#5E9BE0"></i>Bogey</span><span><i style="background:#2B5DA8"></i>Double+</span></div></section>
-  <section class="startbox">
-    ${open?`<button class="btn y big" data-resume="${esc(open.id)}">Carry on with your round from ${esc(fmtDate(open.date))}</button>`:""}
-    <div class="teeseg">${Object.entries(TEES).map(([k,[n]])=>`<button data-tee="${k}" class="${S.tee===k?"sel":""}"><b>${n}</b><small>${L(k).toLocaleString()} m</small></button>`).join("")}</div>
-    <div class="row2"><button class="btn y big" data-start="1">Tee off on 1</button><button class="btn big" data-start="10">Start on 10</button></div>
-  </section>
+  const now=new Date();
+  return `<section class="hero"><div class="vwrap">${courseSvg()}</div><div class="shade" aria-hidden="true"></div>
+    <div class="hbar"><span class="av" aria-hidden="true">J</span><span class="brand"><i class="mark"></i>Clovelly</span><button class="glass ib" data-t="rounds" aria-label="Your stats">${IC.grid}</button></div>
+    <div class="hello"><div class="chips2"><span class="chip lime">${open?"Round open":"Home course"}</span><span class="chip dark">Par 72</span></div><h1>Clovelly Country Club</h1>
+      <div class="meta">${IC.cal}<span>${now.toLocaleDateString(undefined,{day:"numeric",month:"short",year:"numeric"})}</span>${IC.clock}<span>${now.toLocaleTimeString(undefined,{hour:"numeric",minute:"2-digit"})}</span></div></div>
+    <section class="startbox glass">
+      <p class="hline">${esc(headline())}</p>
+      ${open?`<button class="btn y big" data-resume="${esc(open.id)}">Carry on with your round from ${esc(fmtDate(open.date))}</button>`:""}
+      <div class="teeseg">${Object.entries(TEES).map(([k,[n]])=>`<button data-tee="${k}" class="${S.tee===k?"sel":""}"><i class="tm tm${k}"></i><b>${n}</b><small>${L(k).toLocaleString()} m</small></button>`).join("")}</div>
+      <div class="row2"><button class="btn y big" data-start="1">Tee off on 1</button><button class="btn g big" data-start="10">Start on 10</button></div>
+      <div class="key"><span><i style="background:#E0607E"></i>Under par</span><span><i style="background:#fff"></i>Around par</span><span><i style="background:#5E9BE0"></i>Bogey</span><span><i style="background:#2B5DA8"></i>Double+</span></div>
+    </section></section>
   ${DONE().length?statPills():`<p class="note pad">Tap a hole on the map to see its layout. Once you've played, the map, your stats and your club distances fill in from your own shots.</p>`}`;
 }
 
@@ -572,33 +735,41 @@ function statsView(){const rs=DONE();
   const good=mix[0]+mix[1]+mix[2]+mix[3],played=A.filter(x=>x.n),mx=Math.max(1,...played.map(x=>Math.abs(x.avg)));
   const worst=[...played].sort((a,b)=>b.avg-a.avg)[0],best=[...played].sort((a,b)=>a.avg-b.avg)[0],pr=rs.map((r,i)=>({r,t:T[i]})).filter(f=>f.t.played>=9).slice(-10),pm=Math.max(40,...pr.map(f=>f.t.putts));
   const pa=pr.length?pr.reduce((a,f)=>a+f.t.putts/f.t.played*18,0)/pr.length:0;
-  return `<h2 class="sec">Your game</h2>${statPills()}
-  <article class="cardx" id="trend"><h3>Score trend</h3><p class="take">${esc(trendTake(full))}</p>${full.length?trendSvg(full):""}</article>
-  <article class="cardx" id="mix"><h3>How your holes finish</h3><p class="take">${Math.round(good/mt*100)}% of your holes finish at bogey or better. ${mix[0]+mix[1]?`${mix[0]+mix[1]} under par so far.`:"First birdie is still out there."}</p>
+  return `<h2 class="sec">Your game</h2><h3 class="sh">${IC.flag} Round statistics</h3>${statPills()}
+  <article class="cardx" id="trend"><h3>${IC.trend} Score trend</h3><p class="take">${esc(trendTake(full))}</p>${full.length?trendSvg(full):""}</article>
+  ${teeShots()}<article class="cardx" id="mix"><h3>${IC.target} How your holes finish</h3><p class="take">${Math.round(good/mt*100)}% of your holes finish at bogey or better. ${mix[0]+mix[1]?`${mix[0]+mix[1]} under par so far.`:"First birdie is still out there."}</p>
     <div class="mixbar" role="img" aria-label="Scoring mix">${MIX.map(([l,c],i)=>mix[i]?`<button class="seg" data-mix="${i}" style="flex:${mix[i]};background:${c}" title="${l}: ${mix[i]}. Click to open"></button>`:"").join("")}</div>
     <div class="legend">${MIX.map(([l,c],i)=>`<button data-mix="${i}"><i style="background:${c}"></i>${l} <b>${mix[i]}</b></button>`).join("")}</div></article>
-  <article class="cardx" id="holes"><h3>Hole by hole</h3><p class="take">${played.length>=3?`Toughest: hole ${worst.h} at ${fmtD(worst.avg)} a visit. Best: hole ${best.h} at ${fmtD(best.avg)}.`:"Average against par for each hole you've played."}</p>
+  <article class="cardx" id="holes"><h3>${IC.flag} Hole by hole</h3><p class="take">${played.length>=3?`Toughest: hole ${worst.h} at ${fmtD(worst.avg)} a visit. Best: hole ${best.h} at ${fmtD(best.avg)}.`:"Average against par for each hole you've played."}</p>
     <div class="div">${A.map(x=>`<button class="drow" data-hole="${x.h}"><span class="num">${x.h}</span><span class="dtrack"><i class="mid"></i>${x.n?`<i class="dbar" style="${x.avg<0?`right:50%;width:${-x.avg/mx*50}%;background:#E0607E`:`left:50%;width:${Math.max(1,x.avg/mx*50)}%;background:${x.avg<=0.9?"#9aa7a0":x.avg<=1.6?"#5E9BE0":"#2B5DA8"}`}"></i>`:""}</span><b class="num">${x.n?fmtD(x.avg):"–"}</b></button>`).join("")}</div>
     <p class="note">Left of the line is under par, right is over. Tap a hole to replay it.</p></article>
-  <article class="cardx" id="putts"><h3>Putting</h3><p class="take">${pr.length?`${pa.toFixed(1)} putts per 18 holes over your last ${pr.length} round${pr.length>1?"s":""}.${pa<=32?" Solid on the greens.":pa>=36?" The greens are where the quickest shots are.":""}`:"Putts show here once you've played 9 holes."}</p>
+  <article class="cardx" id="putts"><h3>${IC.target} Putting</h3><p class="take">${pr.length?`${pa.toFixed(1)} putts per 18 holes over your last ${pr.length} round${pr.length>1?"s":""}.${pa<=32?" Solid on the greens.":pa>=36?" The greens are where the quickest shots are.":""}`:"Putts show here once you've played 9 holes."}</p>
     <div class="vbars">${pr.map(f=>`<button data-round="${esc(f.r.id)}" title="${esc(fmtDate(f.r.date))}: ${f.t.putts} putts over ${f.t.played} holes. Click to open"><b class="num">${f.t.putts}</b><span style="height:${f.t.putts/pm*100}%"></span><small>${new Date(f.r.date+"T12:00").toLocaleDateString(undefined,{day:"numeric",month:"short"})}</small></button>`).join("")}</div></article>
   <h2 class="sec">Rounds</h2>${[...rs].reverse().map(r=>{const t=totals(r);return`<button class="rrow" data-round="${esc(r.id)}"><b class="num">${t.score}</b><span><b>${esc(fmtDate(r.date))}</b><br><span class="muted">${TEES[r.tee][0]} tees, ${vsPar(t.score-t.par)} over ${t.played} holes${r.done?"":", in progress"}</span></span><i>›</i></button>`}).join("")}
   ${backupBox()}`}
+function teeSide(f,p){const S=samples(f);let bi=0,bd=1e9;S.forEach((q,i)=>{const x=dist(q,p);if(x<bd){bd=x;bi=i}});const a=S[Math.min(bi,S.length-2)],b=S[Math.min(bi,S.length-2)+1];return (b.x-a.x)*(p.y-a.y)-(b.y-a.y)*(p.x-a.x)>0?"L":"R"}
+function teeShots(){const out=[];for(const r of DONE())for(let h=1;h<=18;h++){const H=r.holes[h];if(!H||!H.done||HOLES[h-1][0]<4||!H.shots.length)continue;const s=H.shots[0];if(!s.to)continue;
+    const k=s.lie==="F"||s.lie==="G"||s.lie==="H"?"F":teeSide(frame(h,r.tee),s.to);out.push({k,d:s.d||0,h,rid:r.id,date:r.date,club:s.club})}
+  if(!out.length)return"";const last=out.slice(-28),n=last.length,c={L:0,F:0,R:0};last.forEach(x=>c[x.k]++);const mx=Math.max(...last.map(x=>x.d),1),col={L:"#E23C47",F:"#D0F500",R:"#F5B914"},nm={L:"Left miss",F:"Fairway",R:"Right miss"};
+  const pc=k=>Math.round(c[k]/n*100),side=c.L>c.R*1.5?"left":c.R>c.L*1.5?"right":null;
+  return `<article class="cardx" id="tees"><h3>${IC.tee} Tee shots</h3><p class="take">${pc("F")}% of your last ${n} drives on par 4s and 5s found the fairway.${side?` When you miss, it's mostly ${side}.`:""}</p>
+  <div class="tbars" role="img" aria-label="Last ${n} tee shots by result">${last.map(x=>`<button data-hole="${x.h}" data-rid="${esc(x.rid)}" title="${esc(fmtDate(x.date))}, hole ${x.h}: ${x.d} m, ${nm[x.k].toLowerCase()}. Click to open"><span style="height:${Math.max(12,x.d/mx*100)}%;background:${col[x.k]}"></span></button>`).join("")}${Array.from({length:Math.max(0,28-n)},()=>`<i></i>`).join("")}</div>
+  <div class="tleg">${["L","F","R"].map(k=>`<div><span><i style="background:${col[k]}"></i>${nm[k]}</span><b class="num">${pc(k)}%</b></div>`).join("")}</div></article>`}
 function backupBox(){return`<details class="cardx backup"><summary><h3>Back up your rounds</h3></summary><p class="note">This app saves rounds on this phone. Copy a backup now and then and keep it in your notes, so a new phone or a cleared browser doesn't lose them.</p>
   <button class="btn" data-backup>Copy backup</button><textarea id="restore" rows="3" placeholder="Paste a backup here to restore it" aria-label="Backup to restore"></textarea><button class="btn g" data-restore>Restore from backup</button></details>`}
 
 // ---------- hole and round sheets ----------
 function miniHole(tee,h,shots){const f=frame(h,tee),xs=f.P.map(p=>p.x),x0=Math.min(...xs)-45,x1=Math.max(...xs)+45,y0=-25,y1=f.pin.y+30;
   let s=`<svg class="mini" viewBox="${x0} ${-y1} ${x1-x0} ${y1-y0}" preserveAspectRatio="xMidYMid meet">${worldSvg({tee},h)}`;let p={x:0,y:0};
-  (shots||[]).forEach(sh=>{const a=sh.from||p,b=sh.to,col=sh.lie==="O"?"#e5484d":"#fff";s+=`<line x1="${a.x}" y1="${-a.y}" x2="${b.x}" y2="${-b.y}" stroke="${col}" stroke-width="2.5" vector-effect="non-scaling-stroke" ${sh.lie==="O"?'stroke-dasharray="5 5"':""}/><circle cx="${b.x}" cy="${-b.y}" r="3.5" fill="${col}"/>`;p=sh.lie==="O"?(sh.from||p):sh.to});
-  return s+`<circle cx="0" cy="${-f.pin.y}" r="3" fill="#ffd23f"/></svg>`}
+  (shots||[]).forEach(sh=>{const a=sh.from||p,b=sh.to,col=sh.lie==="O"?"#E23C47":"#fff";s+=`<line x1="${a.x}" y1="${-a.y}" x2="${b.x}" y2="${-b.y}" stroke="${col}" stroke-width="2.5" vector-effect="non-scaling-stroke" ${sh.lie==="O"?'stroke-dasharray="5 5"':""}/><circle cx="${b.x}" cy="${-b.y}" r="3.5" fill="${col}"/>`;p=sh.lie==="O"?(sh.from||p):sh.to});
+  return s+`<circle cx="0" cy="${-f.pin.y}" r="3" fill="#D0F500"/></svg>`}
 function holeSheet(h,rid){const x=holeAgg()[h-1],[par,si,,,,note]=HOLES[h-1],r=rid?S.rounds[rid]:(x.last?S.rounds[x.last]:null),H=r&&r.holes[h];
-  sheet(`<div class="shead"><h2>Hole ${h}</h2><button class="xbtn" data-x aria-label="Close">✕</button></div><p class="note" style="margin:0">Par ${par}, ${HOLES[h-1][TEES[S.tee][1]]} m from the ${TEES[S.tee][0].toLowerCase()} tees, stroke ${si}. ${esc(note)}</p>
+  sheet(`<div class="shead"><h2>Hole ${h}</h2><button class="xbtn" data-x aria-label="Close">${IC.x}</button></div><p class="note" style="margin:0">Par ${par}, ${HOLES[h-1][TEES[S.tee][1]]} m from the ${TEES[S.tee][0].toLowerCase()} tees, stroke ${si}. ${esc(note)}</p>
   <div class="minibox">${miniHole(r?r.tee:S.tee,h,H&&H.shots)}${H&&H.done?`<div class="minitag">${esc(fmtDate(r.date))}: ${H.score} (${esc(NAMES[H.score-par]||vsPar(H.score-par))})</div>`:""}</div>
   ${x.n?`<div class="row3 kpis"><div><b class="num">${fmtD(x.avg)}</b><span>Average vs par</span></div><div><b class="num">${x.best}</b><span>Best score</span></div><div><b class="num">${x.n}</b><span>Times played</span></div></div>`:`<p class="note">You haven't played this hole in a logged round yet.</p>`}
   <button class="btn g" data-x>Close</button>`)}
 function roundSheet(id){const r=S.rounds[id];if(!r)return;const t=totals(r);
-  sheet(`<div class="shead"><h2>${esc(fmtDate(r.date))}</h2><button class="xbtn" data-x aria-label="Close">✕</button></div>
+  sheet(`<div class="shead"><h2>${esc(fmtDate(r.date))}</h2><button class="xbtn" data-x aria-label="Close">${IC.x}</button></div>
   <div class="row3 kpis"><div><b class="num">${t.score}</b><span>${vsPar(t.score-t.par)} over ${t.played}</span></div><div><b class="num">${t.putts}</b><span>Putts</span></div><div><b class="num">${t.firN?Math.round(t.fir/t.firN*100)+"%":"–"}</b><span>Fairways</span></div></div>
   <div class="holes18">${Array.from({length:18},(_,i)=>{const H=r.holes[i+1],d=H&&H.done?H.score-HOLES[i][0]:null;return`<button data-hole="${i+1}" data-rid="${esc(id)}" class="${d==null?"":d<0?"u":d>0?"o":"p"}"><small>${i+1}</small><b class="num">${H&&H.done?H.score:"·"}</b></button>`}).join("")}</div>
   <p class="note" style="margin:0">Tap a hole to replay your shots on the map.</p>
@@ -607,7 +778,7 @@ function roundSheet(id){const r=S.rounds[id];if(!r)return;const t=totals(r);
 // ---------- round story ----------
 function storyOf(r){const t=totals(r),A=[];for(let h=1;h<=18;h++){const H=r.holes[h];if(H&&H.done)A.push({h,d:H.score-HOLES[h-1][0],H})}
   const best=[...A].sort((a,b)=>a.d-b.d||a.h-b.h)[0],drives=A.flatMap(x=>x.H.shots.filter(s=>s.club==="D"&&s.lie!=="O"&&!s.mis)),long=drives.sort((a,b)=>b.d-a.d)[0];
-  const S1=[`<div class="slide s1"><svg class="wreath" viewBox="0 0 200 120" aria-hidden="true">${[...Array(9)].map((_,i)=>{const a=(200+i*14)*Math.PI/180;return`<ellipse cx="${100+70*Math.cos(a)}" cy="${70+60*Math.sin(a)}" rx="5" ry="11" transform="rotate(${200+i*14+90} ${100+70*Math.cos(a)} ${70+60*Math.sin(a)})" fill="#ffd23f"/><ellipse cx="${100-70*Math.cos(a)}" cy="${70+60*Math.sin(a)}" rx="5" ry="11" transform="rotate(${-(200+i*14+90)} ${100-70*Math.cos(a)} ${70+60*Math.sin(a)})" fill="#ffd23f"/>`}).join("")}</svg><b class="num huge" data-count="${t.score}" data-dp="0">${t.score}</b><p>${vsPar(t.score-t.par)} over ${t.played} holes at Clovelly</p></div>`];
+  const S1=[`<div class="slide s1"><svg class="wreath" viewBox="0 0 200 120" aria-hidden="true">${[...Array(9)].map((_,i)=>{const a=(200+i*14)*Math.PI/180;return`<ellipse cx="${100+70*Math.cos(a)}" cy="${70+60*Math.sin(a)}" rx="5" ry="11" transform="rotate(${200+i*14+90} ${100+70*Math.cos(a)} ${70+60*Math.sin(a)})" fill="#D0F500"/><ellipse cx="${100-70*Math.cos(a)}" cy="${70+60*Math.sin(a)}" rx="5" ry="11" transform="rotate(${-(200+i*14+90)} ${100-70*Math.cos(a)} ${70+60*Math.sin(a)})" fill="#D0F500"/>`}).join("")}</svg><b class="num huge" data-count="${t.score}" data-dp="0">${t.score}</b><p>${vsPar(t.score-t.par)} over ${t.played} holes at Clovelly</p></div>`];
   if(best)S1.push(`<div class="slide"><span class="kick">Best hole</span><b class="num huge">${best.h}</b><p>${esc(NAMES[best.d]||vsPar(best.d))} on the par ${HOLES[best.h-1][0]}. ${esc(HOLES[best.h-1][5])}</p></div>`);
   if(long)S1.push(`<div class="slide"><span class="kick">Longest drive</span><b class="num huge" data-count="${long.d}" data-dp="0">${long.d}</b><p>metres. Your driver average is now ${clubStats().D.est} m.</p></div>`);
   S1.push(`<div class="slide"><span class="kick">Off the tee and into the green</span><div class="rings">${ring(t.firN?t.fir/t.firN:0,"Fairways",t.firN?`${t.fir} of ${t.firN}`:"–")}${ring(t.girN?t.gir/t.girN:0,"Greens",t.girN?`${t.gir} of ${t.girN}`:"–")}</div></div>`);
@@ -615,14 +786,14 @@ function storyOf(r){const t=totals(r),A=[];for(let h=1;h<=18;h++){const H=r.hole
   return S1}
 function ring(v,l,sub){const C=2*Math.PI*42;return`<div class="ring"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" class="rbg"/><circle cx="50" cy="50" r="42" class="rfg" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-v)}" style="--c:${C}"/></svg><b class="num">${Math.round(v*100)}%</b><span>${l}<br>${sub}</span></div>`}
 function storySheet(id){const r=S.rounds[id];if(!r)return;const sl=storyOf(r);
-  $("sheet").innerHTML=`<div class="story" role="dialog" aria-modal="true" aria-label="Round story"><div class="stop"><div class="dots">${sl.map((_,i)=>`<i class="${i?"":"on"}"></i>`).join("")}</div><button class="xbtn" data-x aria-label="Close">✕</button></div><div class="slides" id="slides">${sl.join("")}</div><div class="snav"><button data-sp1="-1" aria-label="Previous">‹</button><button data-sp1="1" aria-label="Next">›</button></div></div>`;
+  $("sheet").innerHTML=`<div class="story" role="dialog" aria-modal="true" aria-label="Round story"><div class="stop"><div class="dots">${sl.map((_,i)=>`<i class="${i?"":"on"}"></i>`).join("")}</div><button class="xbtn" data-x aria-label="Close">${IC.x}</button></div><div class="slides" id="slides">${sl.join("")}</div><div class="snav"><button data-sp1="-1" aria-label="Previous">‹</button><button data-sp1="1" aria-label="Next">›</button></div></div>`;
   const el=$("slides");el.addEventListener("scroll",()=>{const i=Math.round(el.scrollLeft/el.clientWidth);document.querySelectorAll(".story .dots i").forEach((d,j)=>d.classList.toggle("on",j===i));countUp(el.children[i])},{passive:true});countUp(el.children[0]);
   if(totals(r).score-totals(r).par<=0)burst()}
 
 // ---------- motion helpers ----------
 const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
 function countUp(root){if(!root)return;root.querySelectorAll("[data-count]").forEach(e=>{if(e._c)return;e._c=1;const to=+e.dataset.count,dp=+e.dataset.dp||0,suf=e.nextElementSibling&&e.nextElementSibling.tagName==="I"?"":"";if(RM){e.textContent=to.toFixed(dp);return}const t0=performance.now();const f=t=>{const k=Math.min(1,(t-t0)/900),v=to*(1-Math.pow(2,-10*k));e.textContent=(k>=1?to:v).toFixed(dp)+suf;if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)})}
-function burst(){if(RM)return;const c=document.createElement("canvas");c.className="burst";document.body.appendChild(c);const W=c.width=innerWidth,H=c.height=innerHeight,x=c.getContext("2d"),cols=["#E0607E","#ffd23f","#ffffff","#A8304F"];
+function burst(){if(RM)return;const c=document.createElement("canvas");c.className="burst";document.body.appendChild(c);const W=c.width=innerWidth,H=c.height=innerHeight,x=c.getContext("2d"),cols=["#E0607E","#D0F500","#ffffff","#A8304F"];
   const P=Array.from({length:90},()=>({x:W/2,y:H*.42,vx:(Math.random()-.5)*12,vy:-Math.random()*13-3,r:Math.random()*5+3,c:cols[Math.random()*4|0],a:Math.random()*6}));const t0=performance.now();
   const f=t=>{const k=(t-t0)/1400;x.clearRect(0,0,W,H);for(const p of P){p.vy+=.35;p.x+=p.vx;p.y+=p.vy;p.a+=.2;x.save();x.globalAlpha=Math.max(0,1-k);x.translate(p.x,p.y);x.rotate(p.a);x.fillStyle=p.c;x.beginPath();x.ellipse(0,0,p.r,p.r*.55,0,0,7);x.fill();x.restore()}if(k<1)requestAnimationFrame(f);else c.remove()};requestAnimationFrame(f)}
 function toast(t){const e=document.createElement("div");e.className="toast";e.textContent=t;document.body.appendChild(e);setTimeout(()=>e.classList.add("out"),1800);setTimeout(()=>e.remove(),2300)}
@@ -667,12 +838,13 @@ document.addEventListener("click",e=>{
   if(d.resume){const x=S.rounds[d.resume];x.done=false;S.cur=x.id;x.hole=nextHole(x)||1;persistRound(x.id);persistSettings();U.tab="play";location.hash="play";render();return}
   if(d.del){sheet(`<h2>Delete this round?</h2><p class="note">Its shots also come out of your club distances.</p><button class="btn" style="background:var(--red)" data-delok="${esc(d.del)}">Delete round</button><button class="btn g" data-x>Keep it</button>`);return}
   if(d.delok){const id=d.delok;if(db)db.doc("rounds/"+id).delete().catch(()=>{});delete S.rounds[id];if(S.cur===id){S.cur=null;persistSettings()}saveLocal();sheet("");render();return}
+  if(d.ca){U.ca=d.ca;render();return}
   if(d.bag){S.bag=S.bag.includes(d.bag)?S.bag.filter(x=>x!==d.bag):[...S.bag,d.bag];persistSettings();render();return}
   if(d.goto){U.tab="rounds";location.hash="rounds";render();setTimeout(()=>$(d.goto)?.scrollIntoView({behavior:RM?"auto":"smooth",block:"start"}),60);return}
   if(d.hole&&!b.closest("svg")){holeSheet(+d.hole,d.rid);return}
   if(d.round){roundSheet(d.round);return}
   if(d.story){storySheet(d.story);return}
-  if(d.mix){const i=+d.mix,list=holeAgg().filter(x=>x.mix[i]);sheet(`<div class="shead"><h2>${MIX[i][0]}</h2><button class="xbtn" data-x aria-label="Close">✕</button></div><p class="note" style="margin:0">Holes where this has happened, and how often.</p><div class="holes18">${list.map(x=>`<button data-hole="${x.h}"><small>Hole ${x.h}</small><b class="num">${x.mix[i]}×</b></button>`).join("")||"<p class='note'>None yet.</p>"}</div>`);return}
+  if(d.mix){const i=+d.mix,list=holeAgg().filter(x=>x.mix[i]);sheet(`<div class="shead"><h2>${MIX[i][0]}</h2><button class="xbtn" data-x aria-label="Close">${IC.x}</button></div><p class="note" style="margin:0">Holes where this has happened, and how often.</p><div class="holes18">${list.map(x=>`<button data-hole="${x.h}"><small>Hole ${x.h}</small><b class="num">${x.mix[i]}×</b></button>`).join("")||"<p class='note'>None yet.</p>"}</div>`);return}
   if(d.sp1){const el=$("slides");el.scrollBy({left:el.clientWidth*(+d.sp1),behavior:RM?"auto":"smooth"});return}
   if(has("backup")){const txt=JSON.stringify({v:1,bag:S.bag,tee:S.tee,unit:S.unit,rounds:S.rounds});navigator.clipboard?.writeText(txt).then(()=>toast("Backup copied. Paste it into your notes."),()=>{$("restore").value=txt;$("restore").select();toast("Select all and copy the text in the box.")});return}
   if(has("restore")){try{const o=JSON.parse($("restore").value);let n=0;for(const id in o.rounds||{}){if(!S.rounds[id]){S.rounds[id]=o.rounds[id];persistRound(id);n++}}if(o.bag)S.bag=o.bag;persistSettings();toast(n?`Restored ${n} round${n>1?"s":""}.`:"Nothing new in that backup.");render()}catch(e){toast("That doesn't look like a backup. Copy it again and paste the whole thing.")}return}
