@@ -12,6 +12,8 @@
 <meta name="theme-color" content="#0B110D">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="manifest" href="manifest.json">
+<script src="supabase.js"></script>
+<script>window.SB_URL="https://idukmlikdujolbbffixu.supabase.co";window.SB_KEY="sb_publishable_I2yJCdVqao32n534ffUELQ_mU1NHfNp";</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -479,6 +481,10 @@ body{padding-bottom:calc(52px + env(safe-area-inset-bottom))}
 .touch .recrow{grid-template-columns:1fr}
 html:not(.touch) .panel::before{display:none}
 .panel::after{content:"";position:absolute;left:0;right:0;top:0;height:22px}
+
+.av{color:#fff;padding:0;min-height:0}.av .ic{width:20px;height:20px;margin:auto}.av.on{border-color:var(--lime);box-shadow:0 0 0 3px #d0f50033}
+.authf{display:grid;gap:8px;margin:0}.authf input{min-height:48px;border-radius:14px;border:1px solid #ffffff26;background:#ffffff0f;color:#fff;padding:0 14px;font-size:16px}
+.authf input::placeholder{color:#ffffff73}
 </style>
 </head>
 <body>
@@ -534,11 +540,11 @@ const vsPar=d=>d===0?"Even":(d>0?"+"+d:String(d));
 const clubName=id=>id?(CLUBS.find(c=>c[0]===id)||[,id])[1]:"Shot";
 
 // ---------- storage ----------
-function saveLocal(){try{localStorage.setItem("clovelly-golf",JSON.stringify({bag:S.bag,tee:S.tee,rounds:S.rounds,cur:S.cur,unit:S.unit}))}catch(e){}}
+function saveLocal(){try{localStorage.setItem("clovelly-golf",JSON.stringify({bag:S.bag,tee:S.tee,rounds:S.rounds,cur:S.cur,unit:S.unit,supd:S.supd||0}))}catch(e){}}
 function loadLocal(){try{const d=JSON.parse(localStorage.getItem("clovelly-golf")||"null");if(d)Object.assign(S,d)}catch(e){}}
 const pending={},busy={};
-function persistRound(id){saveLocal();if(!db)return;clearTimeout(pending[id]);pending[id]=setTimeout(()=>{delete pending[id];write("rounds/"+id)},700)}
-function persistSettings(){saveLocal();if(db)write("settings/me")}
+function persistRound(id){if(S.rounds[id])S.rounds[id].upd=Date.now();saveLocal();CLOUD.round(id);if(!db)return;clearTimeout(pending[id]);pending[id]=setTimeout(()=>{delete pending[id];write("rounds/"+id)},700)}
+function persistSettings(){S.supd=Date.now();saveLocal();CLOUD.settings();if(db)write("settings/me")}
 const docData=p=>p==="settings/me"?{bag:S.bag,tee:S.tee,cur:S.cur||null,unit:S.unit||"m"}:S.rounds[p.split("/")[1]];
 async function write(path){if(busy[path]){busy[path]="again";return}const data=docData(path);if(!data)return;busy[path]=1;try{await db.doc(path).set(JSON.parse(JSON.stringify(data)))}catch(e){console.log("save failed",e)}const again=busy[path]==="again";busy[path]=0;if(again)write(path)}
 async function connect(){
@@ -550,6 +556,35 @@ async function connect(){
     if(!q.metadata?.fromCache)for(const id in S.rounds)if(!q.docs.some(d=>d.id===id))write("rounds/"+id);
     saveLocal();if(!U.pend&&!$("sheet").innerHTML)render()},()=>{});
 }
+
+// ---------- cloud: Supabase sign-in and sync (Home Screen app only) ----------
+const CLOUD={sb:null,user:null,busy:{},q:{},
+  init(){if(!window.SB_URL||!window.supabase)return;try{this.sb=supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}})}catch(e){return}
+    this.sb.auth.onAuthStateChange((ev,ses)=>{const was=this.user;this.user=ses?ses.user:null;if(this.user&&(!was||was.id!==this.user.id))this.pull(false);if(!$("sheet").innerHTML)render()});
+    this.sb.auth.getSession().then(({data})=>{this.user=data.session?data.session.user:null;if(this.user)this.pull(false);else{let asked=null;try{asked=localStorage.getItem("clovelly-asked")}catch(e){}if(!asked)setTimeout(()=>{if(!$("sheet").innerHTML&&!this.user)this.sheet()},900)}render()})},
+  round(id){if(!this.sb||!this.user)return;clearTimeout(this.q[id]);this.q[id]=setTimeout(()=>this.pushRound(id),900)},
+  async pushRound(id){const r=S.rounds[id];if(!r)return;const {error}=await this.sb.from("rounds").upsert({user_id:this.user.id,id,data:JSON.parse(JSON.stringify(r)),updated_at:new Date(r.upd||Date.now()).toISOString()},{onConflict:"user_id,id"});if(error)console.log("sync",error.message)},
+  settings(){if(!this.sb||!this.user)return;clearTimeout(this.q._s);this.q._s=setTimeout(async()=>{const {error}=await this.sb.from("settings").upsert({user_id:this.user.id,data:{bag:S.bag,tee:S.tee,unit:S.unit||"m",cur:S.cur||null},updated_at:new Date(S.supd||Date.now()).toISOString()},{onConflict:"user_id"});if(error)console.log("sync",error.message)},700)},
+  async del(id){if(!this.sb||!this.user)return;await this.sb.from("rounds").delete().eq("user_id",this.user.id).eq("id",id)},
+  async pull(loud){if(!this.sb||!this.user)return;const [rr,ss]=await Promise.all([this.sb.from("rounds").select("id,data,updated_at"),this.sb.from("settings").select("data,updated_at").maybeSingle()]);
+    if(rr.error){if(loud)toast("Couldn't reach the server. Your rounds are still on this phone.");return}
+    const remote={};let up=0,down=0;for(const row of rr.data){remote[row.id]=1;const l=S.rounds[row.id],rt=Date.parse(row.updated_at)||0;if(!l||(l.upd||0)<rt-500){S.rounds[row.id]={...row.data,upd:rt};down++}else if((l.upd||0)>rt+500){this.pushRound(row.id);up++}}
+    for(const id in S.rounds)if(!remote[id]){this.pushRound(id);up++}
+    if(ss.data){const rt=Date.parse(ss.data.updated_at)||0;if((S.supd||0)<rt-500){const d=ss.data.data||{};if(d.bag)S.bag=d.bag;if(d.tee)S.tee=d.tee;if(d.unit)S.unit=d.unit;if(d.cur!==undefined&&!S.cur)S.cur=d.cur;S.supd=rt}else this.settings()}else this.settings();
+    saveLocal();if(!U.pend&&!$("sheet").innerHTML)render();else if(loud)sheet("");if(loud)toast(down||up?`Synced: ${down} round${down===1?"":"s"} in, ${up} out.`:"All synced.")},
+  sheet(){if(!this.sb){sheet(`<div class="shead"><h2>Save rounds online</h2><button class="xbtn" data-x aria-label="Close">${IC.x}</button></div><p class="note">Sign-in works in the Home Screen app at vjuanru.github.io/clovelly-golf. This version saves in your Claude account instead.</p><button class="btn g" data-x>Close</button>`);return}
+    if(this.user){sheet(`<div class="shead"><h2>Your account</h2><button class="xbtn" data-x aria-label="Close">${IC.x}</button></div><p class="note" style="margin:0">Signed in as <b style="color:#fff">${esc(this.user.email)}</b>. Every shot and round saves online as you play, so a new phone or a cleared browser won't lose anything.</p><button class="btn y" data-syncnow>Sync now</button><button class="btn g" data-signout>Sign out</button>`);return}
+    sheet(`<div class="shead"><h2>Save your rounds online</h2><button class="xbtn" data-x aria-label="Close">${IC.x}</button></div><p class="note" style="margin:0">Sign in and every round is backed up as you play, and shows up on any phone you sign in on. Rounds already on this phone come along.</p>
+      <form class="authf" onsubmit="return false"><input id="aemail" type="email" autocomplete="username" inputmode="email" placeholder="Email" aria-label="Email"><input id="apass" type="password" autocomplete="current-password" placeholder="Password (6+ characters)" aria-label="Password"></form>
+      <p class="note" id="amsg" role="status" style="margin:0"></p>
+      <div class="row2"><button class="btn g" data-signup>Create account</button><button class="btn y" data-signin>Sign in</button></div><button class="btn g" data-later style="background:none;border:0;min-height:36px">Not now</button>`)},
+  async auth(up){const em=($("aemail")?.value||"").trim(),pw=$("apass")?.value||"",msg=$("amsg");if(!em||pw.length<6){msg.textContent="Enter your email and a password of at least 6 characters.";return}
+    msg.textContent=up?"Creating your account…":"Signing in…";
+    const {data,error}=up?await this.sb.auth.signUp({email:em,password:pw,options:{emailRedirectTo:location.origin+location.pathname}}):await this.sb.auth.signInWithPassword({email:em,password:pw});
+    if(error){msg.textContent=/confirm/i.test(error.message)?"Check your email and tap the confirm link first, then sign in here.":/invalid/i.test(error.message)?"That email and password don't match. Try again, or create an account.":error.message;return}
+    if(up&&!data.session){msg.textContent="Account created. Check your email and tap the confirm link, then come back and sign in.";return}
+    try{localStorage.setItem("clovelly-asked","1")}catch(e){}sheet("");toast("Signed in. Your rounds now save online.")},
+  async out(){await this.sb.auth.signOut();this.user=null;sheet("");render();toast("Signed out. Rounds stay on this phone.")}};
 
 // ---------- club distances (learned from your shots) ----------
 function allShots(){const out=[];for(const r of Object.values(S.rounds))for(const h in r.holes)for(const s of r.holes[h].shots)out.push({...s,h:+h,tee:r.tee});return out}
@@ -867,7 +902,7 @@ function homeView(){
   const L=k=>HOLES.reduce((a,h)=>a+h[TEES[k][1]],0),open=Object.values(S.rounds).filter(r=>!r.done).sort((a,b)=>b.started-a.started)[0];
   const now=new Date();
   return `<section class="hero"><div class="vwrap" id="vwrap">${courseSvg()}</div><button class="glass d3 homed3 ${U.homeIso?"on":""}" data-hiso aria-label="Tilt the course map into 3D">3D</button><div class="shade" aria-hidden="true"></div>
-    <div class="hbar"><span class="av" aria-hidden="true">J</span><span class="brand"><img class="crest" src="logo.png" alt="">Clovelly</span><button class="glass ib" data-t="rounds" aria-label="Your stats">${IC.grid}</button></div>
+    <div class="hbar"><button class="av ${CLOUD.user?"on":""}" data-account aria-label="${CLOUD.user?"Your account, synced":"Sign in to save your rounds online"}">${CLOUD.user?esc(CLOUD.user.email[0].toUpperCase()):`<svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c1.2-3.6 4-5.5 7-5.5s5.8 1.9 7 5.5"/></svg>`}</button><span class="brand"><img class="crest" src="logo.png" alt="">Clovelly</span><button class="glass ib" data-t="rounds" aria-label="Your stats">${IC.grid}</button></div>
     <div class="hello"><div class="chips2"><span class="chip lime">${open?"Round open":"Home course"}</span><span class="chip dark">Par 72</span></div><h1>Clovelly Country Club</h1>
       <div class="meta">${IC.cal}<span>${now.toLocaleDateString(undefined,{day:"numeric",month:"short",year:"numeric"})}</span>${IC.clock}<span>${now.toLocaleTimeString(undefined,{hour:"numeric",minute:"2-digit"})}</span></div></div>
     <section class="startbox glass">
@@ -1008,11 +1043,16 @@ document.addEventListener("click",e=>{
   if(has("x")){sheet("");return}
   if(d.t){U.tab=d.t;location.hash=d.t;render();scrollTo(0,0);return}
   if(has("hiso")){U.homeIso=!U.homeIso;$("vwrap").classList.toggle("iso",U.homeIso);b.classList.toggle("on",U.homeIso);return}
+  if(has("account")){CLOUD.sheet();return}
+  if(has("signin")||has("signup")){CLOUD.auth(has("signup"));return}
+  if(has("signout")){CLOUD.out();return}
+  if(has("syncnow")){CLOUD.pull(true);return}
+  if(has("later")){try{localStorage.setItem("clovelly-asked","1")}catch(e){}sheet("");return}
   if(d.tee){S.tee=d.tee;persistSettings();render();return}
   if(d.start){startGPS();const id="r"+Date.now();S.rounds[id]={id,date:today(),started:Date.now(),tee:S.tee,hole:+d.start,holes:{},done:false};S.cur=id;U.club=null;U.pend=null;persistRound(id);persistSettings();render();return}
   if(d.resume){const x=S.rounds[d.resume];x.done=false;S.cur=x.id;x.hole=nextHole(x)||1;persistRound(x.id);persistSettings();U.tab="play";location.hash="play";render();return}
   if(d.del){sheet(`<h2>Delete this round?</h2><p class="note">Its shots also come out of your club distances.</p><button class="btn" style="background:var(--red)" data-delok="${esc(d.del)}">Delete round</button><button class="btn g" data-x>Keep it</button>`);return}
-  if(d.delok){const id=d.delok;if(db)db.doc("rounds/"+id).delete().catch(()=>{});delete S.rounds[id];if(S.cur===id){S.cur=null;persistSettings()}saveLocal();sheet("");render();return}
+  if(d.delok){const id=d.delok;CLOUD.del(id);if(db)db.doc("rounds/"+id).delete().catch(()=>{});delete S.rounds[id];if(S.cur===id){S.cur=null;persistSettings()}saveLocal();sheet("");render();return}
   if(d.ca){U.ca=d.ca;render();const c=document.querySelector(".ca");c&&c.scrollIntoView({behavior:RM?"auto":"smooth",block:"nearest"});return}
   if(d.bag){S.bag=S.bag.includes(d.bag)?S.bag.filter(x=>x!==d.bag):[...S.bag,d.bag];persistSettings();render();return}
   if(d.goto){U.tab="rounds";location.hash="rounds";render();setTimeout(()=>$(d.goto)?.scrollIntoView({behavior:RM?"auto":"smooth",block:"start"}),60);return}
@@ -1061,7 +1101,7 @@ document.addEventListener("change",e=>{if(e.target.id==="left")setLeft(Math.max(
 addEventListener("keydown",e=>{if(e.key==="Escape")sheet("")});
 addEventListener("hashchange",()=>{const t=location.hash.slice(1);if(["play","clubs","rounds"].includes(t)){U.tab=t;render()}});
 
-function start(data){loadLocal();startGPS();if(data&&data.U)Object.assign(U,data.U);const t=location.hash.slice(1);if(["play","clubs","rounds"].includes(t))U.tab=t;render();connect()}
+function start(data){loadLocal();CLOUD.init();startGPS();if(data&&data.U)Object.assign(U,data.U);const t=location.hash.slice(1);if(["play","clubs","rounds"].includes(t))U.tab=t;render();connect()}
 window.claude?.hot?.snapshot?.(()=>({U:{tab:U.tab,club:U.club,pend:U.pend}}));
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
 }
