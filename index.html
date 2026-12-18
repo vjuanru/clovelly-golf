@@ -354,12 +354,56 @@ main:not(.home) .spills{padding:0;margin:0 0 6px}
 .stage svg.ic{position:static;inset:auto;width:20px;height:20px;display:inline-block}.stage .meta svg.ic{width:17px;height:17px}.stage .tiph svg.spark{width:22px;height:22px}
 .stage .ib svg.ic{position:absolute;left:50%;top:50%;right:auto;bottom:auto;width:22px;height:22px}
 .tools button svg.ic{width:22px;height:22px}
+
+/* ===== motion + 3D ===== */
+.sheet{animation:none!important}#app.enter{animation:none}
+nav.tabs button[aria-current=true]::after{display:none}
+.tabline{position:absolute;left:0;bottom:9px;width:24px;height:3px;border-radius:2px;background:var(--lime);box-shadow:0 0 10px #d0f50080;transform-origin:center;pointer-events:none}
+#ovs{pointer-events:none}
+.stage{background:linear-gradient(#0b110d 0%,#16211a 38%,#1d2a1f 60%)}
+.stage #svg{will-change:transform}
+.stage.iso .shade{height:300px}
+.d3{font:800 13px Urbanist,sans-serif;letter-spacing:.04em;color:#fff}
+.d3.on{background:var(--lime)!important;color:#0d130f!important;border-color:var(--lime)!important}
+.homed3{position:absolute;z-index:2;right:14px;top:calc(env(safe-area-inset-top) + 168px);width:48px;height:48px;border-radius:50%}
+.vwrap{transition:transform .8s cubic-bezier(.2,1.15,.3,1);transform-origin:50% 62%}
+.vwrap.iso{transform:perspective(900px) rotateX(46deg) scale(1.18)}
+@media(prefers-reduced-motion:no-preference){
+ .chart .tline{stroke-dasharray:1;animation:dl 1.2s cubic-bezier(.3,.7,.2,1) both}
+ @keyframes dl{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+ .chart .pt{transform-box:fill-box;transform-origin:center;animation:pop .55s cubic-bezier(.2,1.6,.4,1) both;animation-delay:calc(var(--i)*110ms + 250ms)}
+ @keyframes pop{from{transform:scale(0);opacity:0}}
+ .tbars button span,.vbars span{transform-origin:bottom;animation:grow .7s cubic-bezier(.2,1.25,.4,1) both;animation-delay:calc(var(--i)*22ms + 100ms)}
+ @keyframes grow{from{transform:scaleY(0)}}
+ .mixbar .seg{transform-origin:left;animation:growx .8s cubic-bezier(.2,1,.3,1) both}
+ @keyframes growx{from{transform:scaleX(0)}}
+ .rgrow .dt{animation:slide .8s cubic-bezier(.2,1.3,.4,1) both;animation-delay:calc(var(--i)*40ms)}
+ .rgrow .ln{transform-origin:left;animation:growx .7s cubic-bezier(.2,1,.3,1) both;animation-delay:calc(var(--i)*40ms + 120ms)}
+ @keyframes slide{from{transform:translateX(-140px);opacity:0}}
+ .spill{animation:rise2 .6s cubic-bezier(.2,1.2,.4,1) both}.spill:nth-child(2){animation-delay:50ms}.spill:nth-child(3){animation-delay:100ms}.spill:nth-child(4){animation-delay:150ms}
+ @keyframes rise2{from{transform:translateY(14px);opacity:0}}
+ .ball{animation:breathe 4s ease-in-out infinite}@keyframes breathe{50%{box-shadow:0 -10px 80px 18px #d0f50066}}
+}
+/* club range chart */
+.rgs{position:relative;display:grid;gap:2px;margin-top:8px;padding-top:18px}
+.rgax{position:absolute;left:44px;right:58px;top:0;height:14px}.rgax span{position:absolute;transform:translateX(-50%);font-size:11px;color:#ffffff66}
+.rgrow{display:grid;grid-template-columns:36px 1fr 50px;gap:8px;align-items:center;min-height:36px;padding:0;border-radius:10px;width:100%;text-align:left}
+.rgrow:hover{background:#ffffff08}
+.rgrow>span.num{font-size:14px;color:#ffffffb3}
+.rg{position:relative;height:24px}
+.rg .tk{position:absolute;top:0;bottom:0;width:1px;background:#ffffff12}
+.rg::before{content:"";position:absolute;left:0;right:0;top:11px;height:2px;border-radius:1px;background:#ffffff0f}
+.rg .ln{position:absolute;top:10px;height:4px;border-radius:2px;background:#d0f50066}
+.rg .dt{position:absolute;top:5px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 3px #0f1611,0 0 12px #d0f50088}
+.rg .dt.gs{background:#0f1611;border:2px dashed #d0f500aa;box-shadow:none}
+.rgrow>b{text-align:right;font-size:17px}.rgrow>b small{font-size:11px;color:#ffffff80;margin-left:2px;font-weight:600}
+.cgrid b em{font-style:normal}
 </style>
 </head>
 <body>
 <header><div class="row" id="hdr"><div class="mid"><h1>Clovelly</h1><small>Round tracker</small></div></div></header>
 <main id="app"><p class="muted">Loading your rounds…</p></main>
-<nav class="tabs"><button data-t="play">Course</button><button data-t="rounds">Stats</button><button data-t="clubs">Clubs</button></nav>
+<nav class="tabs"><i class="tabline" aria-hidden="true"></i><button data-t="play">Course</button><button data-t="rounds">Stats</button><button data-t="clubs">Clubs</button></nav>
 <div id="play"></div>
 <div id="sheet"></div>
 <script>
@@ -473,8 +517,9 @@ function me(){if(!G.on||!G.ll)return null;const r=cur(),f=frame(r.hole,r.tee),la
 function totals(r){let score=0,par=0,played=0,putts=0,fir=0,firN=0,gir=0,girN=0;for(let h=1;h<=18;h++){const H=r.holes[h];if(!H||!H.done)continue;const p=HOLES[h-1][0];played++;score+=H.score;par+=p;putts+=H.putts||0;
   if(H.shots.length){if(p>3){firN++;if(H.shots[0].lie==="F"||H.shots[0].lie==="G")fir++}girN++;let n=0,ok=false;for(const s of H.shots){n+=1+(s.lie==="W"||s.lie==="O"?1:0);if(s.lie==="G"||s.lie==="H"){ok=n<=p-2;break}}if(ok)gir++}}
   return{score,par,played,putts,fir,firN,gir,girN}}
+let TABX=null,HOMEDONE=false;const TABS=["play","rounds","clubs"];
 function render(){
-  document.querySelectorAll("nav.tabs button").forEach(b=>b.setAttribute("aria-current",b.dataset.t===U.tab));
+  document.querySelectorAll("nav.tabs button").forEach(b=>{b.setAttribute("aria-current",b.dataset.t===U.tab);if(b.dataset.t===U.tab){const ln=document.querySelector(".tabline"),x=b.offsetLeft+b.offsetWidth/2-12,px=TABX;ln.style.transform=`translateX(${x}px)`;if(px!=null&&px!==x)springAnim(ln,v=>({transform:`translateX(${px+(x-px)*v}px) scaleX(${1+Math.sin(Math.min(v,1)*Math.PI)*1.4})`}),{w:15,z:.75});TABX=x}});
   const r=cur(),playing=!!(r&&U.tab==="play");
   document.body.classList.toggle("playing",playing);
   document.documentElement.style.setProperty("--navh",(document.querySelector("nav.tabs").offsetHeight||64)+"px");
@@ -482,8 +527,12 @@ function render(){
   $("play").innerHTML="";
   $("hdr").innerHTML=`<div class="mid"><h1>Clovelly</h1><small>Round tracker</small></div>`;
   const prev=$("app").dataset.tab;$("app").innerHTML=U.tab==="clubs"?clubsView():U.tab==="rounds"?statsView():homeView();$("app").dataset.tab=U.tab;
-  $("app").classList.toggle("home",U.tab==="play");if(prev!==U.tab&&!RM){$("app").classList.remove("enter");void $("app").offsetWidth;$("app").classList.add("enter")}countUp($("app"));
+  $("app").classList.toggle("home",U.tab==="play");if(prev&&prev!==U.tab){const dir=TABS.indexOf(U.tab)>TABS.indexOf(prev)?1:-1;springAnim($("app"),v=>({transform:`translateX(${(1-v)*dir*46}px)`,opacity:Math.min(1,v*1.6)}),{w:13,z:.86})}countUp($("app"));
   $("valley")?.querySelectorAll(".hl").forEach(g=>g.addEventListener("click",()=>holeSheet(+g.dataset.hole)));
+  if(U.tab==="play"&&$("valley")&&!HOMEDONE&&!RM&&COURSECUM){HOMEDONE=true;const D=3200,C=COURSECUM;
+    $("valley").querySelectorAll(".hl").forEach(g=>{const h=+g.dataset.hole,dl=C.cum[h]/C.tot*D;g.animate([{opacity:.08},{opacity:1}],{duration:500,delay:dl+150,fill:"backwards",easing:"ease-out"})});
+    const tr=$("tracer"),mo=$("tmo");if(tr&&mo&&mo.beginElement){tr.setAttribute("opacity","1");mo.beginElement();tr.animate([{opacity:1},{opacity:1,offset:.85},{opacity:0}],{duration:D+700,fill:"forwards"})}}
+  if(U.homeIso)$("vwrap")?.classList.add("iso");
 }
 function setupView(){
   const L=k=>HOLES.reduce((a,h)=>a+h[TEES[k][1]],0);
@@ -501,23 +550,24 @@ const ord=n=>n+(n%10===1&&n!==11?"st":n%10===2&&n!==12?"nd":n%10===3&&n!==13?"rd
 function playRender(){
   const r=cur(),h=r.hole,H=hs(r,h),key=h+r.tee;
   if(!$("stage")||$("stage").dataset.k!==key){
-    $("play").innerHTML=`<div class="stage" id="stage" data-k="${key}"><svg id="svg"><g id="world"></g><g id="ovl"></g></svg>
+    $("play").innerHTML=`<div class="stage ${U.iso?"iso":""}" id="stage" data-k="${key}"><svg id="svg"><g id="world"></g></svg><svg id="ovs"><g id="ovl"></g></svg>
     <div id="pills"></div><div class="credit">Imagery: Esri, Maxar, Earthstar Geographics · Map data: OpenStreetMap</div>
     <div class="shade" aria-hidden="true"></div>
     <div class="top"><button class="glass ib" data-end aria-label="End round">${IC.x}</button>
       <div class="topmid"><span class="chip lime">Now playing</span><span class="chip live" id="live"><i></i>Live</span></div>
       <button class="glass ib" data-card aria-label="Scorecard">${IC.grid}</button></div>
     <div class="ttl"><h1>Clovelly</h1><div class="meta" id="hinfo"></div></div>
-    <div class="tools"><button class="glass" data-fit aria-label="Reset view">${IC.fit}</button><button class="glass" data-undo aria-label="Undo last shot">${IC.undo}</button><button class="glass" data-score aria-label="Enter score">${IC.plus}</button></div>
+    <div class="tools"><button class="glass d3 ${U.iso?"on":""}" data-iso aria-label="3D view">3D</button><button class="glass" data-fit aria-label="Reset view">${IC.fit}</button><button class="glass" data-undo aria-label="Undo last shot">${IC.undo}</button><button class="glass" data-score aria-label="Enter score">${IC.plus}</button></div>
     <div class="dialrow"><div class="ypill glass" id="dbox"></div>
       <div class="dial glass"><button data-go="${h>1?h-1:18}" aria-label="Previous hole">‹</button><div class="dv"><b>${HOLES[h-1][0]}</b><span>Par</span></div><div class="dball"><b>${h}</b><span>Hole</span></div><div class="dv"><b>${HOLES[h-1][1]}</b><span>Hcp</span></div><button data-go="${h<18?h+1:1}" aria-label="Next hole">›</button></div></div>
     <div class="panel" id="panel"></div></div>`;
-    $("world").innerHTML=worldSvg(r,h);bindStage();PK="";
+    $("world").innerHTML=worldSvg(r,h);bindStage();TILT=U.iso?1:0;isoCss();PK="";LASTK="";
+    if(!RM){const dir=U.dir||1;document.querySelectorAll(".dball b,.dv b").forEach((e,i)=>springAnim(e,v=>({transform:`translateX(${(1-v)*dir*26}px)`,opacity:v}),{w:15,z:.8,delay:i*40}));U.dir=0}
   }
   const sk=key+":"+H.shots.length+":"+H.done;
   $("hinfo").innerHTML=`${IC.cal}<span>${new Date().toLocaleDateString(undefined,{day:"numeric",month:"short",year:"numeric"})}</span>${IC.flag}<span>${len(r,h)} m · ${TEES[r.tee][0]} tees</span>`;$("live").hidden=!me();
   renderPanel();
-  if(sk!==PK){PK=sk;fitView();resetTarget()}
+  if(sk!==PK){const was=PK&&V?{...V}:null;PK=sk;fitView();resetTarget();camFrom(was)}
   draw();
 }
 function renderPanel(){
@@ -546,9 +596,21 @@ function renderPanel(){
     <button class="btn y rec1" data-record>Record shot</button>
     <div class="row2"><button class="btn g" data-green>On the green</button><button class="btn g" data-score>Score only</button></div>`}
   }
+  const kind=H.done?"done":U.pend?"pend":U.club?"club":"idle",ph0=$("panel").offsetHeight;
   $("panel").innerHTML=html;document.documentElement.style.setProperty("--ph",$("panel").offsetHeight+"px");
+  if(kind!==LASTK){if(LASTK)[...$("panel").children].forEach((c,i)=>springAnim(c,v=>({opacity:Math.min(1,v*1.3),transform:`translateY(${(1-v)*16}px)`}),{w:16,z:.85,delay:i*45}));
+    const ph1=$("panel").offsetHeight;if(LASTK&&ph0&&ph0!==ph1)springAnim($("panel"),v=>({transform:`translateY(${(ph1-ph0)*(1-v)*-1}px)`}),{w:16,z:.9});LASTK=kind}
   $("dbox").innerHTML=`<span>To pin</span><b>${rem} m</b>`;
 }
+let CAM=null,FLY=null,TILT=0,LASTK="";
+function camFrom(o){if(RM||!V)return;const to={...V},from=o||{...to,s:to.s*.42,rot:to.rot-.42,cy:to.cy-90/to.s};V={...from};CAM={from,to,t0:performance.now(),w:o?11:7.5,z:o?.95:.88}}
+function stepCam(){if(!CAM)return false;const t=(performance.now()-CAM.t0)/1000,v=spring(t,CAM.w,CAM.z),a=CAM.from,b=CAM.to;V={cx:a.cx+(b.cx-a.cx)*v,cy:a.cy+(b.cy-a.cy)*v,s:a.s*Math.pow(b.s/a.s,v),rot:a.rot+(b.rot-a.rot)*v};if(t>6/(CAM.w*CAM.z)){V={...b};CAM=null}return true}
+const ISO={a:50*Math.PI/180,P:760,k:1.8};
+function isoCss(){const st=$("stage");if(!st)return;const {W,H}=stageSize();$("svg").style.transformOrigin=`${W/2}px ${H*.5}px`;$("svg").style.transform=TILT?`perspective(${ISO.P}px) rotateX(${TILT*50}deg) scale(${1+(ISO.k-1)*TILT})`:"";st.classList.toggle("iso",TILT>0)}
+function proj(X,Y){if(!TILT)return{X,Y};const {W,H}=stageSize(),ox=W/2,oy=H*.5,k=1+(ISO.k-1)*TILT,a=ISO.a*TILT,x=(X-ox)*k,y=(Y-oy)*k,z=y*Math.sin(a),sc=ISO.P/(ISO.P-z);return{X:ox+x*sc,Y:oy+y*Math.cos(a)*sc}}
+function unproj(X,Y){if(!TILT)return{X,Y};const {W,H}=stageSize(),ox=W/2,oy=H*.5,k=1+(ISO.k-1)*TILT,a=ISO.a*TILT,ys=Y-oy,y=ys*ISO.P/(Math.cos(a)*ISO.P+ys*Math.sin(a)),z=y*Math.sin(a),x=(X-ox)*(ISO.P-z)/ISO.P;return{X:ox+x/k,Y:oy+y/k}}
+function tiltTo(on){U.iso=on;const from=TILT,to=on?1:0,t0=performance.now();document.querySelector("[data-iso]")?.classList.toggle("on",on);
+  if(RM){TILT=to;isoCss();draw();return}const f=()=>{const t=(performance.now()-t0)/1000,v=spring(t,9,.9);TILT=from+(to-from)*v;if(t>.75)TILT=to;isoCss();draw();if(TILT!==to)requestAnimationFrame(f)};requestAnimationFrame(f)}
 function stageSize(){const s=$("stage");return{W:s.clientWidth,H:s.clientHeight}}
 function fitView(){const r=cur(),h=r.hole,f=frame(h,r.tee),H=hs(r,h),bp=ballPos(r,h),{W,H:Hh}=stageSize();
   const top=150,bot=($("panel")?.offsetHeight||200)+112;
@@ -560,8 +622,8 @@ function fitView(){const r=cur(),h=r.hole,f=frame(h,r.tee),H=hs(r,h),bp=ballPos(
 function resetTarget(){const r=cur(),h=r.hole,f=frame(h,r.tee),bp=ballPos(r,h),rem=dist(bp,f.pin),par=HOLES[h-1][0];
   const rec=recommend(rem,bp.x===0&&bp.y===0,par),e=rec?clubStats()[rec.id].est:rem;
   TG=(rem<40||e>=rem*0.97)?{...f.pin}:along(f,bp,e)}
-function toScr(p){const {W,H}=stageSize(),c=Math.cos(V.rot),sn=Math.sin(V.rot),dx=(p.x-V.cx)*V.s,dy=(-p.y+V.cy)*V.s;return{X:W/2+dx*c-dy*sn,Y:H/2+dx*sn+dy*c}}
-function fromScr(X,Y){const {W,H}=stageSize(),c=Math.cos(V.rot),sn=Math.sin(V.rot),ux=X-W/2,uy=Y-H/2,dx=ux*c+uy*sn,dy=-ux*sn+uy*c;return{x:Math.round(dx/V.s+V.cx),y:Math.round(V.cy-dy/V.s)}}
+function toScr(p){const {W,H}=stageSize(),c=Math.cos(V.rot),sn=Math.sin(V.rot),dx=(p.x-V.cx)*V.s,dy=(-p.y+V.cy)*V.s;return proj(W/2+dx*c-dy*sn,H/2+dx*sn+dy*c)}
+function fromScr(X0,Y0){const {X,Y}=unproj(X0,Y0),{W,H}=stageSize(),c=Math.cos(V.rot),sn=Math.sin(V.rot),ux=X-W/2,uy=Y-H/2,dx=ux*c+uy*sn,dy=-ux*sn+uy*c;return{x:Math.round(dx/V.s+V.cx),y:Math.round(V.cy-dy/V.s)}}
 const pl=g=>g.map(p=>p.x.toFixed(1)+","+(-p.y).toFixed(1)).join(" ");
 const IMG={x:-1305.6,y:626.5,w:1518.7,h:1387.3};
 function worldSvg(r,h){const f=frame(h,r.tee),T=f.T,u=f.u,n=f.n;let s=`<rect x="-3000" y="-3000" width="6000" height="6000" fill="#2c6a3a"/>`;
@@ -590,16 +652,20 @@ const SHORT={D:"Driver",H:"Hybrid"};
 function clubFor(d,tee,onGreen){if(onGreen)return"Putt";if(d<30)return"Chip";const st=clubStats();const bag=CLUBS.filter(c=>S.bag.includes(c[0])&&(tee||c[0]!=="D"));if(!bag.length)return"";const c=bag.sort((a,b)=>Math.abs(st[a[0]].est-d)-Math.abs(st[b[0]].est-d))[0][0];return SHORT[c]||c}
 function plan(f,q){const st=clubStats(),bag=CLUBS.filter(c=>S.bag.includes(c[0])&&c[0]!=="D"),lg=Math.max(...bag.map(c=>st[c[0]].est),60),legs=[];
   for(let k=0;k<3;k++){const rem=dist(q,f.pin);if(rem<15)break;if(rem<=lg*1.03){legs.push({a:q,b:f.pin,d:rem,c:clubFor(rem)});break}const b=along(f,q,lg);legs.push({a:q,b,d:dist(q,b),c:clubFor(lg)});q=b}return legs}
-function draw(){const r=cur();if(!r||!$("stage")||!V)return;const h=r.hole,f=frame(h,r.tee),H=hs(r,h),{W,H:Hh}=stageSize();
-  $("svg").setAttribute("viewBox",`0 0 ${W} ${Hh}`);
+function draw(){const r=cur();if(!r||!$("stage")||!V)return;const h=r.hole,f=frame(h,r.tee),H=hs(r,h),{W,H:Hh}=stageSize();const moving=stepCam();
+  $("svg").setAttribute("viewBox",`0 0 ${W} ${Hh}`);$("ovs").setAttribute("viewBox",`0 0 ${W} ${Hh}`);
+  const fl=FLY&&FLY.h===h?Math.min(1,(performance.now()-FLY.t0)/850):1;if(FLY&&fl>=1&&performance.now()-FLY.t0>1250)FLY=null;
   $("world").setAttribute("transform",`translate(${W/2} ${Hh/2}) rotate(${V.rot*180/Math.PI}) scale(${V.s}) translate(${-V.cx} ${V.cy})`);
   let s="",pills="",p={x:0,y:0};const P=toScr(f.pin);
-  H.shots.forEach(sh=>{const a=toScr(sh.from||p),b=toScr(sh.to),col=sh.lie==="O"?"#E23C47":sh.lie==="W"?"#9fd0ff":"#fff";
+  H.shots.forEach((sh,si)=>{const a=toScr(sh.from||p),b0=toScr(sh.to),col=sh.lie==="O"?"#E23C47":sh.lie==="W"?"#9fd0ff":"#fff";
+    const flying=FLY&&FLY.h===h&&FLY.i===si,k=flying?ease(fl):1,b={X:a.X+(b0.X-a.X)*k,Y:a.Y+(b0.Y-a.Y)*k};
+    if(flying&&fl<1){const hgt=Math.sin(Math.PI*k),rr=6+7*hgt;s+=`<line x1="${a.X}" y1="${a.Y}" x2="${b.X}" y2="${b.Y}" stroke="${col}" stroke-width="2.5" stroke-linecap="round"/><ellipse cx="${b.X}" cy="${b.Y}" rx="${6+3*hgt}" ry="${3+1.5*hgt}" fill="#000" opacity="${.35-.2*hgt}"/><circle cx="${b.X}" cy="${b.Y-hgt*46}" r="${rr+6}" fill="#D0F500" opacity=".25"/><circle cx="${b.X}" cy="${b.Y-hgt*46}" r="${rr}" fill="#fff" stroke="#0d130f" stroke-width="1.5"/>`;p=sh.lie==="O"?(sh.from||p):sh.to;return}
+    if(flying){const q=Math.min(1,(performance.now()-FLY.t0-850)/400);s+=`<circle cx="${b.X}" cy="${b.Y}" r="${8+34*q}" fill="none" stroke="#D0F500" stroke-width="${3*(1-q)}" opacity="${1-q}"/>`}
     s+=`<line x1="${a.X}" y1="${a.Y}" x2="${b.X}" y2="${b.Y}" stroke="${col}" stroke-width="2.5" stroke-linecap="round" ${sh.lie==="O"?'stroke-dasharray="6 6"':""}/><circle cx="${b.X}" cy="${b.Y}" r="4.5" fill="${col}" stroke="#0d130f" stroke-width="1.5"/>`;
     pills+=`<div class="tag" style="left:${(a.X+b.X)/2}px;top:${(a.Y+b.Y)/2}px">${sh.d||""} m<small>${esc(sh.club||"")}</small></div>`;
     p=sh.lie==="O"?(sh.from||p):sh.to});
   s+=`<line x1="${P.X}" y1="${P.Y}" x2="${P.X}" y2="${P.Y-34}" stroke="#fff" stroke-width="2.5"/><path d="M${P.X} ${P.Y-34} l18 6 l-18 6z" fill="#D0F500"/><circle cx="${P.X}" cy="${P.Y}" r="9" fill="#D0F500" fill-opacity=".25"/><circle cx="${P.X}" cy="${P.Y}" r="4" fill="#D0F500" stroke="#0d130f" stroke-width="1.5"/>`;
-  if(U.club&&U.from)p=U.from;const B=toScr(p),mp=me();
+  if(U.club&&U.from)p=U.from;const B=toScr(p),mp=me(),inAir=FLY&&FLY.h===h&&fl<1;
   if(mp){const M=toScr(mp);s+=`<circle cx="${M.X}" cy="${M.Y}" r="${Math.max(8,(G.acc||5)*V.s)}" fill="#3d8fd6" fill-opacity=".18"/><circle cx="${M.X}" cy="${M.Y}" r="7" fill="#3d8fd6" stroke="#fff" stroke-width="2.5"/>`}
   if(!H.done&&U.club&&!U.pend&&mp){const M=toScr(mp);s+=`<line x1="${B.X}" y1="${B.Y}" x2="${M.X}" y2="${M.Y}" stroke="#D0F500" stroke-width="3" stroke-dasharray="7 6"/>`;pills+=`<div class="pill" style="left:${(B.X+M.X)/2}px;top:${(B.Y+M.Y)/2}px">${Math.round(dist(p,mp))}<small>${esc(clubName(U.club))}</small></div>`}
   if(!H.done){
@@ -610,15 +676,16 @@ function draw(){const r=cur();if(!r||!$("stage")||!V)return;const h=r.hole,f=fra
       pills+=`<div class="pill" style="left:${(B.X+T.X)/2}px;top:${(B.Y+T.Y)/2}px">${Math.round(d1)}<small>${esc(clubFor(d1,isTee))}</small></div>`;
       for(const L of plan(f,TG)){const a=toScr(L.a),b=toScr(L.b);s+=`<line x1="${a.X}" y1="${a.Y}" x2="${b.X}" y2="${b.Y}" stroke="#fff" stroke-width="2" stroke-dasharray="6 6" stroke-opacity=".9"/>${L.b!==f.pin?`<circle cx="${b.X}" cy="${b.Y}" r="4.5" fill="#fff" stroke="#0d130f" stroke-width="1.5"/>`:""}`;
         pills+=`<div class="pill s" style="left:${(a.X+b.X)/2}px;top:${(a.Y+b.Y)/2}px">${Math.round(L.d)}<small>${esc(L.c)}</small></div>`}}
-    s+=`<circle cx="${B.X}" cy="${B.Y}" r="13" fill="#fff" fill-opacity=".22"/><circle cx="${B.X}" cy="${B.Y}" r="7.5" fill="#fff" stroke="#0d130f" stroke-width="2"/>`;
+    if(!inAir)s+=`<circle cx="${B.X}" cy="${B.Y}" r="13" fill="#fff" fill-opacity=".22"/><circle cx="${B.X}" cy="${B.Y}" r="7.5" fill="#fff" stroke="#0d130f" stroke-width="2"/>`;
   }
-  $("ovl").innerHTML=s;$("pills").innerHTML=pills;
+  $("ovl").innerHTML=s;$("pills").innerHTML=inAir?"":pills;$("pills").style.opacity=inAir?0:1;
+  if(moving||FLY)redraw();
 }
 let raf=0;const redraw=()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;draw()})};
 function bindStage(){const svg=$("svg"),ptrs=new Map();let g=null;
-  const pos=e=>{const b=svg.getBoundingClientRect();return{x:e.clientX-b.left,y:e.clientY-b.top}};
+  const pos=e=>{const b=$("stage").getBoundingClientRect();return{x:e.clientX-b.left,y:e.clientY-b.top}};
   const pinchStart=()=>{const [a,b]=[...ptrs.values()];g={mode:"pinch",d:Math.hypot(a.x-b.x,a.y-b.y)||1,ang:Math.atan2(b.y-a.y,b.x-a.x),s:V.s,rot:V.rot,mid:fromScr((a.x+b.x)/2,(a.y+b.y)/2),moved:99}};
-  svg.addEventListener("pointerdown",e=>{svg.setPointerCapture(e.pointerId);const q=pos(e);ptrs.set(e.pointerId,q);
+  svg.addEventListener("pointerdown",e=>{CAM=null;svg.setPointerCapture(e.pointerId);const q=pos(e);ptrs.set(e.pointerId,q);
     if(ptrs.size===1){let near=false;if(TG&&!U.pend){const T=toScr(TG);near=Math.hypot(q.x-T.X,q.y-T.Y)<40}g={mode:near?"target":"pan",lx:q.x,ly:q.y,moved:0}}
     else if(ptrs.size===2)pinchStart()});
   svg.addEventListener("pointermove",e=>{if(!ptrs.has(e.pointerId)||!g)return;const q=pos(e);ptrs.set(e.pointerId,q);
@@ -649,10 +716,10 @@ function clubsView(){
   const take=lv.length<2?"Log a few shots with each club and your real distances replace the guesses below.":`${gap&&gap.g>=18?`Biggest gap in your bag: ${gap.g} m between your ${gap.a.toLowerCase()} and ${gap.b.toLowerCase()}.`:"Your distances are nicely spread through the bag."}${mk&&Math.abs(mk[1].avg)>=6?` Your ${clubName(mk[0]).toLowerCase()} tends to finish ${Math.round(Math.abs(mk[1].avg))} m ${mk[1].avg>0?"right":"left"}.`:""}`;
   const ca=bag.find(c=>c[0]===U.ca)||bag.find(c=>st[c[0]].learned)||bag[0],cs=ca?st[ca[0]]:null,cm=ca&&miss[ca[0]];
   const card=ca?`<article class="cardx ca"><h3>${IC.club} Club analytics</h3><div class="cchips">${bag.map(([id,n])=>`<button data-ca="${id}" class="${id===ca[0]?"sel":""}">${esc(n)}</button>`).join("")}</div>
-    <div class="cgrid"><div><span>Typical</span><b class="num">${cs.est}<i>m</i></b></div><div><span>Longest</span><b class="num">${cs.max??"–"}${cs.max?"<i>m</i>":""}</b></div><div><span>Spread</span><b class="num">${cs.n>1?"±"+Math.round((cs.max-cs.min)/2):"–"}${cs.n>1?"<i>m</i>":""}</b></div></div>
+    <div class="cgrid"><div><span>Typical</span><b class="num"><em data-count="${cs.est}">${cs.est}</em><i>m</i></b></div><div><span>Longest</span><b class="num">${cs.max?`<em data-count="${cs.max}">${cs.max}</em><i>m</i>`:"–"}</b></div><div><span>Spread</span><b class="num">${cs.n>1?"±"+Math.round((cs.max-cs.min)/2):"–"}${cs.n>1?"<i>m</i>":""}</b></div></div>
     <p class="note">${cs.learned?`From your last ${cs.n} good shots.`:cs.n?`${cs.n} shot${cs.n>1?"s":""} logged. Learned after 3.`:"Still a starting guess. Log shots with it to learn it."}${cm&&cm.n>=3&&Math.abs(cm.avg)>=4?` Tends to finish ${Math.round(Math.abs(cm.avg))} m ${cm.avg>0?"right":"left"}.`:""}</p></article>`:"";
-  return `<h2 class="sec">Your bag</h2>${card}<h3 class="sh">${IC.trend} How far you hit it</h3><p class="take big">${esc(take)}</p><p class="note">The middle of your last 15 good shots per club. Striped bars are still starting guesses (fewer than 3 shots). The dark band runs from your shortest to your longest. ${tot} shots logged so far.</p>
-  <div class="bars">${bag.map(([id,n])=>{const e=st[id];return`<div class="bar"><span class="num" title="${esc(n)}">${esc(id)}</span><div class="t"><div class="f ${e.learned?"":"d"}" style="width:${e.est/mx*100}%"></div>${e.n>1?`<div class="r" style="left:${e.min/mx*100}%;width:${Math.max(1,(e.max-e.min)/mx*100)}%"></div>`:""}</div><b class="num">${e.est} m<br><small class="muted" style="font-family:Urbanist;font-weight:500">${e.n} shot${e.n===1?"":"s"}${miss[id]&&miss[id].n>=3&&Math.abs(miss[id].avg)>=4?`, ${Math.round(Math.abs(miss[id].avg))} m ${miss[id].avg>0?"R":"L"}`:""}</small></b></div>`}).join("")}</div>
+  return `<h2 class="sec">Your bag</h2>${card}<h3 class="sh">${IC.trend} How far you hit it</h3><p class="take big">${esc(take)}</p><p class="note">Each dot is the middle of your last 15 good shots, and the line runs from your shortest to your longest. Hollow dots are still starting guesses (fewer than 3 shots). Tap a club to see its numbers. ${tot} shots logged so far.</p>
+  <div class="rgs"><div class="rgax">${[50,100,150,200,250].filter(v=>v<mx).map(v=>`<span style="left:${v/mx*100}%">${v}</span>`).join("")}</div>${bag.map(([id,n],i)=>{const e=st[id];return`<button class="rgrow" data-ca="${id}" style="--i:${i}" title="${esc(n)}: ${e.est} m${e.n?`, ${e.n} shots`:", a starting guess"}"><span class="num">${esc(id)}</span><span class="rg">${[50,100,150,200,250].filter(v=>v<mx).map(v=>`<i class="tk" style="left:${v/mx*100}%"></i>`).join("")}${e.n>1?`<i class="ln" style="left:${e.min/mx*100}%;width:${Math.max(1,(e.max-e.min)/mx*100)}%"></i>`:""}<i class="dt ${e.learned?"":"gs"}" style="left:${e.est/mx*100}%"></i></span><b class="num">${e.est}<small>m</small></b></button>`}).join("")}</div>
   <h2 class="sec" style="margin-top:22px">Clubs in your bag</h2><p class="note">Tap to add or remove. Only these show when you play.</p>
   <div class="chips">${CLUBS.map(([id,n])=>`<button data-bag="${id}" class="${S.bag.includes(id)?"sel":""}">${esc(n)}</button>`).join("")}</div>
   <p class="note" style="margin-top:16px">Out of bounds shots and shots you mark as a mishit are left out.</p>`;
@@ -685,7 +752,7 @@ function headline(){const rs=DONE();if(!rs.length)return"Fairways that flow thro
 function holeColor(x){if(!x||!x.n)return null;return x.avg<=0.25?"#E0607E":x.avg<=0.9?"#ffffff":x.avg<=1.6?"#5E9BE0":"#2B5DA8"}
 
 // ---------- home: the whole valley ----------
-const ROT=54.8;
+const ROT=54.8;let COURSECUM=null;
 function courseSvg(){const A=holeAgg(),th=ROT*Math.PI/180,c=Math.cos(th),s=Math.sin(th);const rp=([x,y])=>[x*c+y*s,x*s-y*c];
   const all=Object.values(OSM.h).flat().map(rp),xs=all.map(p=>p[0]),ys=all.map(p=>p[1]);const x0=Math.min(...xs)-40,x1=Math.max(...xs)+40,y0=Math.min(...ys)-60,y1=Math.max(...ys)+40;
   let g=`<image href="course.jpg" x="${IMG.x}" y="${-IMG.y}" width="${IMG.w}" height="${IMG.h}" preserveAspectRatio="none"/>`;
@@ -694,6 +761,8 @@ function courseSvg(){const A=holeAgg(),th=ROT*Math.PI/180,c=Math.cos(th),s=Math.
       <polyline points="${line}" fill="none" stroke="${col||"#fff"}" stroke-opacity="${col?.95:.55}" stroke-width="${col?5:2.5}" stroke-dasharray="${col?"":"5 6"}" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>`;
     const e=pts[pts.length-1],t=pts[0];
     g+=`<circle cx="${e[0]}" cy="${-e[1]}" r="10" fill="#fff" fill-opacity=".9"/><g transform="translate(${t[0]} ${-t[1]}) rotate(${-ROT})"><circle r="15" fill="#143A2B" stroke="${col||"#fff"}" stroke-width="2.5"/><text y="5.5" text-anchor="middle" fill="#fff" font-size="16" font-weight="700" font-family=Urbanist>${h}</text></g></g>`}
+  let path="",cum=[],tot=0,last=null;for(let h=1;h<=18;h++){const P=OSM.h[h];P.forEach((q,i)=>{if(last)tot+=Math.hypot(q[0]-last[0],q[1]-last[1]);if(i===0)cum[h]=tot;path+=(path?"L":"M")+q[0]+" "+(-q[1]);last=q})}
+  const trace=`<g id="tracer" opacity="0"><circle r="26" fill="#D0F500" opacity=".28"/><circle r="12" fill="#D0F500" stroke="#0d130f" stroke-width="3"/><animateMotion id="tmo" dur="3.2s" begin="indefinite" fill="freeze" path="${path}"/></g>`;g+=trace;COURSECUM={cum,tot};
   return `<svg id="valley" viewBox="${x0} ${y0} ${x1-x0} ${y1-y0}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Clovelly course map. Tap a hole to see how you play it."><rect x="-4000" y="-4000" width="8000" height="8000" fill="#143A2B"/><g transform="rotate(${ROT})">${g}</g></svg>`}
 function greet(){const h=new Date().getHours();return h<12?"Good morning":h<17?"Good afternoon":"Good evening"}
 function statPills(){const rs=DONE(),T=rs.map(totals),full=T.filter(t=>t.played===18);
@@ -703,7 +772,7 @@ function statPills(){const rs=DONE(),T=rs.map(totals),full=T.filter(t=>t.played=
 function homeView(){
   const L=k=>HOLES.reduce((a,h)=>a+h[TEES[k][1]],0),open=Object.values(S.rounds).filter(r=>!r.done).sort((a,b)=>b.started-a.started)[0];
   const now=new Date();
-  return `<section class="hero"><div class="vwrap">${courseSvg()}</div><div class="shade" aria-hidden="true"></div>
+  return `<section class="hero"><div class="vwrap" id="vwrap">${courseSvg()}</div><button class="glass d3 homed3 ${U.homeIso?"on":""}" data-hiso aria-label="Tilt the course map into 3D">3D</button><div class="shade" aria-hidden="true"></div>
     <div class="hbar"><span class="av" aria-hidden="true">J</span><span class="brand"><i class="mark"></i>Clovelly</span><button class="glass ib" data-t="rounds" aria-label="Your stats">${IC.grid}</button></div>
     <div class="hello"><div class="chips2"><span class="chip lime">${open?"Round open":"Home course"}</span><span class="chip dark">Par 72</span></div><h1>Clovelly Country Club</h1>
       <div class="meta">${IC.cal}<span>${now.toLocaleDateString(undefined,{day:"numeric",month:"short",year:"numeric"})}</span>${IC.clock}<span>${now.toLocaleTimeString(undefined,{hour:"numeric",minute:"2-digit"})}</span></div></div>
@@ -722,8 +791,8 @@ function trendSvg(full){const W=340,H=170,p={l:30,r:12,t:14,b:26},xs=full.map((_
   const lo=Math.min(70,Math.floor((Math.min(...vals)-3)/5)*5),hi=Math.ceil((Math.max(...vals)+3)/5)*5,y=v=>p.t+(hi-v)/(hi-lo)*(H-p.t-p.b);let s=`<svg viewBox="0 0 ${W} ${H}" class="chart" role="img" aria-label="18-hole scores over time">`;
   for(let v=lo;v<=hi;v+=5)s+=`<line x1="${p.l}" x2="${W-p.r}" y1="${y(v)}" y2="${y(v)}" class="grid"/><text x="${p.l-6}" y="${y(v)+4}" text-anchor="end" class="ax">${v}</text>`;
   s+=`<line x1="${p.l}" x2="${W-p.r}" y1="${y(72)}" y2="${y(72)}" class="parline"/><text x="${W-p.r}" y="${y(72)-4}" text-anchor="end" class="ax">Par 72</text>`;
-  if(full.length>1)s+=`<polyline points="${xs.map((x,i)=>x+","+y(vals[i])).join(" ")}" class="tline"/>`;
-  full.forEach((f,i)=>{s+=`<g class="pt" data-round="${esc(f.r.id)}"><circle cx="${xs[i]}" cy="${y(vals[i])}" r="14" fill="transparent"/><circle cx="${xs[i]}" cy="${y(vals[i])}" r="5" class="dot"/><title>${esc(fmtDate(f.r.date))}: ${vals[i]}. Click to open</title></g>`});
+  if(full.length>1)s+=`<polyline pathLength="1" points="${xs.map((x,i)=>x+","+y(vals[i])).join(" ")}" class="tline"/>`;
+  full.forEach((f,i)=>{s+=`<g class="pt" style="--i:${i}" data-round="${esc(f.r.id)}"><circle cx="${xs[i]}" cy="${y(vals[i])}" r="14" fill="transparent"/><circle cx="${xs[i]}" cy="${y(vals[i])}" r="5" class="dot"/><title>${esc(fmtDate(f.r.date))}: ${vals[i]}. Click to open</title></g>`});
   const lx=xs[xs.length-1],lv=vals[vals.length-1];s+=`<text x="${lx}" y="${y(lv)-11}" text-anchor="middle" class="lab">${lv}</text>`;
   return s+`</svg>`}
 function trendTake(full){if(full.length<2)return full.length?`One full round so far: ${full[0].t.score}. Play another and your trend shows up here.`:"Play a full 18 and your scores start a trend line here.";
@@ -744,7 +813,7 @@ function statsView(){const rs=DONE();
     <div class="div">${A.map(x=>`<button class="drow" data-hole="${x.h}"><span class="num">${x.h}</span><span class="dtrack"><i class="mid"></i>${x.n?`<i class="dbar" style="${x.avg<0?`right:50%;width:${-x.avg/mx*50}%;background:#E0607E`:`left:50%;width:${Math.max(1,x.avg/mx*50)}%;background:${x.avg<=0.9?"#9aa7a0":x.avg<=1.6?"#5E9BE0":"#2B5DA8"}`}"></i>`:""}</span><b class="num">${x.n?fmtD(x.avg):"–"}</b></button>`).join("")}</div>
     <p class="note">Left of the line is under par, right is over. Tap a hole to replay it.</p></article>
   <article class="cardx" id="putts"><h3>${IC.target} Putting</h3><p class="take">${pr.length?`${pa.toFixed(1)} putts per 18 holes over your last ${pr.length} round${pr.length>1?"s":""}.${pa<=32?" Solid on the greens.":pa>=36?" The greens are where the quickest shots are.":""}`:"Putts show here once you've played 9 holes."}</p>
-    <div class="vbars">${pr.map(f=>`<button data-round="${esc(f.r.id)}" title="${esc(fmtDate(f.r.date))}: ${f.t.putts} putts over ${f.t.played} holes. Click to open"><b class="num">${f.t.putts}</b><span style="height:${f.t.putts/pm*100}%"></span><small>${new Date(f.r.date+"T12:00").toLocaleDateString(undefined,{day:"numeric",month:"short"})}</small></button>`).join("")}</div></article>
+    <div class="vbars">${pr.map((f,i)=>`<button style="--i:${i}" data-round="${esc(f.r.id)}" title="${esc(fmtDate(f.r.date))}: ${f.t.putts} putts over ${f.t.played} holes. Click to open"><b class="num">${f.t.putts}</b><span style="height:${f.t.putts/pm*100}%"></span><small>${new Date(f.r.date+"T12:00").toLocaleDateString(undefined,{day:"numeric",month:"short"})}</small></button>`).join("")}</div></article>
   <h2 class="sec">Rounds</h2>${[...rs].reverse().map(r=>{const t=totals(r);return`<button class="rrow" data-round="${esc(r.id)}"><b class="num">${t.score}</b><span><b>${esc(fmtDate(r.date))}</b><br><span class="muted">${TEES[r.tee][0]} tees, ${vsPar(t.score-t.par)} over ${t.played} holes${r.done?"":", in progress"}</span></span><i>›</i></button>`}).join("")}
   ${backupBox()}`}
 function teeSide(f,p){const S=samples(f);let bi=0,bd=1e9;S.forEach((q,i)=>{const x=dist(q,p);if(x<bd){bd=x;bi=i}});const a=S[Math.min(bi,S.length-2)],b=S[Math.min(bi,S.length-2)+1];return (b.x-a.x)*(p.y-a.y)-(b.y-a.y)*(p.x-a.x)>0?"L":"R"}
@@ -753,7 +822,7 @@ function teeShots(){const out=[];for(const r of DONE())for(let h=1;h<=18;h++){co
   if(!out.length)return"";const last=out.slice(-28),n=last.length,c={L:0,F:0,R:0};last.forEach(x=>c[x.k]++);const mx=Math.max(...last.map(x=>x.d),1),col={L:"#E23C47",F:"#D0F500",R:"#F5B914"},nm={L:"Left miss",F:"Fairway",R:"Right miss"};
   const pc=k=>Math.round(c[k]/n*100),side=c.L>c.R*1.5?"left":c.R>c.L*1.5?"right":null;
   return `<article class="cardx" id="tees"><h3>${IC.tee} Tee shots</h3><p class="take">${pc("F")}% of your last ${n} drives on par 4s and 5s found the fairway.${side?` When you miss, it's mostly ${side}.`:""}</p>
-  <div class="tbars" role="img" aria-label="Last ${n} tee shots by result">${last.map(x=>`<button data-hole="${x.h}" data-rid="${esc(x.rid)}" title="${esc(fmtDate(x.date))}, hole ${x.h}: ${x.d} m, ${nm[x.k].toLowerCase()}. Click to open"><span style="height:${Math.max(12,x.d/mx*100)}%;background:${col[x.k]}"></span></button>`).join("")}${Array.from({length:Math.max(0,28-n)},()=>`<i></i>`).join("")}</div>
+  <div class="tbars" role="img" aria-label="Last ${n} tee shots by result">${last.map((x,i)=>`<button style="--i:${i}" data-hole="${x.h}" data-rid="${esc(x.rid)}" title="${esc(fmtDate(x.date))}, hole ${x.h}: ${x.d} m, ${nm[x.k].toLowerCase()}. Click to open"><span style="height:${Math.max(12,x.d/mx*100)}%;background:${col[x.k]}"></span></button>`).join("")}${Array.from({length:Math.max(0,28-n)},()=>`<i></i>`).join("")}</div>
   <div class="tleg">${["L","F","R"].map(k=>`<div><span><i style="background:${col[k]}"></i>${nm[k]}</span><b class="num">${pc(k)}%</b></div>`).join("")}</div></article>`}
 function backupBox(){return`<details class="cardx backup"><summary><h3>Back up your rounds</h3></summary><p class="note">This app saves rounds on this phone. Copy a backup now and then and keep it in your notes, so a new phone or a cleared browser doesn't lose them.</p>
   <button class="btn" data-backup>Copy backup</button><textarea id="restore" rows="3" placeholder="Paste a backup here to restore it" aria-label="Backup to restore"></textarea><button class="btn g" data-restore>Restore from backup</button></details>`}
@@ -767,7 +836,8 @@ function holeSheet(h,rid){const x=holeAgg()[h-1],[par,si,,,,note]=HOLES[h-1],r=r
   sheet(`<div class="shead"><h2>Hole ${h}</h2><button class="xbtn" data-x aria-label="Close">${IC.x}</button></div><p class="note" style="margin:0">Par ${par}, ${HOLES[h-1][TEES[S.tee][1]]} m from the ${TEES[S.tee][0].toLowerCase()} tees, stroke ${si}. ${esc(note)}</p>
   <div class="minibox">${miniHole(r?r.tee:S.tee,h,H&&H.shots)}${H&&H.done?`<div class="minitag">${esc(fmtDate(r.date))}: ${H.score} (${esc(NAMES[H.score-par]||vsPar(H.score-par))})</div>`:""}</div>
   ${x.n?`<div class="row3 kpis"><div><b class="num">${fmtD(x.avg)}</b><span>Average vs par</span></div><div><b class="num">${x.best}</b><span>Best score</span></div><div><b class="num">${x.n}</b><span>Times played</span></div></div>`:`<p class="note">You haven't played this hole in a logged round yet.</p>`}
-  <button class="btn g" data-x>Close</button>`)}
+  <button class="btn g" data-x>Close</button>`);
+  const mb=document.querySelector(".sheet .minibox");if(mb&&!RM){const rc=mb.getBoundingClientRect(),dx=TAP.x-(rc.left+rc.width/2),dy=TAP.y-(rc.top+rc.height/2);springAnim(mb,v=>({transform:`translate(${dx*(1-v)}px,${dy*(1-v)}px) scale(${.12+.88*v})`,borderRadius:`${22+60*(1-v)}px`}),{w:11,z:.78})}}
 function roundSheet(id){const r=S.rounds[id];if(!r)return;const t=totals(r);
   sheet(`<div class="shead"><h2>${esc(fmtDate(r.date))}</h2><button class="xbtn" data-x aria-label="Close">${IC.x}</button></div>
   <div class="row3 kpis"><div><b class="num">${t.score}</b><span>${vsPar(t.score-t.par)} over ${t.played}</span></div><div><b class="num">${t.putts}</b><span>Putts</span></div><div><b class="num">${t.firN?Math.round(t.fir/t.firN*100)+"%":"–"}</b><span>Fairways</span></div></div>
@@ -792,6 +862,11 @@ function storySheet(id){const r=S.rounds[id];if(!r)return;const sl=storyOf(r);
 
 // ---------- motion helpers ----------
 const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
+// damped spring step response 0 -> 1 (w = speed, z = damping), from the motion-graphics skill
+function spring(t,w=14,z=.82){if(t<=0)return 0;if(z>=1)return 1-Math.exp(-w*t)*(1+w*t);const wd=w*Math.sqrt(1-z*z);return 1-Math.exp(-z*w*t)*(Math.cos(wd*t)+(z*w/wd)*Math.sin(wd*t))}
+const ease=x=>(x=Math.max(0,Math.min(1,x)),x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2);
+function springAnim(el,f,o={}){if(RM||!el||!el.animate)return null;const w=o.w||14,z=o.z||.82,D=Math.min(1.4,6/(z*w)),N=40,k=[];for(let i=0;i<=N;i++)k.push(f(i===N?1:spring(i/N*D,w,z)));return el.animate(k,{duration:D*1000,delay:o.delay||0,fill:"backwards",easing:"linear"})}
+let TAP={x:innerWidth/2,y:innerHeight/2};addEventListener("pointerdown",e=>{TAP={x:e.clientX,y:e.clientY}},true);
 function countUp(root){if(!root)return;root.querySelectorAll("[data-count]").forEach(e=>{if(e._c)return;e._c=1;const to=+e.dataset.count,dp=+e.dataset.dp||0,suf=e.nextElementSibling&&e.nextElementSibling.tagName==="I"?"":"";if(RM){e.textContent=to.toFixed(dp);return}const t0=performance.now();const f=t=>{const k=Math.min(1,(t-t0)/900),v=to*(1-Math.pow(2,-10*k));e.textContent=(k>=1?to:v).toFixed(dp)+suf;if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)})}
 function burst(){if(RM)return;const c=document.createElement("canvas");c.className="burst";document.body.appendChild(c);const W=c.width=innerWidth,H=c.height=innerHeight,x=c.getContext("2d"),cols=["#E0607E","#D0F500","#ffffff","#A8304F"];
   const P=Array.from({length:90},()=>({x:W/2,y:H*.42,vx:(Math.random()-.5)*12,vy:-Math.random()*13-3,r:Math.random()*5+3,c:cols[Math.random()*4|0],a:Math.random()*6}));const t0=performance.now();
@@ -799,7 +874,12 @@ function burst(){if(RM)return;const c=document.createElement("canvas");c.classNa
 function toast(t){const e=document.createElement("div");e.className="toast";e.textContent=t;document.body.appendChild(e);setTimeout(()=>e.classList.add("out"),1800);setTimeout(()=>e.remove(),2300)}
 
 // ---------- sheets ----------
-function sheet(html){$("sheet").innerHTML=html?`<div class="sheetbg" data-close><div class="sheet" role="dialog" aria-modal="true">${html}</div></div>`:""}
+let SHT=0;
+function sheet(html){const host=$("sheet"),tok=++SHT,old=host.querySelector(".sheet");
+  if(!html){if(old&&!RM&&old.animate){const bg=host.firstElementChild;bg.style.pointerEvents="none";old.animate([{transform:"none"},{transform:"translateY(104%)"}],{duration:230,easing:"cubic-bezier(.5,0,.9,.4)",fill:"forwards"});bg.animate([{background:"#000a"},{background:"#0000"}],{duration:230,fill:"forwards"}).onfinish=()=>{if(tok===SHT)host.innerHTML=""}}else host.innerHTML="";return}
+  const again=!!old;host.innerHTML=`<div class="sheetbg" data-close><div class="sheet" role="dialog" aria-modal="true">${html}</div></div>`;const el=host.querySelector(".sheet");
+  if(again)[...el.children].forEach((c,i)=>springAnim(c,v=>({opacity:v,transform:`translateY(${(1-v)*10}px)`}),{w:18,z:1,delay:i*30}));
+  else{springAnim(el,v=>({transform:`translateY(${(1-v)*100}%)`}),{w:15,z:.8});host.firstElementChild.animate&&!RM&&host.firstElementChild.animate([{background:"#0000"},{background:"#000a"}],{duration:260})}}
 function lieSheet(){const r=cur(),f=frame(r.hole,r.tee),g=guessLie(f,U.pend);
   sheet(`<h2>Where did it finish?</h2><p class="note" style="margin:0">From the map it looks like <b>${esc(LIES[g][0].replace(/ \(.*/,"").toLowerCase())}</b>.</p>
   <div class="lies">${Object.entries(LIES).map(([k,[n,c]])=>`<button data-lie="${k}" class="${k===g?"guess":""}"><i style="background:${c}"></i>${esc(n)}</button>`).join("")}</div>
@@ -833,12 +913,13 @@ document.addEventListener("click",e=>{
   if(has("close")){if(e.target===b)sheet("");return}
   if(has("x")){sheet("");return}
   if(d.t){U.tab=d.t;location.hash=d.t;render();scrollTo(0,0);return}
+  if(has("hiso")){U.homeIso=!U.homeIso;$("vwrap").classList.toggle("iso",U.homeIso);b.classList.toggle("on",U.homeIso);return}
   if(d.tee){S.tee=d.tee;persistSettings();render();return}
   if(d.start){startGPS();const id="r"+Date.now();S.rounds[id]={id,date:today(),started:Date.now(),tee:S.tee,hole:+d.start,holes:{},done:false};S.cur=id;U.club=null;U.pend=null;persistRound(id);persistSettings();render();return}
   if(d.resume){const x=S.rounds[d.resume];x.done=false;S.cur=x.id;x.hole=nextHole(x)||1;persistRound(x.id);persistSettings();U.tab="play";location.hash="play";render();return}
   if(d.del){sheet(`<h2>Delete this round?</h2><p class="note">Its shots also come out of your club distances.</p><button class="btn" style="background:var(--red)" data-delok="${esc(d.del)}">Delete round</button><button class="btn g" data-x>Keep it</button>`);return}
   if(d.delok){const id=d.delok;if(db)db.doc("rounds/"+id).delete().catch(()=>{});delete S.rounds[id];if(S.cur===id){S.cur=null;persistSettings()}saveLocal();sheet("");render();return}
-  if(d.ca){U.ca=d.ca;render();return}
+  if(d.ca){U.ca=d.ca;render();const c=document.querySelector(".ca");c&&c.scrollIntoView({behavior:RM?"auto":"smooth",block:"nearest"});return}
   if(d.bag){S.bag=S.bag.includes(d.bag)?S.bag.filter(x=>x!==d.bag):[...S.bag,d.bag];persistSettings();render();return}
   if(d.goto){U.tab="rounds";location.hash="rounds";render();setTimeout(()=>$(d.goto)?.scrollIntoView({behavior:RM?"auto":"smooth",block:"start"}),60);return}
   if(d.hole&&!b.closest("svg")){holeSheet(+d.hole,d.rid);return}
@@ -850,7 +931,7 @@ document.addEventListener("click",e=>{
   if(has("restore")){try{const o=JSON.parse($("restore").value);let n=0;for(const id in o.rounds||{}){if(!S.rounds[id]){S.rounds[id]=o.rounds[id];persistRound(id);n++}}if(o.bag)S.bag=o.bag;persistSettings();toast(n?`Restored ${n} round${n>1?"s":""}.`:"Nothing new in that backup.");render()}catch(e){toast("That doesn't look like a backup. Copy it again and paste the whole thing.")}return}
   if(d.adj){const i=$("left");setLeft(Math.max(0,(+i.value||0)-(+d.adj)));return}
   if(!r)return;const h=r.hole,H=hs(r,h);
-  if(d.go){r.hole=+d.go;U.club=null;U.pend=null;persistRound(r.id);render();return}
+  if(d.go){U.dir=(+d.go===h%18+1)?1:-1;r.hole=+d.go;U.club=null;U.pend=null;persistRound(r.id);render();return}
   if(d.club){U.club=d.club;const m=me();U.from=m||ballPos(r,h);if(m&&!H.shots.length&&dist(m,{x:0,y:0})>60)U.from={x:0,y:0};sheet("");render();return}
   if(has("record")){clubSheet();return}
   if(has("unit")){S.unit=S.unit==="yd"?"m":"yd";persistSettings();renderPanel();return}
@@ -858,12 +939,13 @@ document.addEventListener("click",e=>{
   if(has("placeby")){const v=parseFloat(U.tg);if(!(v>0)){$("togreen")?.focus();return}placeBy(S.unit==="yd"?v*0.9144:v,U.side||"C");return}
   if(has("stoprec")){U.club=null;U.from=null;U.pend=null;render();return}
   if(has("recnext")){U.pend=me();U.chain=true;lieSheet();return}
-  if(has("atgreen")){const m=me();if(!m)return;const bp=U.from||ballPos(r,h);H.shots.push({club:U.club,from:bp,to:m,d:Math.round(dist(bp,m)),lie:"G",mis:false});U.club=null;U.from=null;persistRound(r.id);render();puttsSheet();return}
-  if(has("fit")){fitView();draw();return}
+  if(has("atgreen")){const m=me();if(!m)return;const bp=U.from||ballPos(r,h);H.shots.push({club:U.club,from:bp,to:m,d:Math.round(dist(bp,m)),lie:"G",mis:false});FLY={h,i:H.shots.length-1,t0:performance.now()+200};U.club=null;U.from=null;persistRound(r.id);render();puttsSheet();return}
+  if(has("fit")){const o={...V};fitView();camFrom(o);draw();return}
+  if(has("iso")){tiltTo(!U.iso);return}
   if(has("cancel")){U.pend=null;render();return}
   if(has("placed")){lieSheet();return}
   if(d.lie){const bp=U.from||ballPos(r,h),mis=$("mis")?.checked||false,f=frame(h,r.tee);const to=d.lie==="H"?{...f.pin}:U.pend;
-    H.shots.push({club:U.club,from:bp,to,d:Math.round(dist(bp,to)),lie:d.lie,mis});U.pend=null;U.club=null;U.from=null;persistRound(r.id);sheet("");render();
+    H.shots.push({club:U.club,from:bp,to,d:Math.round(dist(bp,to)),lie:d.lie,mis});FLY={h,i:H.shots.length-1,t0:performance.now()+200};U.pend=null;U.club=null;U.from=null;persistRound(r.id);sheet("");render();
     if(U.chain&&d.lie!=="G"&&d.lie!=="H"){U.chain=false;clubSheet();return}U.chain=false;
     if(d.lie==="G")puttsSheet();else if(d.lie==="H"){draft={putts:0};openScore()}return}
   if(has("green")){puttsSheet();return}
@@ -874,7 +956,7 @@ document.addEventListener("click",e=>{
   if(has("save")){H.score=draft.score;H.putts=draft.putts;H.done=true;persistRound(r.id);sheet("");render();const dd=H.score-HOLES[h-1][0];if(dd<=-1){burst();toast((NAMES[dd]||"Under par")+" on "+h+"!")}else if(dd===0)toast("Par on "+h+". Nicely done.");return}
   if(has("undo")){H.shots.pop();persistRound(r.id);render();return}
   if(has("redo")){r.holes[h]={shots:[],putts:null,score:null,done:false};persistRound(r.id);render();return}
-  if(has("next")){const n=nextHole(r);if(n){r.hole=n;persistRound(r.id);render();scrollTo(0,0)}else finishRound();return}
+  if(has("next")){const n=nextHole(r);if(n){U.dir=1;r.hole=n;persistRound(r.id);render();scrollTo(0,0)}else finishRound();return}
   if(has("card")){sheet(`<h2>Scorecard</h2>${cardGrid(r)}<button class="btn g" data-x>Close</button>`);return}
   if(has("end")){sheet(`<h2>End this round?</h2><p class="note">Holes you've finished are kept. You can carry on later from Rounds.</p><button class="btn y" data-endok>Save and end round</button><button class="btn g" data-x>Keep playing</button>`);return}
   if(has("endok")){finishRound();return}
