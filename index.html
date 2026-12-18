@@ -403,6 +403,9 @@ nav.tabs button[aria-current=true]::after{display:none}
 .recrow .mini{width:56px;height:56px;border-radius:50%;display:grid;place-items:center}
 .recrow .mini svg.ic{position:static;width:24px;height:24px}
 .ghost{z-index:3;pointer-events:none}
+
+.crest{width:34px;height:34px;object-fit:contain;filter:drop-shadow(0 2px 6px #0008)}
+.ttl h1{display:flex;align-items:center;gap:10px}.ttl h1 .crest{width:38px;height:38px}
 </style>
 </head>
 <body>
@@ -562,7 +565,7 @@ function playRender(){
     <div class="top"><button class="glass ib" data-end aria-label="End round">${IC.x}</button>
       <div class="topmid"><span class="chip lime">Now playing</span><span class="chip live" id="live"><i></i>Live</span></div>
       <button class="glass ib" data-card aria-label="Scorecard">${IC.grid}</button></div>
-    <div class="ttl"><h1>Clovelly</h1><div class="meta" id="hinfo"></div></div>
+    <div class="ttl"><h1><img class="crest" src="logo.png" alt="">Clovelly</h1><div class="meta" id="hinfo"></div></div>
     <div class="tools"><button class="glass d3 ${U.iso?"on":""}" data-iso aria-label="3D view">3D</button><button class="glass" data-fit aria-label="Reset view">${IC.fit}</button><button class="glass" data-undo aria-label="Undo last shot">${IC.undo}</button><button class="glass" data-score aria-label="Enter score">${IC.plus}</button></div>
     <div class="dialrow"><div class="ypill glass" id="dbox"></div>
       <div class="dial glass"><button data-go="${h>1?h-1:18}" aria-label="Previous hole">‹</button><div class="dv"><b>${HOLES[h-1][0]}</b><span>Par</span></div><div class="dball"><b>${h}</b><span>Hole</span></div><div class="dv"><b>${HOLES[h-1][1]}</b><span>Hcp</span></div><button data-go="${h<18?h+1:1}" aria-label="Next hole">›</button></div></div>
@@ -780,7 +783,7 @@ function homeView(){
   const L=k=>HOLES.reduce((a,h)=>a+h[TEES[k][1]],0),open=Object.values(S.rounds).filter(r=>!r.done).sort((a,b)=>b.started-a.started)[0];
   const now=new Date();
   return `<section class="hero"><div class="vwrap" id="vwrap">${courseSvg()}</div><button class="glass d3 homed3 ${U.homeIso?"on":""}" data-hiso aria-label="Tilt the course map into 3D">3D</button><div class="shade" aria-hidden="true"></div>
-    <div class="hbar"><span class="av" aria-hidden="true">J</span><span class="brand"><i class="mark"></i>Clovelly</span><button class="glass ib" data-t="rounds" aria-label="Your stats">${IC.grid}</button></div>
+    <div class="hbar"><span class="av" aria-hidden="true">J</span><span class="brand"><img class="crest" src="logo.png" alt="">Clovelly</span><button class="glass ib" data-t="rounds" aria-label="Your stats">${IC.grid}</button></div>
     <div class="hello"><div class="chips2"><span class="chip lime">${open?"Round open":"Home course"}</span><span class="chip dark">Par 72</span></div><h1>Clovelly Country Club</h1>
       <div class="meta">${IC.cal}<span>${now.toLocaleDateString(undefined,{day:"numeric",month:"short",year:"numeric"})}</span>${IC.clock}<span>${now.toLocaleTimeString(undefined,{hour:"numeric",minute:"2-digit"})}</span></div></div>
     <section class="startbox glass">
