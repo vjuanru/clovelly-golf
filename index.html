@@ -398,6 +398,11 @@ nav.tabs button[aria-current=true]::after{display:none}
 .rg .dt.gs{background:#0f1611;border:2px dashed #d0f500aa;box-shadow:none}
 .rgrow>b{text-align:right;font-size:17px}.rgrow>b small{font-size:11px;color:#ffffff80;margin-left:2px;font-weight:600}
 .cgrid b em{font-style:normal}
+
+.recrow{display:grid;grid-template-columns:56px 1fr;gap:8px;align-items:center}
+.recrow .mini{width:56px;height:56px;border-radius:50%;display:grid;place-items:center}
+.recrow .mini svg.ic{position:static;width:24px;height:24px}
+.ghost{z-index:3;pointer-events:none}
 </style>
 </head>
 <body>
@@ -549,7 +554,8 @@ let V=null,TG=null,PK="";
 const ord=n=>n+(n%10===1&&n!==11?"st":n%10===2&&n!==12?"nd":n%10===3&&n!==13?"rd":"th");
 function playRender(){
   const r=cur(),h=r.hole,H=hs(r,h),key=h+r.tee;
-  if(!$("stage")||$("stage").dataset.k!==key){
+  if(!$("stage")||$("stage").dataset.k!==key){const old=$("stage");let ghost=null;
+    if(old&&!RM&&old.animate){ghost=old.cloneNode(true);ghost.querySelectorAll("[id]").forEach(e=>e.removeAttribute("id"));ghost.removeAttribute("id");ghost.classList.add("ghost")}
     $("play").innerHTML=`<div class="stage ${U.iso?"iso":""}" id="stage" data-k="${key}"><svg id="svg"><g id="world"></g></svg><svg id="ovs"><g id="ovl"></g></svg>
     <div id="pills"></div><div class="credit">Imagery: Esri, Maxar, Earthstar Geographics · Map data: OpenStreetMap</div>
     <div class="shade" aria-hidden="true"></div>
@@ -561,7 +567,8 @@ function playRender(){
     <div class="dialrow"><div class="ypill glass" id="dbox"></div>
       <div class="dial glass"><button data-go="${h>1?h-1:18}" aria-label="Previous hole">‹</button><div class="dv"><b>${HOLES[h-1][0]}</b><span>Par</span></div><div class="dball"><b>${h}</b><span>Hole</span></div><div class="dv"><b>${HOLES[h-1][1]}</b><span>Hcp</span></div><button data-go="${h<18?h+1:1}" aria-label="Next hole">›</button></div></div>
     <div class="panel" id="panel"></div></div>`;
-    $("world").innerHTML=worldSvg(r,h);bindStage();TILT=U.iso?1:0;isoCss();PK="";LASTK="";
+    $("world").innerHTML=worldSvg(r,h);bindStage();TILT=U.iso?1:0;isoCss();
+    if(ghost){$("play").appendChild(ghost);ghost.animate([{opacity:1},{opacity:0}],{duration:520,easing:"ease-in-out",fill:"forwards"}).onfinish=()=>ghost.remove()}PK="";LASTK="";
     if(!RM){const dir=U.dir||1;document.querySelectorAll(".dball b,.dv b").forEach((e,i)=>springAnim(e,v=>({transform:`translateX(${(1-v)*dir*26}px)`,opacity:v}),{w:15,z:.8,delay:i*40}));U.dir=0}
   }
   const sk=key+":"+H.shots.length+":"+H.done;
@@ -590,20 +597,20 @@ function renderPanel(){
       <div class="seg">${[["L","Left"],["C","Middle"],["R","Right"]].map(([k,n])=>`<button data-side="${k}" class="${(U.side||"C")===k?"sel":""}">${n}</button>`).join("")}</div>
       <div class="row2"><button class="btn g" data-stoprec>Cancel</button><button class="btn y" data-placeby>Place my ball</button></div>`}`;
     }else{const nL=CLUBS.filter(c=>st[c[0]].learned).length;
-      html=`<div class="tipc"><div class="tiph"><span>${IC.spark} Coach tip</span><span class="tsc">${t.played?`${vsPar(t.score-t.par)} · thru ${t.played}`:"Hole "+h}</span></div>
+      const top=`<div class="recrow"><button class="glass mini" data-mini aria-label="${U.mini?"Show the coach panel":"Minimise the panel"}" aria-expanded="${!U.mini}"><svg class="ic" viewBox="0 0 24 24"><path d="${U.mini?"M6 15l6-6 6 6":"M6 9l6 6 6-6"}"/></svg></button><button class="btn y rec1" data-record>Record shot</button></div>`;
+      html=U.mini?top:top+`<div class="tipc"><div class="tiph"><span>${IC.spark} Coach tip</span><span class="tsc">${t.played?`${vsPar(t.score-t.par)} · thru ${t.played}`:"Hole "+h}</span></div>
       <div class="upd"><i></i>${nL?`Based on your ${nL} learned club${nL>1?"s":""}`:"Starting guesses until you log a few shots"}</div>
       <p class="tipt">${rec?`Try a <b>${esc(clubName(rec.id).toLowerCase().replace(/^./,c=>c.toUpperCase()))}</b> on <b>hole ${h}</b>, ${rem} m to the pin. ${esc(rec.why)}`:""}</p><i class="ball" aria-hidden="true"></i></div>
-    <button class="btn y rec1" data-record>Record shot</button>
     <div class="row2"><button class="btn g" data-green>On the green</button><button class="btn g" data-score>Score only</button></div>`}
   }
-  const kind=H.done?"done":U.pend?"pend":U.club?"club":"idle",ph0=$("panel").offsetHeight;
+  const kind=H.done?"done":U.pend?"pend":U.club?"club":U.mini?"mini":"idle",ph0=$("panel").offsetHeight;
   $("panel").innerHTML=html;document.documentElement.style.setProperty("--ph",$("panel").offsetHeight+"px");
   if(kind!==LASTK){if(LASTK)[...$("panel").children].forEach((c,i)=>springAnim(c,v=>({opacity:Math.min(1,v*1.3),transform:`translateY(${(1-v)*16}px)`}),{w:16,z:.85,delay:i*45}));
     const ph1=$("panel").offsetHeight;if(LASTK&&ph0&&ph0!==ph1)springAnim($("panel"),v=>({transform:`translateY(${(ph1-ph0)*(1-v)*-1}px)`}),{w:16,z:.9});LASTK=kind}
   $("dbox").innerHTML=`<span>To pin</span><b>${rem} m</b>`;
 }
 let CAM=null,FLY=null,TILT=0,LASTK="";
-function camFrom(o){if(RM||!V)return;const to={...V},from=o||{...to,s:to.s*.42,rot:to.rot-.42,cy:to.cy-90/to.s};V={...from};CAM={from,to,t0:performance.now(),w:o?11:7.5,z:o?.95:.88}}
+function camFrom(o){if(RM||!V)return;const to={...V},from=o||{...to,s:to.s*.8,rot:to.rot-.16,cy:to.cy-40/to.s};V={...from};CAM={from,to,t0:performance.now(),w:o?11:6.5,z:o?.95:1}}
 function stepCam(){if(!CAM)return false;const t=(performance.now()-CAM.t0)/1000,v=spring(t,CAM.w,CAM.z),a=CAM.from,b=CAM.to;V={cx:a.cx+(b.cx-a.cx)*v,cy:a.cy+(b.cy-a.cy)*v,s:a.s*Math.pow(b.s/a.s,v),rot:a.rot+(b.rot-a.rot)*v};if(t>6/(CAM.w*CAM.z)){V={...b};CAM=null}return true}
 const ISO={a:50*Math.PI/180,P:760,k:1.8};
 function isoCss(){const st=$("stage");if(!st)return;const {W,H}=stageSize();$("svg").style.transformOrigin=`${W/2}px ${H*.5}px`;$("svg").style.transform=TILT?`perspective(${ISO.P}px) rotateX(${TILT*50}deg) scale(${1+(ISO.k-1)*TILT})`:"";st.classList.toggle("iso",TILT>0)}
@@ -625,7 +632,7 @@ function resetTarget(){const r=cur(),h=r.hole,f=frame(h,r.tee),bp=ballPos(r,h),r
 function toScr(p){const {W,H}=stageSize(),c=Math.cos(V.rot),sn=Math.sin(V.rot),dx=(p.x-V.cx)*V.s,dy=(-p.y+V.cy)*V.s;return proj(W/2+dx*c-dy*sn,H/2+dx*sn+dy*c)}
 function fromScr(X0,Y0){const {X,Y}=unproj(X0,Y0),{W,H}=stageSize(),c=Math.cos(V.rot),sn=Math.sin(V.rot),ux=X-W/2,uy=Y-H/2,dx=ux*c+uy*sn,dy=-ux*sn+uy*c;return{x:Math.round(dx/V.s+V.cx),y:Math.round(V.cy-dy/V.s)}}
 const pl=g=>g.map(p=>p.x.toFixed(1)+","+(-p.y).toFixed(1)).join(" ");
-const IMG={x:-1305.6,y:626.5,w:1518.7,h:1387.3};
+const IMG={x:-1558.7,y:878.8,w:2024.9,h:1891.9};
 function worldSvg(r,h){const f=frame(h,r.tee),T=f.T,u=f.u,n=f.n;let s=`<rect x="-3000" y="-3000" width="6000" height="6000" fill="#2c6a3a"/>`;
   s+=`<g transform="matrix(${n[0]} ${-u[0]} ${-n[1]} ${u[1]} ${-(T[0]*n[0]+T[1]*n[1])} ${T[0]*u[0]+T[1]*u[1]})"><image href="course.jpg" x="${IMG.x}" y="${-IMG.y}" width="${IMG.w}" height="${IMG.h}" preserveAspectRatio="none" onerror="this.parentNode.parentNode.classList.add('noimg')"/></g><g class="fake">`;
   for(let y=-400;y<f.pin.y+400;y+=24)s+=`<rect x="-3000" y="${-y-12}" width="6000" height="12" fill="#fff" opacity=".025"/>`;
@@ -934,6 +941,7 @@ document.addEventListener("click",e=>{
   if(d.go){U.dir=(+d.go===h%18+1)?1:-1;r.hole=+d.go;U.club=null;U.pend=null;persistRound(r.id);render();return}
   if(d.club){U.club=d.club;const m=me();U.from=m||ballPos(r,h);if(m&&!H.shots.length&&dist(m,{x:0,y:0})>60)U.from={x:0,y:0};sheet("");render();return}
   if(has("record")){clubSheet();return}
+  if(has("mini")){U.mini=!U.mini;renderPanel();const o={...V};fitView();camFrom(o);draw();return}
   if(has("unit")){S.unit=S.unit==="yd"?"m":"yd";persistSettings();renderPanel();return}
   if(d.side){U.side=d.side;renderPanel();return}
   if(has("placeby")){const v=parseFloat(U.tg);if(!(v>0)){$("togreen")?.focus();return}placeBy(S.unit==="yd"?v*0.9144:v,U.side||"C");return}
