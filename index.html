@@ -14,6 +14,7 @@
 <link rel="manifest" href="manifest.json">
 <script src="supabase.js"></script>
 <script>window.SB_URL="https://idukmlikdujolbbffixu.supabase.co";window.SB_KEY="sb_publishable_I2yJCdVqao32n534ffUELQ_mU1NHfNp";</script>
+<script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -489,6 +490,35 @@ html:not(.touch) .panel::before{display:none}
 #nudge .rip{transform-box:fill-box;transform-origin:center;animation:ripple 1.7s cubic-bezier(.2,.7,.3,1) infinite}
 #nudge .r2{animation-delay:.35s}
 @keyframes ripple{0%{transform:scale(.6);opacity:1}100%{transform:scale(2.4);opacity:0}}
+
+/* v13 add-ons */
+.tools{gap:4px}.tools button{width:36px;height:36px}.holes18 .gcell b{color:#fff}
+.gh{border:1px solid #ffffff26;cursor:pointer;font:inherit;font-size:12px;font-weight:600}.gh i{width:7px;height:7px;border-radius:50%;background:#ffffff90}.gh.ahead i{background:var(--lime)}.gh.behind i{background:var(--red)}
+.ypill .wnd{display:inline-grid;place-items:center;width:15px;height:15px;align-self:center;margin-left:2px}.ypill .wnd svg{width:14px;height:14px;fill:none;stroke:var(--lime);stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round}.ypill em{font-style:normal;font-size:11px;color:#ffffffcc;margin-left:-5px}
+.stage .panel,.stage .dialrow,.stage #pills,.stage .tools>button{transition:opacity .45s ease}
+.stage.fo .panel,.stage.fo .dialrow,.stage.fo #pills,.stage.fo .tools>button:not([data-fly]){opacity:0;pointer-events:none}
+.tools [data-fly].on{background:var(--lime);color:#0d130f}
+.fohud{position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 26px);z-index:6;opacity:0;transition:opacity .4s;pointer-events:none;text-align:center;color:#fff;text-shadow:0 2px 14px #000c}
+.stage.fo .fohud{opacity:1}.fohud b{display:block;font-size:46px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}.fohud span{font-size:13px;opacity:.85}
+.hvs{display:flex;gap:6px;margin:10px 0 8px}.hvs button{flex:1;height:34px;border-radius:999px;background:#ffffff0d;border:1px solid #ffffff14;color:#fff;font-weight:600;font-size:13px}.hvs button.sel{background:var(--lime);color:#0d130f;border-color:transparent}
+@media(prefers-reduced-motion:no-preference){.trc{stroke-dasharray:1;stroke-dashoffset:1;animation:trc .8s cubic-bezier(.3,.7,.3,1) forwards;animation-delay:var(--d)}.tdot{opacity:0;animation:tdot .35s ease-out forwards;animation-delay:calc(var(--d) + .7s);transform-box:fill-box;transform-origin:center}@keyframes trc{to{stroke-dashoffset:0}}@keyframes tdot{from{opacity:0;transform:scale(2.6)}to{opacity:1;transform:none}}.heat{animation:heat 1.2s ease-out}@keyframes heat{from{opacity:0}}}
+#mates{margin-top:12px}.mh{font-size:15px;margin:4px 0 8px;display:flex;justify-content:space-between;align-items:baseline;color:#fff}.mh small{color:#ffffff99;font-weight:500;font-size:12px}
+.mate{display:flex;align-items:center;gap:8px;padding:6px 6px 6px 12px;border-radius:14px;background:#ffffff0d;border:1px solid #ffffff14;margin-bottom:6px}
+.mate .mn{flex:1;min-width:0;font-weight:700;overflow:hidden;text-overflow:ellipsis}.mate .mn small{display:block;font-weight:500;font-size:12px;color:#ffffffa0}.mate .mn small.up{color:var(--lime)}.mate .mn small.dn{color:#FF8A93}
+.mst{display:flex;align-items:center;gap:6px}.mst button{width:34px;height:34px;border-radius:50%;background:#ffffff1a;color:#fff;font-size:18px}.mst b{min-width:22px;text-align:center;font-size:18px}
+.mrm{width:30px;height:30px;border-radius:50%;background:none;color:#ffffff80;font-size:18px}
+.madd{display:flex;gap:6px;margin:6px 0 10px}.madd input{flex:1;min-width:0;height:44px;border-radius:999px;border:1px solid #ffffff26;background:#ffffff0d;color:#fff;padding:0 14px;font:inherit;font-size:16px}.madd .btn{width:auto;min-height:44px;padding:0 18px;margin:0}
+.lb{display:grid;gap:4px;margin-bottom:10px}.lbr{display:grid;grid-template-columns:18px 1fr auto 70px;gap:10px;align-items:center;padding:7px 12px;border-radius:12px;background:#ffffff08;font-size:14px}.lbr.you{background:#D0F50014;box-shadow:inset 0 0 0 1px #D0F50045}.lbr small{color:#ffffff90;text-align:right}
+.achg{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px 4px}.ach{display:flex;flex-direction:column;align-items:center;gap:5px;background:none;color:#ffffff66;font-size:10.5px;line-height:1.15;text-align:center;padding:0}.ach.on{color:#fff}
+.medal{position:relative;display:grid;place-items:center;width:46px;height:46px;flex:none}.medal svg{position:absolute;inset:0;width:100%;height:100%}.medal .mr{fill:#ffffff08;stroke:#ffffff30;stroke-width:2;stroke-dasharray:3 4}.medal .mi{fill:#ffffff06}.medal b{position:relative;font-size:13px;font-weight:800;color:#ffffff55;letter-spacing:-.02em}
+.medal.on .mr{fill:#D0F50024;stroke:var(--lime);stroke-dasharray:none}.medal.on .mi{fill:var(--lime)}.medal.on b{color:#0d130f}
+.badgepop{position:fixed;inset:0;z-index:32;display:grid;place-items:center;background:#000b;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}.badgepop .bp{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;color:#fff;padding:24px}
+.mw{position:relative;display:grid;place-items:center;margin-bottom:14px}.mw .rays{position:absolute;left:50%;top:50%;width:300px;height:300px;margin:-150px 0 0 -150px;pointer-events:none}
+.badgepop .medal{width:128px;height:128px}.badgepop .medal b{font-size:36px}.badgepop h3{font-size:28px;margin:2px 0 0}.badgepop p{margin:0;opacity:.8;max-width:26ch}
+@media(prefers-reduced-motion:no-preference){.mw .rays{animation:spin 10s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}}
+.wrapbtn{display:flex;align-items:center;gap:12px;width:100%;margin:12px 0 4px;padding:12px 14px;border-radius:20px;background:linear-gradient(115deg,#D0F500,#a8d600);color:#0d130f;text-align:left}.wrapbtn div{flex:1}.wrapbtn b{display:block;font-size:16px}.wrapbtn span{font-size:12px;opacity:.75}.wrapbtn .ic{width:22px;height:22px;stroke-width:2.2}
+.slide .big{font-size:clamp(44px,13vw,72px);font-weight:800;line-height:1}
+.holes18 .gcell{display:flex;flex-direction:column;align-items:center;padding:6px 0}.gcell small{font-size:10px;opacity:.7}.gcell span{font-size:11px;height:13px}.gcell.u span{color:var(--lime)}.gcell.o span{color:#FF8A93}
 </style>
 </head>
 <body>
@@ -641,7 +671,7 @@ let TABX=null,HOMEDONE=false,NUDGE=0;const TABS=["play","rounds","clubs"];
 function render(){
   document.querySelectorAll("nav.tabs button").forEach(b=>{b.setAttribute("aria-current",b.dataset.t===U.tab);if(b.dataset.t===U.tab){const ln=document.querySelector(".tabline"),x=b.offsetLeft+b.offsetWidth/2-12,px=TABX;ln.style.transform=`translateX(${x}px)`;if(px!=null&&px!==x)springAnim(ln,v=>({transform:`translateX(${px+(x-px)*v}px) scaleX(${1+Math.sin(Math.min(v,1)*Math.PI)*1.4})`}),{w:15,z:.75});TABX=x}});
   const r=cur(),playing=!!(r&&U.tab==="play");
-  document.body.classList.toggle("playing",playing);
+  document.body.classList.toggle("playing",playing);wake(playing);if(playing)getWind();
   document.documentElement.style.setProperty("--navh",(document.querySelector("nav.tabs").offsetHeight||64)+"px");
   if(playing){$("app").innerHTML="";playRender();return}
   $("play").innerHTML="";
@@ -679,19 +709,19 @@ function playRender(){
     <div id="pills"></div><div class="credit">Imagery: Esri, Maxar, Earthstar Geographics · Map data: OpenStreetMap</div>
     <div class="shade" aria-hidden="true"></div>
     <div class="top"><button class="glass ib" data-end aria-label="End round">${IC.x}</button>
-      <div class="topmid"><span class="chip lime">Now playing</span><span class="chip live" id="live"><i></i>Live</span></div>
+      <div class="topmid"><span class="chip lime" id="nowp">Now playing</span><span class="chip live" id="live"><i></i>Live</span><button class="chip dark gh" id="ghost" data-ghost hidden></button></div>
       <button class="glass ib" data-card aria-label="Scorecard">${IC.grid}</button></div>
     <div class="ttl"><h1><img class="crest" src="logo.png" alt="">Clovelly</h1><div class="meta" id="hinfo"></div></div>
-    <div class="tools"><button class="glass d3 ${U.iso?"on":""}" data-iso aria-label="3D view">3D</button><button class="glass" data-fit aria-label="Reset view">${IC.fit}</button><button class="glass" data-undo aria-label="Undo last shot">${IC.undo}</button><button class="glass" data-score aria-label="Enter score">${IC.plus}</button></div>
+    <div class="fohud" id="fohud"></div><div class="tools"><button class="glass" data-fly aria-label="Fly over this hole"><svg class="ic" viewBox="0 0 24 24"><path d="M5 19c3-1 5-4 6.5-7.5S15 5 19 5"/><circle cx="5" cy="19" r="1.8"/><path d="M19 5v5M19 5h-5"/></svg></button><button class="glass d3 ${U.iso?"on":""}" data-iso aria-label="3D view">3D</button><button class="glass" data-fit aria-label="Reset view">${IC.fit}</button><button class="glass" data-undo aria-label="Undo last shot">${IC.undo}</button><button class="glass" data-score aria-label="Enter score">${IC.plus}</button></div>
     <div class="dialrow"><div class="ypill glass" id="dbox"></div>
       <div class="dial glass"><button data-go="${h>1?h-1:18}" aria-label="Previous hole">‹</button><div class="dv"><b>${HOLES[h-1][0]}</b><span>Par</span></div><div class="dball"><b>${h}</b><span>Hole</span></div><div class="dv"><b>${HOLES[h-1][1]}</b><span>Hcp</span></div><button data-go="${h<18?h+1:1}" aria-label="Next hole">›</button></div></div>
     <div class="panel" id="panel"></div></div>`;
-    $("world").innerHTML=worldSvg(r,h);bindStage();bindPanel();TILT=U.iso?1:0;isoCss();
+    FO=null;$("world").innerHTML=worldSvg(r,h);bindStage();bindPanel();TILT=U.iso?1:0;isoCss();
     if(ghost){$("play").appendChild(ghost);ghost.animate([{opacity:1},{opacity:0}],{duration:520,easing:"ease-in-out",fill:"forwards"}).onfinish=()=>ghost.remove()}PK="";LASTK="";
     if(!RM){const dir=U.dir||1;document.querySelectorAll(".dball b,.dv b").forEach((e,i)=>springAnim(e,v=>({transform:`translateX(${(1-v)*dir*26}px)`,opacity:v}),{w:15,z:.8,delay:i*40}));U.dir=0}
   }
   const sk=key+":"+H.shots.length+":"+H.done;
-  $("hinfo").innerHTML=`${IC.cal}<span>${new Date().toLocaleDateString(undefined,{day:"numeric",month:"short",year:"numeric"})}</span>${IC.flag}<span>${len(r,h)} m · ${TEES[r.tee][0]} tees</span>`;$("live").hidden=!me();
+  $("hinfo").innerHTML=`${IC.cal}<span>${new Date().toLocaleDateString(undefined,{day:"numeric",month:"short",year:"numeric"})}</span>${IC.flag}<span>${len(r,h)} m · ${TEES[r.tee][0]} tees</span>`;$("live").hidden=!me();GHC=ghostRound();{const gc=$("ghost");if(GHC){const gd=ghostDiff(r,GHC),gt=totals(GHC);gc.hidden=false;gc.className="chip dark gh "+(gd&&gd.d<0?"ahead":gd&&gd.d>0?"behind":"");gc.innerHTML=`<i></i>${gd?(gd.d<0?`${-gd.d} ahead of your best`:gd.d>0?`${gd.d} behind your best`:"Level with your best"):`Ghost: your best ${gt.score}`}`}else gc.hidden=true;$("nowp").hidden=!!GHC}
   renderPanel();
   if(sk!==PK){const was=PK&&V?{...V}:null;PK=sk;fitView();resetTarget();camFrom(was)}
   draw();
@@ -707,7 +737,7 @@ function renderPanel(){
     html=`<div class="prow"><div class="pmain"><b class="num big2">${hit} m</b> ${esc(clubName(U.club))}<br><span class="pm">${left} m left · tap again to move it</span></div></div>
     <div class="fine"><button data-adj="-3" aria-label="3 metres further from the pin">−</button><input id="left" type="number" inputmode="numeric" value="${left}" aria-label="Metres left to pin"><button data-adj="3" aria-label="3 metres closer to the pin">+</button></div>
     <div class="row2"><button class="btn g" data-cancel>Cancel</button><button class="btn y" data-placed>That's it</button></div>`;
-  }else{const isTee=bp.x===0&&bp.y===0,rec=recommend(rem,isTee,par);
+  }else{const isTee=bp.x===0&&bp.y===0;PLX=playsLike(rem,f);const rec=recommend(PLX?PLX.m:rem,isTee,par);
     const mp=me();
     if(U.club){const sofar=mp?Math.round(dist(U.from||bp,mp)):null;
       html=`<div class="prow"><div class="pmain"><span class="chip live"><i></i>Recording</span><br><b class="num big2">${esc(clubName(U.club))}</b><br><span class="pm">${mp?`Recording · ${sofar} m so far. Walk to your ball.`:"At your ball, type how far you are from the green (from your GPS app or a marker). Or tap the map."}</span></div></div>
@@ -720,14 +750,14 @@ function renderPanel(){
       const top=U.mini?`<div class="recrow3"><button class="glass mini" data-mini aria-label="Show the coach panel" aria-expanded="false"><svg class="ic" viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg></button>${G}${REC}</div>`:`<div class="recrow2">${G}${REC}</div>`;
       html=U.mini?top:top+`<div class="tipc"><div class="tiph"><span>${IC.spark} Coach tip</span><span class="tsc">${t.played?`${vsPar(t.score-t.par)} · thru ${t.played}`:"Hole "+h}</span></div>
       <div class="upd"><i></i>${nL?`Based on your ${nL} learned club${nL>1?"s":""}`:"Starting guesses until you log a few shots"}</div>
-      <p class="tipt">${rec?`Try a <b>${esc(clubName(rec.id).toLowerCase().replace(/^./,c=>c.toUpperCase()))}</b> on <b>hole ${h}</b>, ${rem} m to the pin. ${esc(rec.why)}`:""}</p><i class="ball" aria-hidden="true"></i></div>
+      <p class="tipt">${rec?`Try a <b>${esc(clubName(rec.id).toLowerCase().replace(/^./,c=>c.toUpperCase()))}</b> on <b>hole ${h}</b>, ${rem} m to the pin.${windTip(PLX)} ${esc(rec.why)}`:""}</p><i class="ball" aria-hidden="true"></i></div>
     <div class="recrow"><button class="glass mini" data-mini aria-label="Minimise the panel" aria-expanded="true"><svg class="ic" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button><button class="btn g" data-score>Score only</button></div>`}
   }
   const kind=H.done?"done":U.pend?"pend":U.club?"club":U.mini?"mini":"idle",ph0=$("panel").offsetHeight;
   $("panel").innerHTML=html;document.documentElement.style.setProperty("--ph",$("panel").offsetHeight+"px");
   if(kind!==LASTK){if(LASTK)[...$("panel").children].forEach((c,i)=>springAnim(c,v=>({opacity:Math.min(1,v*1.3),transform:`translateY(${(1-v)*16}px)`}),{w:16,z:.85,delay:i*45}));
     const ph1=$("panel").offsetHeight;if(LASTK&&ph0&&ph0!==ph1)springAnim($("panel"),v=>({transform:`translateY(${(ph1-ph0)*(1-v)*-1}px)`}),{w:16,z:.9});LASTK=kind}
-  $("dbox").innerHTML=`<span>To pin</span><b>${rem} m</b>`;
+  WREL=windRel(f);$("dbox").innerHTML=`<span>To pin</span><b>${rem} m</b>${WREL==null?"":`<i class="wnd" role="img" aria-label="Wind ${Math.round(WIND.k)} kilometres an hour"><svg viewBox="0 0 24 24"><path d="M12 21V4M6 10l6-6 6 6"/></svg></i><em>${Math.round(WIND.k)}</em>`}`;windArrow();
 }
 let CAM=null,FLY=null,TILT=0,LASTK="";
 function camFrom(o){if(RM||!V)return;const to={...V},from=o||{...to,s:to.s*.8,rot:to.rot-.16,cy:to.cy-40/to.s};V={...from};CAM={from,to,t0:performance.now(),w:o?11:6.5,z:o?.95:1}}
@@ -789,11 +819,12 @@ const SHORT={D:"Driver",H:"Hybrid"};
 function clubFor(d,tee,onGreen){if(onGreen)return"Putt";if(d<30)return"Chip";const st=clubStats();const bag=CLUBS.filter(c=>S.bag.includes(c[0])&&(tee||c[0]!=="D"));if(!bag.length)return"";const c=bag.sort((a,b)=>Math.abs(st[a[0]].est-d)-Math.abs(st[b[0]].est-d))[0][0];return SHORT[c]||c}
 function plan(f,q){const st=clubStats(),bag=CLUBS.filter(c=>S.bag.includes(c[0])&&c[0]!=="D"),lg=Math.max(...bag.map(c=>st[c[0]].est),60),legs=[];
   for(let k=0;k<3;k++){const rem=dist(q,f.pin);if(rem<15)break;if(rem<=lg*1.03){legs.push({a:q,b:f.pin,d:rem,c:clubFor(rem)});break}const b=along(f,q,lg);legs.push({a:q,b,d:dist(q,b),c:clubFor(lg)});q=b}return legs}
-function draw(){const r=cur();if(!r||!$("stage")||!V)return;const h=r.hole,f=frame(h,r.tee),H=hs(r,h),{W,H:Hh}=stageSize();const moving=stepCam();
+function draw(){const r=cur();if(!r||!$("stage")||!V)return;const h=r.hole,f=frame(h,r.tee),H=hs(r,h),{W,H:Hh}=stageSize();const moving=stepFly()||stepCam();
   $("svg").setAttribute("viewBox",`0 0 ${W} ${Hh}`);$("ovs").setAttribute("viewBox",`0 0 ${W} ${Hh}`);
   const fl=FLY&&FLY.h===h?Math.min(1,(performance.now()-FLY.t0)/850):1;if(FLY&&fl>=1&&performance.now()-FLY.t0>1250)FLY=null;
   $("world").setAttribute("transform",`translate(${W/2} ${Hh/2}) rotate(${V.rot*180/Math.PI}) scale(${V.s}) translate(${-V.cx} ${V.cy})`);
   let s="",pills="",p={x:0,y:0};const P=toScr(f.pin);
+  if(GHC&&!H.done&&!FO&&GHC.holes[h]&&GHC.holes[h].shots.length){const f1=frame(h,GHC.tee);let q={x:0,y:0};for(const sh of GHC.holes[h].shots){const a0=sh.from||q,a=toScr(xf(a0,f1,f)),b=toScr(xf(sh.to,f1,f));s+=`<line x1="${a.X}" y1="${a.Y}" x2="${b.X}" y2="${b.Y}" stroke="#D0F500" stroke-opacity=".7" stroke-width="2" stroke-dasharray="1 6" stroke-linecap="round"/><circle cx="${b.X}" cy="${b.Y}" r="4.5" fill="#0d130f66" stroke="#D0F500" stroke-opacity=".8" stroke-width="1.5"/>`;q=sh.lie==="O"?a0:sh.to}}
   H.shots.forEach((sh,si)=>{const a=toScr(sh.from||p),b0=toScr(sh.to),col=sh.lie==="O"?"#E23C47":sh.lie==="W"?"#9fd0ff":"#fff";
     const flying=FLY&&FLY.h===h&&FLY.i===si,k=flying?ease(fl):1,b={X:a.X+(b0.X-a.X)*k,Y:a.Y+(b0.Y-a.Y)*k};
     if(flying&&fl<1){const hgt=Math.sin(Math.PI*k),rr=6+7*hgt;s+=`<line x1="${a.X}" y1="${a.Y}" x2="${b.X}" y2="${b.Y}" stroke="${col}" stroke-width="2.5" stroke-linecap="round"/><ellipse cx="${b.X}" cy="${b.Y}" rx="${6+3*hgt}" ry="${3+1.5*hgt}" fill="#000" opacity="${.35-.2*hgt}"/><circle cx="${b.X}" cy="${b.Y-hgt*46}" r="${rr+6}" fill="#D0F500" opacity=".25"/><circle cx="${b.X}" cy="${b.Y-hgt*46}" r="${rr}" fill="#fff" stroke="#0d130f" stroke-width="1.5"/>`;p=sh.lie==="O"?(sh.from||p):sh.to;return}
@@ -816,7 +847,7 @@ function draw(){const r=cur();if(!r||!$("stage")||!V)return;const h=r.hole,f=fra
     if(!inAir)s+=`<circle cx="${B.X}" cy="${B.Y}" r="13" fill="#fff" fill-opacity=".22"/><circle cx="${B.X}" cy="${B.Y}" r="7.5" fill="#fff" stroke="#0d130f" stroke-width="2"/>`;
   }
   $("ovl").innerHTML=s;$("pills").innerHTML=inAir?"":pills;$("pills").style.opacity=inAir?0:1;
-  if(moving||FLY)redraw();
+  windArrow();if(moving||FLY)redraw();
 }
 let raf=0;const redraw=()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;draw()})};
 function bindStage(){const svg=$("svg"),ptrs=new Map();let g=null;
@@ -942,7 +973,7 @@ function statsView(){const rs=DONE();
   const good=mix[0]+mix[1]+mix[2]+mix[3],played=A.filter(x=>x.n),mx=Math.max(1,...played.map(x=>Math.abs(x.avg)));
   const worst=[...played].sort((a,b)=>b.avg-a.avg)[0],best=[...played].sort((a,b)=>a.avg-b.avg)[0],pr=rs.map((r,i)=>({r,t:T[i]})).filter(f=>f.t.played>=9).slice(-10),pm=Math.max(40,...pr.map(f=>f.t.putts));
   const pa=pr.length?pr.reduce((a,f)=>a+f.t.putts/f.t.played*18,0)/pr.length:0;
-  return `<h2 class="sec">Your game</h2><h3 class="sh">${IC.flag} Round statistics</h3>${statPills()}
+  return `<h2 class="sec">Your game</h2><h3 class="sh">${IC.flag} Round statistics</h3>${statPills()}<button class="wrapbtn" data-wrapped>${IC.spark}<div><b>${rs.some(r=>(r.date||"").startsWith(String(new Date().getFullYear())))?new Date().getFullYear()+" wrapped":"Your golf, wrapped"}</b><span>Best round, favourite hole, go-to club and more</span></div><svg class="ic" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>${achCard()}
   <article class="cardx" id="trend"><h3>${IC.trend} Score trend</h3><p class="take">${esc(trendTake(full))}</p>${full.length?trendSvg(full):""}</article>
   ${teeShots()}<article class="cardx" id="mix"><h3>${IC.target} How your holes finish</h3><p class="take">${Math.round(good/mt*100)}% of your holes finish at bogey or better. ${mix[0]+mix[1]?`${mix[0]+mix[1]} under par so far.`:"First birdie is still out there."}</p>
     <div class="mixbar" role="img" aria-label="Scoring mix">${MIX.map(([l,c],i)=>mix[i]?`<button class="seg" data-mix="${i}" style="flex:${mix[i]};background:${c}" title="${l}: ${mix[i]}. Click to open"></button>`:"").join("")}</div>
@@ -966,13 +997,25 @@ function backupBox(){return`<details class="cardx backup"><summary><h3>Back up y
   <button class="btn" data-backup>Copy backup</button><textarea id="restore" rows="3" placeholder="Paste a backup here to restore it" aria-label="Backup to restore"></textarea><button class="btn g" data-restore>Restore from backup</button></details>`}
 
 // ---------- hole and round sheets ----------
-function miniHole(tee,h,shots){const f=frame(h,tee),xs=f.P.map(p=>p.x),x0=Math.min(...xs)-45,x1=Math.max(...xs)+45,y0=-25,y1=f.pin.y+30;
+function miniHole(tee,h,shots,mode){const f=frame(h,tee),xs=f.P.map(p=>p.x),x0=Math.min(...xs)-45,x1=Math.max(...xs)+45,y0=-25,y1=f.pin.y+30;
   let s=`<svg class="mini" viewBox="${x0} ${-y1} ${x1-x0} ${y1-y0}" preserveAspectRatio="xMidYMid meet">${worldSvg({tee},h)}`;let p={x:0,y:0};
-  (shots||[]).forEach(sh=>{const a=sh.from||p,b=sh.to,col=sh.lie==="O"?"#E23C47":"#fff";s+=`<line x1="${a.x}" y1="${-a.y}" x2="${b.x}" y2="${-b.y}" stroke="${col}" stroke-width="2.5" vector-effect="non-scaling-stroke" ${sh.lie==="O"?'stroke-dasharray="5 5"':""}/><circle cx="${b.x}" cy="${-b.y}" r="3.5" fill="${col}"/>`;p=sh.lie==="O"?(sh.from||p):sh.to});
+  if(mode==="tee"){(shots||[]).forEach((sh,i)=>{const t=sh[0];if(!t)return;const col=LC[t.lie]||"#fff";s+=trPath(t.from,t.to,i,col)+`<circle class="tdot" style="--d:${i*.16}s" cx="${t.to.x}" cy="${-t.to.y}" r="3.4" fill="${col}" stroke="#0d130f" stroke-width=".8"/>`})}
+  else if(mode==="heat"){const pts=(shots||[]).flat().filter(x=>x.lie!=="O");s+=`<defs><filter id="hb" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="8"/></filter></defs><g class="heat" filter="url(#hb)">${pts.map(q=>`<circle cx="${q.to.x}" cy="${-q.to.y}" r="11" fill="#D0F500" fill-opacity=".45"/>`).join("")}</g>${pts.map(q=>`<circle cx="${q.to.x}" cy="${-q.to.y}" r="1.5" fill="#fff"/>`).join("")}`}
+  else if(mode==="last"){(shots||[]).forEach((sh,i)=>{const a=sh.from||p,b=sh.to,col=sh.lie==="O"?"#E23C47":"#fff";s+=trPath(a,b,i,col)+`<circle class="tdot" style="--d:${i*.16}s" cx="${b.x}" cy="${-b.y}" r="3.5" fill="${col}"/>`;p=sh.lie==="O"?(sh.from||p):sh.to})}
+  else (shots||[]).forEach(sh=>{const a=sh.from||p,b=sh.to,col=sh.lie==="O"?"#E23C47":"#fff";s+=`<line x1="${a.x}" y1="${-a.y}" x2="${b.x}" y2="${-b.y}" stroke="${col}" stroke-width="2.5" vector-effect="non-scaling-stroke" ${sh.lie==="O"?'stroke-dasharray="5 5"':""}/><circle cx="${b.x}" cy="${-b.y}" r="3.5" fill="${col}"/>`;p=sh.lie==="O"?(sh.from||p):sh.to});
   return s+`<circle cx="0" cy="${-f.pin.y}" r="3" fill="#D0F500"/></svg>`}
-function holeSheet(h,rid){const x=holeAgg()[h-1],[par,si,,,,note]=HOLES[h-1],r=rid?S.rounds[rid]:(x.last?S.rounds[x.last]:null),H=r&&r.holes[h];
+const LC={F:"#D0F500",R:"#ffffff",B:"#ead9a6",W:"#7cc3ff",O:"#E23C47",G:"#8fd883",H:"#D0F500"};
+function trPath(a,b,i,col){const mx=(a.x+b.x)/2,my=(a.y+b.y)/2,dx=b.x-a.x,dy=b.y-a.y,c={x:mx-dy*.08,y:my+dx*.08};return`<path class="trc" style="--d:${i*.16}s" pathLength="1" d="M${a.x} ${-a.y}Q${c.x} ${-c.y} ${b.x} ${-b.y}" fill="none" stroke="${col}" stroke-width="2.4" stroke-linecap="round"/>`}
+function xf(p,f1,f2){if(f1===f2)return p;const wx=f1.T[0]+p.x*f1.n[0]+p.y*f1.u[0],wy=f1.T[1]+p.x*f1.n[1]+p.y*f1.u[1],dx=wx-f2.T[0],dy=wy-f2.T[1];return{x:dx*f2.n[0]+dy*f2.n[1],y:dx*f2.u[0]+dy*f2.u[1]}}
+function holeShots(h,tee){const out=[],f2=frame(h,tee);for(const r of Object.values(S.rounds).sort((a,b)=>a.started-b.started)){const H=r.holes&&r.holes[h];if(!H||!H.shots||!H.shots.length)continue;const f1=frame(h,r.tee);let p={x:0,y:0};out.push(H.shots.map(sh=>{const a=sh.from||p,o={...sh,from:xf(a,f1,f2),to:xf(sh.to,f1,f2)};p=sh.lie==="O"?a:sh.to;return o}))}return out}
+function holeBox(h,rid,mode){const x=holeAgg()[h-1],par=HOLES[h-1][0],r=rid?S.rounds[rid]:(x.last?S.rounds[x.last]:null),H=r&&r.holes[h],tee=r?r.tee:S.tee;
+  if(mode==="last")return miniHole(tee,h,H&&H.shots,"last")+(H&&H.done?`<div class="minitag">${esc(fmtDate(r.date))}: ${H.score} (${esc(NAMES[H.score-par]||vsPar(H.score-par))})</div>`:`<div class="minitag">Not played yet</div>`);
+  const all=holeShots(h,tee);if(mode==="tee"){const n=all.length;return miniHole(tee,h,all,"tee")+`<div class="minitag">${n?`Your ${n} tee shot${n>1?"s":""} here`:"No tee shots logged yet"}</div>`}
+  const n=all.reduce((a,q)=>a+q.length,0);return miniHole(tee,h,all,"heat")+`<div class="minitag">${n?`Where ${n} shot${n>1?"s":""} finished`:"No shots logged yet"}</div>`}
+function holeSheet(h,rid){const x=holeAgg()[h-1],[par,si,,,,note]=HOLES[h-1],mode=x.n||rid?"last":"tee";
   sheet(`<div class="shead"><h2>Hole ${h}</h2><button class="xbtn" data-x aria-label="Close">${IC.x}</button></div><p class="note" style="margin:0">Par ${par}, ${HOLES[h-1][TEES[S.tee][1]]} m from the ${TEES[S.tee][0].toLowerCase()} tees, stroke ${si}. ${esc(note)}</p>
-  <div class="minibox">${miniHole(r?r.tee:S.tee,h,H&&H.shots)}${H&&H.done?`<div class="minitag">${esc(fmtDate(r.date))}: ${H.score} (${esc(NAMES[H.score-par]||vsPar(H.score-par))})</div>`:""}</div>
+  <div class="hvs" role="tablist">${[["last","Last round"],["tee","Tee shots"],["heat","Heatmap"]].map(([k,l])=>`<button data-hv="${k}" role="tab" aria-selected="${k===mode}" class="${k===mode?"sel":""}">${l}</button>`).join("")}</div>
+  <div class="minibox" data-h="${h}" data-rid="${esc(rid||"")}">${holeBox(h,rid,mode)}</div>
   ${x.n?`<div class="row3 kpis"><div><b class="num">${fmtD(x.avg)}</b><span>Average vs par</span></div><div><b class="num">${x.best}</b><span>Best score</span></div><div><b class="num">${x.n}</b><span>Times played</span></div></div>`:`<p class="note">You haven't played this hole in a logged round yet.</p>`}
   <button class="btn g" data-x>Close</button>`);
   const mb=document.querySelector(".sheet .minibox");if(mb&&!RM){const rc=mb.getBoundingClientRect(),dx=TAP.x-(rc.left+rc.width/2),dy=TAP.y-(rc.top+rc.height/2);springAnim(mb,v=>({transform:`translate(${dx*(1-v)}px,${dy*(1-v)}px) scale(${.12+.88*v})`,borderRadius:`${22+60*(1-v)}px`}),{w:11,z:.78})}}
@@ -993,10 +1036,75 @@ function storyOf(r){const t=totals(r),A=[];for(let h=1;h<=18;h++){const H=r.hole
   S1.push(`<div class="slide"><span class="kick">On the greens</span><b class="num huge" data-count="${t.putts}" data-dp="0">${t.putts}</b><p>putts, ${(t.putts/Math.max(1,t.played)).toFixed(1)} a hole.</p><button class="btn y" data-x>Done</button></div>`);
   return S1}
 function ring(v,l,sub){const C=2*Math.PI*42;return`<div class="ring"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" class="rbg"/><circle cx="50" cy="50" r="42" class="rfg" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-v)}" style="--c:${C}"/></svg><b class="num">${Math.round(v*100)}%</b><span>${l}<br>${sub}</span></div>`}
-function storySheet(id){const r=S.rounds[id];if(!r)return;const sl=storyOf(r);
-  $("sheet").innerHTML=`<div class="story" role="dialog" aria-modal="true" aria-label="Round story"><div class="stop"><div class="dots">${sl.map((_,i)=>`<i class="${i?"":"on"}"></i>`).join("")}</div><button class="xbtn" data-x aria-label="Close">${IC.x}</button></div><div class="slides" id="slides">${sl.join("")}</div><div class="snav"><button data-sp1="-1" aria-label="Previous">‹</button><button data-sp1="1" aria-label="Next">›</button></div></div>`;
+function storySheet(id){const r=S.rounds[id];if(!r)return;const t=totals(r);openStory(storyOf(r),"Round story",t.score-t.par<=0)}
+function openStory(sl,label,party){
+  $("sheet").innerHTML=`<div class="story" role="dialog" aria-modal="true" aria-label="${esc(label)}"><div class="stop"><div class="dots">${sl.map((_,i)=>`<i class="${i?"":"on"}"></i>`).join("")}</div><button class="xbtn" data-x aria-label="Close">${IC.x}</button></div><div class="slides" id="slides">${sl.join("")}</div><div class="snav"><button data-sp1="-1" aria-label="Previous">‹</button><button data-sp1="1" aria-label="Next">›</button></div></div>`;
   const el=$("slides");el.addEventListener("scroll",()=>{const i=Math.round(el.scrollLeft/el.clientWidth);document.querySelectorAll(".story .dots i").forEach((d,j)=>d.classList.toggle("on",j===i));countUp(el.children[i])},{passive:true});countUp(el.children[0]);
-  if(totals(r).score-totals(r).par<=0)burst()}
+  if(party)burst()}
+function wreath(){return`<svg class="wreath" viewBox="0 0 200 120" aria-hidden="true">${[...Array(9)].map((_,i)=>{const a=(200+i*14)*Math.PI/180;return`<ellipse cx="${100+70*Math.cos(a)}" cy="${70+60*Math.sin(a)}" rx="5" ry="11" transform="rotate(${200+i*14+90} ${100+70*Math.cos(a)} ${70+60*Math.sin(a)})" fill="#D0F500"/><ellipse cx="${100-70*Math.cos(a)}" cy="${70+60*Math.sin(a)}" rx="5" ry="11" transform="rotate(${-(200+i*14+90)} ${100-70*Math.cos(a)} ${70+60*Math.sin(a)})" fill="#D0F500"/>`}).join("")}</svg>`}
+function wrappedSlides(){const yr=String(new Date().getFullYear());let rs=DONE().filter(r=>(r.date||"").startsWith(yr)),label=yr+" wrapped";if(!rs.length){rs=DONE();label="Your golf so far"}
+  const T=rs.map(totals),holes=T.reduce((a,t)=>a+t.played,0),best=rs.map((r,i)=>({r,t:T[i]})).filter(x=>x.t.played===18).sort((a,b)=>a.t.score-b.t.score)[0];
+  const shots=rs.flatMap(r=>Object.values(r.holes||{}).flatMap(H=>H.shots||[])),cc={};shots.forEach(q=>{if(q.club)cc[q.club]=(cc[q.club]||0)+1});const fav=Object.entries(cc).sort((a,b)=>b[1]-a[1])[0];
+  const drv=shots.filter(q=>q.club==="D"&&q.lie!=="O"&&!q.mis&&q.d>0).sort((a,b)=>b.d-a.d)[0],km=shots.filter(q=>q.lie!=="O").reduce((a,q)=>a+(q.d||0),0)/1000;
+  const agg={};let bird=0,eag=0,pars=0;rs.forEach(r=>{for(let k=1;k<=18;k++){const H=r.holes[k];if(H&&H.done){const d=H.score-HOLES[k-1][0],a=agg[k]=agg[k]||{s:0,n:0};a.s+=d;a.n++;if(d===-1)bird++;if(d<=-2)eag++;if(d===0)pars++}}});
+  const bh=Object.entries(agg).map(([k,a])=>({h:+k,avg:a.s/a.n,n:a.n})).sort((a,b)=>a.avg-b.avg||b.n-a.n)[0],sl=[];
+  sl.push(`<div class="slide s1">${wreath()}<span class="kick">${label}</span><b class="num huge" data-count="${rs.length}" data-dp="0">${rs.length}</b><p>round${rs.length>1?"s":""} at Clovelly, ${holes} holes played.</p></div>`);
+  if(best)sl.push(`<div class="slide"><span class="kick">Best round</span><b class="num huge" data-count="${best.t.score}" data-dp="0">${best.t.score}</b><p>${vsPar(best.t.score-best.t.par)} on ${esc(fmtDate(best.r.date))}.</p></div>`);
+  if(bh)sl.push(`<div class="slide"><span class="kick">Your favourite hole</span><b class="num huge">${bh.h}</b><p>You average ${fmtD(bh.avg)} on this par ${HOLES[bh.h-1][0]}${bh.n>1?` over ${bh.n} visits`:""}.</p></div>`);
+  if(fav)sl.push(`<div class="slide"><span class="kick">Your go-to club</span><b class="big">${esc(clubName(fav[0]))}</b><p>${fav[1]} shot${fav[1]>1?"s":""} with it. ${clubStats()[fav[0]]?`It goes about ${clubStats()[fav[0]].est} m for you.`:""}</p></div>`);
+  if(drv)sl.push(`<div class="slide"><span class="kick">Longest drive</span><b class="num huge" data-count="${drv.d}" data-dp="0">${drv.d}</b><p>metres off the tee.</p></div>`);
+  if(km>0)sl.push(`<div class="slide"><span class="kick">Ball travel</span><b class="num huge" data-count="${km.toFixed(1)}" data-dp="1">${km.toFixed(1)}</b><p>kilometres your ball flew and rolled. That's the 18th hole ${Math.max(1,Math.round(km*1000/HOLES[17][2]))} times over.</p></div>`);
+  sl.push(`<div class="slide"><span class="kick">Under par</span><b class="num huge" data-count="${bird+eag}" data-dp="0">${bird+eag}</b><p>${bird} birdie${bird===1?"":"s"}${eag?` and ${eag} eagle${eag>1?"s":""}`:""}, plus ${pars} par${pars===1?"":"s"}.</p><button class="btn y" data-x>Done</button></div>`);
+  return{sl,label}}
+const ACH=[["first","First round","Play at least 9 holes in a round","1st"],["birdie","Birdie","Make a birdie","−1"],["eagle","Eagle","Make an eagle or better","−2"],["ace","Hole in one","Ace a hole","1"],["full","All 18","Finish all 18 holes in one round","18"],["s100","Under 100","Shoot 99 or better over 18","99"],["s90","Under 90","Shoot 89 or better over 18","89"],["s80","Under 80","Shoot 79 or better over 18","79"],["par3","Par streak","Three pars or better in a row","3×"],["fw3","Fairway streak","Three fairways in a row off the tee","FW"],["putt5","Putting clinic","Five one-putts in one round","5×1"],["bomb","Big hitter","A drive of 230 m or more","230"],["chip","Chip-in","Hole out from off the green","IN"],["clean","No doubles","18 holes without a double bogey","0"],["ten","Regular","Play 10 rounds","10"]];
+function achEarned(){const E=new Set(),rs=Object.values(S.rounds);let n9=0;
+  for(const r of rs){const t=totals(r);if(t.played>=9){E.add("first");n9++}if(t.played===18){E.add("full");if(t.score<100)E.add("s100");if(t.score<90)E.add("s90");if(t.score<80)E.add("s80")}
+    let ps=0,fw=0,one=0,dbl=false;
+    for(let k=1;k<=18;k++){const H=r.holes&&r.holes[k];if(!H||!H.done){ps=0;continue}const p=HOLES[k-1][0],d=H.score-p;
+      if(d<=-1)E.add("birdie");if(d<=-2)E.add("eagle");if(H.score===1)E.add("ace");if(d>=2)dbl=true;ps=d<=0?ps+1:0;if(ps>=3)E.add("par3");
+      if(p>3&&H.shots.length){fw=H.shots[0].lie==="F"||H.shots[0].lie==="G"?fw+1:0;if(fw>=3)E.add("fw3")}if(H.putts===1)one++;
+      H.shots.forEach((q,i)=>{if(q.club==="D"&&q.lie!=="O"&&!q.mis&&q.d>=230)E.add("bomb");if(q.lie==="H"&&i>0)E.add("chip")})}
+    if(one>=5)E.add("putt5");if(t.played===18&&!dbl)E.add("clean")}
+  if(n9>=10)E.add("ten");return E}
+function achSeen(){try{return JSON.parse(localStorage.getItem("clovelly-ach")||"null")}catch(e){return null}}
+function checkAch(quiet){const E=achEarned();let seen=achSeen();const first=!seen;seen=seen||{};const nw=[];for(const id of E)if(!seen[id]){seen[id]=today();nw.push(id)}try{localStorage.setItem("clovelly-ach",JSON.stringify(seen))}catch(e){}if(!first&&!quiet&&nw.length)popBadges(nw)}
+function medal(a,on){return`<span class="medal ${on?"on":""}"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" class="mr"/><circle cx="32" cy="32" r="23" class="mi"/></svg><b>${a[3]}</b></span>`}
+function achCard(){const E=achEarned(),n=ACH.filter(a=>E.has(a[0])).length,nx=ACH.find(a=>!E.has(a[0]));return`<article class="cardx" id="ach"><h3>${IC.spark} Badges</h3><p class="take">${n} of ${ACH.length} earned.${nx?` Next up: ${esc(nx[1].toLowerCase())}, ${esc(nx[2].charAt(0).toLowerCase()+nx[2].slice(1))}.`:" You've got them all."}</p><div class="achg">${ACH.map(a=>`<button class="ach ${E.has(a[0])?"on":""}" data-ach="${a[0]}">${medal(a,E.has(a[0]))}<span>${esc(a[1])}</span></button>`).join("")}</div></article>`}
+let BQ=[];function popBadges(ids){BQ.push(...ids);if(!document.querySelector(".badgepop"))setTimeout(nextBadge,650)}
+function nextBadge(){const id=BQ.shift();if(!id)return;const a=ACH.find(x=>x[0]===id);if(!a)return nextBadge();const el=document.createElement("div");el.className="badgepop";el.setAttribute("role","dialog");el.setAttribute("aria-label","New badge: "+a[1]);
+  el.innerHTML=`<div class="bp"><div class="mw"><svg class="rays" viewBox="-100 -100 200 200" aria-hidden="true">${[...Array(12)].map((_,i)=>`<path d="M0 0L-7 -98L7 -98Z" fill="#D0F500" opacity=".22" transform="rotate(${i*30})"/>`).join("")}</svg>${medal(a,1)}</div><span class="kick">New badge</span><h3>${esc(a[1])}</h3><p>${esc(a[2])}.</p></div>`;document.body.appendChild(el);burst();
+  springAnim(el.querySelector(".medal"),v=>({transform:`scale(${v}) rotate(${(1-v)*-50}deg)`}),{w:12,z:.5});[...el.querySelectorAll(".kick,h3,p")].forEach((c,i)=>springAnim(c,v=>({opacity:v,transform:`translateY(${(1-v)*14}px)`}),{w:14,z:.9,delay:250+i*70}));
+  let done=false;const close=()=>{if(done)return;done=true;const fin=()=>{el.remove();nextBadge()};if(RM||!el.animate)return fin();el.animate([{opacity:1},{opacity:0}],{duration:240,fill:"forwards"}).onfinish=fin};el.addEventListener("click",close);setTimeout(close,3400)}
+function matesBox(r){const M=r.mates||[],h=r.hole,yt=totals(r);
+  const sc=m=>{let s=0,p=0,n=0;for(const k in m.s){s+=m.s[k];p+=HOLES[k-1][0];n++}return{d:s-p,thru:n}};
+  const match=m=>{let up=0,n=0;for(let k=1;k<=18;k++){const H=r.holes[k],x=m.s[k];if(H&&H.done&&x!=null){n++;up+=H.score<x?1:H.score>x?-1:0}}return n?{t:(up>0?`You're ${up} up`:up<0?`You're ${-up} down`:"All square")+` thru ${n}`,c:up>0?"up":up<0?"dn":""}:{t:"Match play starts once you both have a score",c:""}};
+  const rows=[{n:"You",you:1,d:yt.score-yt.par,thru:yt.played},...M.map(m=>({n:m.n,...sc(m)}))].sort((a,b)=>(b.thru>0)-(a.thru>0)||a.d-b.d);
+  return`<h3 class="mh">Playing partners<small>${M.length?`Hole ${h} scores`:"Keep their scores too"}</small></h3>${M.map((m,i)=>{const mt=match(m);return`<div class="mate"><span class="mn">${esc(m.n)}<small class="${mt.c}">${mt.t}</small></span><div class="mst"><button data-mst="${i}:-1" aria-label="One less for ${esc(m.n)}">−</button><b class="num">${m.s[h]??"–"}</b><button data-mst="${i}:1" aria-label="One more for ${esc(m.n)}">+</button></div><button class="mrm" data-mrm="${i}" aria-label="Remove ${esc(m.n)}">×</button></div>`}).join("")}
+  <div class="madd"><input id="mname" placeholder="Add a mate's name" maxlength="20" autocomplete="off" enterkeyhint="done"><button class="btn g" data-madd>Add</button></div>
+  ${M.length?`<h3 class="mh">Leaderboard</h3><div class="lb">${rows.map((x,i)=>`<div class="lbr ${x.you?"you":""}"><span class="num">${i+1}</span><b>${esc(x.n)}</b><b class="num">${x.thru?vsPar(x.d):"–"}</b><small>${x.thru?"thru "+x.thru:"not started"}</small></div>`).join("")}</div>`:""}`}
+let GHC=null;
+function ghostRound(){const r=cur();if(!r)return null;let best=null;for(const g of Object.values(S.rounds)){if(g.id===r.id)continue;const t=totals(g);if(t.played<18)continue;if(!best||t.score<best.t.score||(t.score===best.t.score&&g.tee===r.tee&&best.g.tee!==r.tee))best={g,t}}return best&&best.g}
+function ghostDiff(r,g){let a=0,b=0,n=0;for(let k=1;k<=18;k++){const H=r.holes[k],G=g.holes[k];if(H&&H.done&&G&&G.done){a+=H.score;b+=G.score;n++}}return n?{d:a-b,n}:null}
+function ghostSheet(){const r=cur(),g=GHC||ghostRound();if(!r||!g)return;const t=totals(g);
+  sheet(`<div class="shead"><h2>Racing your best</h2><button class="xbtn" data-x aria-label="Close">${IC.x}</button></div><p class="note" style="margin:0">Your best 18 was ${t.score} (${vsPar(t.score-t.par)}) on ${esc(fmtDate(g.date))}. Its shots show as faint lime dots on each hole. Tap a hole to go there.</p>
+  <div class="holes18" style="margin-top:10px">${Array.from({length:18},(_,i)=>{const k=i+1,G=g.holes[k],H=r.holes[k],d=H&&H.done&&G&&G.done?H.score-G.score:null;return`<button class="gcell ${d==null?"":d<0?"u":d>0?"o":""}" data-gh="${k}"><small>Hole ${k}</small><b class="num">${G&&G.done?G.score:"–"}</b><span>${d==null?"":d<0?d+" today":d>0?"+"+d+" today":"same"}</span></button>`}).join("")}</div><button class="btn g" data-x>Close</button>`)}
+const WIND={k:null,d:null,t:0};let WREL=null,PLX=null;
+async function getWind(){if(Date.now()-WIND.t<6e5)return;WIND.t=Date.now();try{const j=await(await fetch("https://api.open-meteo.com/v1/forecast?latitude=-34.13&longitude=18.43&current=wind_speed_10m,wind_direction_10m&wind_speed_unit=kmh")).json();if(j&&j.current&&j.current.wind_speed_10m!=null){WIND.k=j.current.wind_speed_10m;WIND.d=j.current.wind_direction_10m;if(cur()&&U.tab==="play"&&$("panel"))renderPanel()}}catch(e){WIND.t=Date.now()-5e5}}
+function windRel(f){if(WIND.k==null)return null;const hb=Math.atan2(f.u[0],f.u[1])*180/Math.PI;return((WIND.d+180-hb)%360+360)%360}
+function windArrow(){const w=document.querySelector("#dbox .wnd");if(w&&WREL!=null&&V)w.style.transform=`rotate(${WREL+V.rot*180/Math.PI}deg)`}
+function playsLike(rem,f){const rel=windRel(f);if(rel==null||rem<60)return null;const c=Math.cos(rel*Math.PI/180),head=-WIND.k*c/1.609,cross=WIND.k*Math.sin(rel*Math.PI/180);return{m:Math.round(rem*(1+(head>0?.01:.005)*head)),head,cross,k:Math.round(WIND.k)}}
+function windTip(P){if(!P||P.k<6)return"";if(Math.abs(P.head)*1.609<P.k*.4)return` ${Math.abs(P.cross)>=8?`${P.k} km/h wind ${P.cross>0?"left to right":"right to left"}, so aim a touch ${P.cross>0?"left":"right"}.`:""}`;return P.head>0?` Into a ${P.k} km/h wind it plays like <b>${P.m} m</b>.`:` Downwind (${P.k} km/h) it plays like <b>${P.m} m</b>.`}
+let FO=null;
+function flyover(){const r=cur();if(!r||!V||!$("stage"))return;if(FO){endFly();return}const f=frame(r.hole,r.tee),Sm=samples(f),{W}=stageSize();let L=0;for(let i=1;i<Sm.length;i++)L+=dist(Sm[i],Sm[i-1]);
+  FO={t0:performance.now(),S:Sm,D:2600+L*8,back:{...V},iso0:U.iso?1:0,s:W/150,pin:f.pin,rot:null};CAM=null;$("stage").classList.add("fo");document.querySelector("[data-fly]")?.classList.add("on");redraw()}
+function stepFly(){if(!FO)return false;const now=performance.now(),t=Math.min(1,(now-FO.t0)/FO.D),Sm=FO.S,k=ease(t)*(Sm.length-1),i=Math.min(Sm.length-2,Math.floor(k)),fr=k-i,a=Sm[i],b=Sm[i+1],p={x:a.x+(b.x-a.x)*fr,y:a.y+(b.y-a.y)*fr};
+  const q=Sm[Math.min(Sm.length-1,i+8)],q0=Sm[Math.max(0,i-2)],rot=Math.atan2(-(q.x-q0.x),(q.y-q0.y)||1e-6);FO.rot=FO.rot==null?rot:FO.rot+(rot-FO.rot)*.06;
+  const e=ease(Math.min(1,(now-FO.t0)/900)),B=FO.back,cam={cx:p.x,cy:p.y,s:FO.s,rot:FO.rot};V={cx:B.cx+(cam.cx-B.cx)*e,cy:B.cy+(cam.cy-B.cy)*e,s:B.s*Math.pow(cam.s/B.s,e),rot:B.rot+(cam.rot-B.rot)*e};TILT=FO.iso0+(1-FO.iso0)*e;isoCss();
+  const hud=$("fohud");if(hud)hud.innerHTML=`<b>${Math.round(dist(p,FO.pin))}</b><span>metres to the pin</span>`;if(t>=1)endFly();return true}
+function endFly(){if(!FO)return;const iso0=FO.iso0;FO=null;$("stage")?.classList.remove("fo");document.querySelector("[data-fly]")?.classList.remove("on");if(!$("stage"))return;const o={...V};fitView();camFrom(o);if(!iso0)tiltTo(false);else{TILT=1;isoCss()}redraw()}
+addEventListener("pointerdown",e=>{if(FO&&e.target.closest&&e.target.closest("#stage")&&!e.target.closest("[data-fly]"))endFly()},true);
+let WL=null;async function wake(on){try{if(on&&!WL&&navigator.wakeLock&&document.visibilityState==="visible"){WL=await navigator.wakeLock.request("screen");WL.addEventListener("release",()=>{WL=null})}else if(!on&&WL){const w=WL;WL=null;w.release()}}catch(e){}}
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"){wake(document.body.classList.contains("playing"));if(document.body.classList.contains("playing"))getWind()}});
 
 // ---------- motion helpers ----------
 const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -1040,7 +1148,7 @@ function scoreSheet(){const r=cur(),h=r.hole,par=HOLES[h-1][0];const d=draft.sco
   ${draft.calc==null?`<div class="note">Putts</div><div class="chips">${[0,1,2,3,4].map(n=>`<button data-sp="${n}" class="${draft.putts===n?"sel":""}">${n}</button>`).join("")}</div>`:""}
   <button class="btn y" data-save>Save hole</button><button class="btn g" data-x>Back</button>`)}
 function nextHole(r){for(let k=1;k<=18;k++){const n=((r.hole-1+k)%18)+1;if(!(r.holes[n]&&r.holes[n].done))return n}return null}
-function finishRound(){const r=cur();r.done=true;persistRound(r.id);S.cur=null;persistSettings();U.tab="rounds";render();storySheet(r.id);return;
+function finishRound(){const r=cur();r.done=true;persistRound(r.id);S.cur=null;persistSettings();U.tab="rounds";render();storySheet(r.id);checkAch();return;
   sheet(`<h2>Round saved</h2><div class="stepper"><span class="num" style="font-size:84px">${t.score}</span></div><div style="text-align:center"><b>${vsPar(t.score-t.par)}</b> over ${t.played} holes · ${t.putts} putts<br>${t.firN?`Fairways ${t.fir}/${t.firN} · `:""}Greens ${t.gir}/${t.girN}</div><button class="btn y" data-x>Nice</button>`)}
 function openScore(){const r=cur(),H=hs(r,r.hole);const pen=H.shots.filter(s=>s.lie==="W"||s.lie==="O").length;draft.strokes=H.shots.length+pen;draft.pen=pen;draft.calc=draft.strokes+draft.putts;draft.score=Math.max(1,draft.calc);scoreSheet()}
 function setLeft(m){const r=cur(),f=frame(r.hole,r.tee),p=U.pend;const c0=dist(p,f.pin)||1;const t=m/c0;U.pend={x:Math.round(f.pin.x+(p.x-f.pin.x)*t),y:Math.round(f.pin.y+(p.y-f.pin.y)*t)};render()}
@@ -1069,6 +1177,9 @@ document.addEventListener("click",e=>{
   if(d.round){roundSheet(d.round);return}
   if(d.story){storySheet(d.story);return}
   if(d.mix){const i=+d.mix,list=holeAgg().filter(x=>x.mix[i]);sheet(`<div class="shead"><h2>${MIX[i][0]}</h2><button class="xbtn" data-x aria-label="Close">${IC.x}</button></div><p class="note" style="margin:0">Holes where this has happened, and how often.</p><div class="holes18">${list.map(x=>`<button data-hole="${x.h}"><small>Hole ${x.h}</small><b class="num">${x.mix[i]}×</b></button>`).join("")||"<p class='note'>None yet.</p>"}</div>`);return}
+  if(d.hv){const mb=document.querySelector(".sheet .minibox");if(mb){mb.innerHTML=holeBox(+mb.dataset.h,mb.dataset.rid||"",d.hv);document.querySelectorAll(".hvs button").forEach(x=>{x.classList.toggle("sel",x===b);x.setAttribute("aria-selected",x===b)})}return}
+  if(has("wrapped")){const w=wrappedSlides();openStory(w.sl,w.label,true);return}
+  if(d.ach){const a=ACH.find(x=>x[0]===d.ach),seen=achSeen()||{},on=achEarned().has(d.ach);toast(on?`${a[1]}: earned${seen[d.ach]?" "+new Date(seen[d.ach]+"T12:00").toLocaleDateString(undefined,{day:"numeric",month:"short"}):""}`:`${a[1]}: ${a[2].charAt(0).toLowerCase()+a[2].slice(1)}`);return}
   if(d.sp1){const el=$("slides");el.scrollBy({left:el.clientWidth*(+d.sp1),behavior:RM?"auto":"smooth"});return}
   if(has("backup")){const txt=JSON.stringify({v:1,bag:S.bag,tee:S.tee,unit:S.unit,rounds:S.rounds});navigator.clipboard?.writeText(txt).then(()=>toast("Backup copied. Paste it into your notes."),()=>{$("restore").value=txt;$("restore").select();toast("Select all and copy the text in the box.")});return}
   if(has("restore")){try{const o=JSON.parse($("restore").value);let n=0;for(const id in o.rounds||{}){if(!S.rounds[id]){S.rounds[id]=o.rounds[id];persistRound(id);n++}}if(o.bag)S.bag=o.bag;persistSettings();toast(n?`Restored ${n} round${n>1?"s":""}.`:"Nothing new in that backup.");render()}catch(e){toast("That doesn't look like a backup. Copy it again and paste the whole thing.")}return}
@@ -1084,6 +1195,9 @@ document.addEventListener("click",e=>{
   if(has("stoprec")){U.club=null;U.from=null;U.pend=null;render();return}
   if(has("recnext")){U.pend=me();U.chain=true;lieSheet();return}
   if(has("atgreen")){const m=me();if(!m)return;const bp=U.from||ballPos(r,h);H.shots.push({club:U.club,from:bp,to:m,d:Math.round(dist(bp,m)),lie:"G",mis:false});FLY={h,i:H.shots.length-1,t0:performance.now()+200};U.club=null;U.from=null;persistRound(r.id);render();puttsSheet();return}
+  if(has("fly")){flyover();return}
+  if(has("ghost")){ghostSheet();return}
+  if(d.gh){sheet("");const n=+d.gh;if(n!==h){U.dir=n>h?1:-1;r.hole=n;U.club=null;U.pend=null;persistRound(r.id);render()}return}
   if(has("fit")){const o={...V};fitView();camFrom(o);draw();return}
   if(has("iso")){tiltTo(!U.iso);return}
   if(has("cancel")){U.pend=null;render();return}
@@ -1097,20 +1211,24 @@ document.addEventListener("click",e=>{
   if(has("score")){draft={score:H.score??HOLES[h-1][0],putts:H.putts??2,calc:null};scoreSheet();return}
   if(has("sp")){draft.putts=+d.sp;scoreSheet();return}
   if(d.sc){draft.score=Math.max(1,draft.score+ +d.sc);scoreSheet();return}
-  if(has("save")){H.score=draft.score;H.putts=draft.putts;H.done=true;persistRound(r.id);sheet("");render();const dd=H.score-HOLES[h-1][0];if(dd<=-1){burst();toast((NAMES[dd]||"Under par")+" on "+h+"!")}else if(dd===0)toast("Par on "+h+". Nicely done.");return}
+  if(has("save")){H.score=draft.score;H.putts=draft.putts;H.done=true;persistRound(r.id);sheet("");render();const dd=H.score-HOLES[h-1][0];if(dd<=-1){burst();toast((NAMES[dd]||"Under par")+" on "+h+"!")}else if(dd===0)toast("Par on "+h+". Nicely done.");checkAch();return}
   if(has("undo")){H.shots.pop();persistRound(r.id);render();return}
   if(has("redo")){r.holes[h]={shots:[],putts:null,score:null,done:false};persistRound(r.id);render();return}
   if(has("next")){const n=nextHole(r);if(n){U.dir=1;r.hole=n;persistRound(r.id);render();scrollTo(0,0)}else finishRound();return}
-  if(has("card")){sheet(`<h2>Scorecard</h2>${cardGrid(r)}<button class="btn g" data-x>Close</button>`);return}
-  if(has("end")){sheet(`<h2>End this round?</h2><p class="note">Holes you've finished are kept. You can carry on later from Rounds.</p><button class="btn y" data-endok>Save and end round</button><button class="btn g" data-x>Keep playing</button>`);return}
+  if(has("card")){sheet(`<h2>Scorecard</h2>${cardGrid(r)}<div id="mates">${matesBox(r)}</div><button class="btn g" data-x>Close</button>`);return}
+  if(has("madd")){const i=$("mname"),n=(i&&i.value||"").trim().slice(0,20);if(!n){i&&i.focus();return}(r.mates=r.mates||[]).push({n,s:{}});persistRound(r.id);$("mates").innerHTML=matesBox(r);return}
+  if(d.mrm){r.mates.splice(+d.mrm,1);persistRound(r.id);$("mates").innerHTML=matesBox(r);return}
+  if(d.mst){const [i,dv]=d.mst.split(":").map(Number),m=r.mates[i],par=HOLES[h-1][0];m.s[h]=m.s[h]==null?par:Math.max(1,m.s[h]+dv);persistRound(r.id);$("mates").innerHTML=matesBox(r);return}
+  if(has("end")){const pl=totals(r).played,few=pl<9;sheet(`<h2>End this round?</h2><p class="note">${few?`You've finished ${pl} hole${pl===1?"":"s"}. Save it to carry on later from Rounds, or delete it if it doesn't count.`:"Holes you've finished are kept. You can carry on later from Rounds."}</p><button class="btn y" data-endok>Save and end round</button>${few?`<button class="btn" style="background:var(--red)" data-enddel>Delete round</button>`:""}<button class="btn g" data-x>Keep playing</button>`);return}
+  if(has("enddel")){const id=r.id;CLOUD.del(id);if(db)db.doc("rounds/"+id).delete().catch(()=>{});delete S.rounds[id];S.cur=null;U.club=null;U.pend=null;persistSettings();saveLocal();sheet("");U.tab="play";location.hash="play";render();toast("Round deleted.");return}
   if(has("endok")){finishRound();return}
 });
 document.addEventListener("input",e=>{if(e.target.id==="togreen")U.tg=e.target.value});
 document.addEventListener("change",e=>{if(e.target.id==="left")setLeft(Math.max(0,+e.target.value||0))});
-addEventListener("keydown",e=>{if(e.key==="Escape")sheet("")});
+addEventListener("keydown",e=>{if(e.key==="Escape"){if(FO)endFly();else sheet("")}if(e.key==="Enter"&&e.target.id==="mname"){e.preventDefault();document.querySelector("[data-madd]")?.click()}});
 addEventListener("hashchange",()=>{const t=location.hash.slice(1);if(["play","clubs","rounds"].includes(t)){U.tab=t;render()}});
 
-function start(data){loadLocal();CLOUD.init();startGPS();if(data&&data.U)Object.assign(U,data.U);const t=location.hash.slice(1);if(["play","clubs","rounds"].includes(t))U.tab=t;render();connect()}
+function start(data){loadLocal();checkAch(true);setInterval(getWind,6e5);CLOUD.init();startGPS();if(data&&data.U)Object.assign(U,data.U);const t=location.hash.slice(1);if(["play","clubs","rounds"].includes(t))U.tab=t;render();connect()}
 window.claude?.hot?.snapshot?.(()=>({U:{tab:U.tab,club:U.club,pend:U.pend}}));
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
 }
