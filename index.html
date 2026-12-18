@@ -492,6 +492,7 @@ html:not(.touch) .panel::before{display:none}
 @keyframes ripple{0%{transform:scale(.6);opacity:1}100%{transform:scale(2.4);opacity:0}}
 
 /* v13 add-ons */
+.far{opacity:.3}.corr{display:none}html.no-f:not(.drawn) .corr{display:inline}
 .hi{opacity:0;transition:opacity .6s ease}.hi.on{opacity:1}
 .dlay{display:none}html.drawn .dlay{display:inline}html.drawn .photo,html.drawn .fake{display:none}html.drawn .bgr{fill:#1a2a1c}html.drawn .stage{background:#1a2a1c}html.drawn .hz-t,html.drawn .hz-f,html.no-f .hz-f{display:none}
 html.no-t .hz-t,html.no-w .hz-w,html.no-b .hz-b,html.no-r .rings{display:none}
@@ -807,7 +808,7 @@ function sp(g,closed){let P=g.map(p=>[p.x,-p.y]);if(closed&&P.length>2){const a=
   for(let i=0;i<m;i++){const p0=at(i-1),p1=at(i),p2=at(i+1),p3=at(i+2);d+="C"+f(p1[0]+(p2[0]-p0[0])/6)+" "+f(p1[1]+(p2[1]-p0[1])/6)+" "+f(p2[0]-(p3[0]-p1[0])/6)+" "+f(p2[1]-(p3[1]-p1[1])/6)+" "+f(p2[0])+" "+f(p2[1])}return closed?d+"Z":d}
 const IMG={x:-1558.7,y:878.8,w:2024.9,h:1891.9};
 const HIMG={"1":[-672.8,59.0,506.2,315.3],"2":[-862.7,122.0,506.2,315.3],"3":[-1052.5,311.2,379.7,441.4],"4":[-1242.3,500.4,442.9,441.4],"5":[-1242.3,500.4,569.5,504.5],"6":[-925.9,311.2,253.1,315.3],"7":[-862.7,374.3,379.7,441.4],"8":[-799.4,311.2,316.4,378.4],"9":[-799.4,311.2,632.8,441.4],"10":[-356.4,59.0,442.9,567.5],"11":[-166.6,-256.4,316.4,315.3],"12":[-483.0,-193.3,569.5,378.4],"13":[-483.0,-193.3,442.9,378.4],"14":[-546.3,-319.4,506.2,252.2],"15":[-862.7,-4.1,632.8,504.5],"16":[-925.9,59.0,316.4,315.3],"17":[-862.7,122.0,506.2,441.4],"18":[-546.3,59.0,379.7,441.4]};
-function worldSvg(r,h){const f=frame(h,r.tee),T=f.T,u=f.u,n=f.n;let s=`<rect class="bgr" x="-3000" y="-3000" width="6000" height="6000" fill="#2c6a3a"/>`;
+function worldSvg(r,h){const f=frame(h,r.tee),T=f.T,u=f.u,n=f.n;const SM=samples(f),onH=(g,r)=>g.some(p=>lineDist(p,f.P)<r)||SM.some(q=>inPoly(q,g)),onF=g=>SM.some(q=>inPoly(q,g))||g.filter(p=>lineDist(p,f.P)<55).length>=g.length*.6,fa=(g,r)=>(r==="F"?onF(g):onH(g,r))?"<g>":`<g class="far">`;let s=`<rect class="bgr" x="-3000" y="-3000" width="6000" height="6000" fill="#2c6a3a"/>`;
   s+=`<g class="photo" transform="matrix(${n[0]} ${-u[0]} ${-n[1]} ${u[1]} ${-(T[0]*n[0]+T[1]*n[1])} ${T[0]*u[0]+T[1]*u[1]})"><image href="course.jpg" x="${IMG.x}" y="${-IMG.y}" width="${IMG.w}" height="${IMG.h}" preserveAspectRatio="none" onerror="this.parentNode.parentNode.classList.add('noimg')"/>${HIMG[h]?`<image class="hi" href="holes/h${h}.jpg" x="${HIMG[h][0]}" y="${-HIMG[h][1]}" width="${HIMG[h][2]}" height="${HIMG[h][3]}" preserveAspectRatio="none" onload="this.classList.add('on')" onerror="this.remove()"/>`:""}</g><g class="fake">`;
   for(let y=-400;y<f.pin.y+400;y+=24)s+=`<rect x="-3000" y="${-y-12}" width="6000" height="12" fill="#fff" opacity=".025"/>`;
   for(const g of f.W)s+=`<path d="${sp(g,1)}" fill="#3d8fd6" stroke="#2a6fae" stroke-width="1.5" vector-effect="non-scaling-stroke"/>`;
@@ -817,21 +818,21 @@ function worldSvg(r,h){const f=frame(h,r.tee),T=f.T,u=f.u,n=f.n;let s=`<rect cla
   for(const g of f.B)s+=`<path d="${sp(g,1)}" fill="#ead9a6" stroke="#cdb978" stroke-width="1" vector-effect="non-scaling-stroke"/>`;
   s+=`</g><g class="dlay">`;const NV='vector-effect="non-scaling-stroke" stroke-linejoin="round"';
   s+=`<defs><pattern id="dd${h}" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r=".7" fill="#D0F500" fill-opacity=".07"/></pattern><pattern id="mw${h}" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(${Math.atan2(f.pin.x,f.pin.y)*180/Math.PI})"><rect width="16" height="8" fill="#ffffff" fill-opacity=".07"/></pattern></defs><rect x="-3000" y="-3000" width="6000" height="6000" fill="url(#dd${h})"/>`;
-  for(const g of f.TR)s+=`<path d="${sp(g,1)}" fill="#0c1a12" stroke="#3d6b45" stroke-width="1.2" vector-effect="non-scaling-stroke"/>`;
-  for(const g of f.FW)s+=`<path d="${sp(g,1)}" fill="#4d9a38" stroke="#ffffff" stroke-opacity=".85" stroke-width="1.6" ${NV}/><path d="${sp(g,1)}" fill="url(#mw${h})"/>`;
-  for(const g of f.W)s+=`<path d="${sp(g,1)}" fill="#1f4a73"/>`;
-  for(const l of f.S)s+=`<path d="${sp(l,0)}" fill="none" stroke="#1f4a73" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>`;
-  for(const g of f.B)s+=`<path d="${sp(g,1)}" fill="#e9dcae"/>`;
+  for(const g of f.TR)s+=fa(g,35)+`<path d="${sp(g,1)}" fill="#0c1a12" stroke="#3d6b45" stroke-width="1.2" vector-effect="non-scaling-stroke"/></g>`;
+  for(const g of f.FW)s+=fa(g,"F")+`<path d="${sp(g,1)}" fill="#4d9a38" stroke="#ffffff" stroke-opacity=".85" stroke-width="1.6" ${NV}/><path d="${sp(g,1)}" fill="url(#mw${h})"/></g>`;
+  for(const g of f.W)s+=fa(g,35)+`<path d="${sp(g,1)}" fill="#1f4a73"/></g>`;
+  for(const l of f.S)s+=fa(l,35)+`<path d="${sp(l,0)}" fill="none" stroke="#1f4a73" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g>`;
+  for(const g of f.B)s+=fa(g,35)+`<path d="${sp(g,1)}" fill="#e9dcae"/></g>`;
   s+=`<rect x="-5" y="-3" width="10" height="6" rx="2" fill="#2f5a2a" stroke="#fff" stroke-opacity=".7" stroke-width="1.2" ${NV}/><ellipse cx="0" cy="${-f.pin.y}" rx="17" ry="15" fill="#7ccf4f" stroke="#D0F500" stroke-width="2.2" ${NV}/>`;
   s+=`</g><g class="hz">`;const NS='vector-effect="non-scaling-stroke" stroke-linejoin="round" stroke-linecap="round"';
-  s+=`<g class="hz-f">${f.FW.map(g=>`<path d="${sp(g,1)}" fill="#7ccf4f" fill-opacity=".08" stroke="#0b110d" stroke-opacity=".5" stroke-width="4" ${NS}/><path d="${sp(g,1)}" fill="none" stroke="#fff" stroke-opacity=".9" stroke-width="1.6" ${NS}/>`).join("")}<ellipse cx="0" cy="${-f.pin.y}" rx="17" ry="15" fill="none" stroke="#0b110d" stroke-opacity=".5" stroke-width="4.5" ${NS}/><ellipse cx="0" cy="${-f.pin.y}" rx="17" ry="15" fill="#D0F500" fill-opacity=".1" stroke="#D0F500" stroke-width="2" ${NS}/></g>`;
-  s+=`<g class="hz-t">${f.TR.map(g=>`<path d="${sp(g,1)}" fill="#7fd36b" fill-opacity=".12" stroke="#0b110d" stroke-opacity=".5" stroke-width="4" ${NS}/><path d="${sp(g,1)}" fill="none" stroke="#a6e88f" stroke-width="1.6" ${NS}/>`).join("")}</g><g class="hz-w">`;
-  for(const l of f.S)s+=`<path d="${sp(l,0)}" fill="none" stroke="#0b110d" stroke-opacity=".55" stroke-width="4.5" ${NS}/><path d="${sp(l,0)}" fill="none" stroke="#8fd0ff" stroke-width="2" ${NS}/>`;
-  for(const g of f.W)s+=`<path d="${sp(g,1)}" fill="#3d8fd6" fill-opacity=".22" stroke="#0b110d" stroke-opacity=".55" stroke-width="4.5" ${NS}/><path d="${sp(g,1)}" fill="none" stroke="#8fd0ff" stroke-width="2" ${NS}/>`;
+  s+=`<g class="hz-f">${f.FW.map(g=>fa(g,"F")+`<path d="${sp(g,1)}" fill="#7ccf4f" fill-opacity=".08" stroke="#0b110d" stroke-opacity=".5" stroke-width="4" ${NS}/><path d="${sp(g,1)}" fill="none" stroke="#fff" stroke-opacity=".9" stroke-width="1.6" ${NS}/></g>`).join("")}<ellipse cx="0" cy="${-f.pin.y}" rx="17" ry="15" fill="none" stroke="#0b110d" stroke-opacity=".5" stroke-width="4.5" ${NS}/><ellipse cx="0" cy="${-f.pin.y}" rx="17" ry="15" fill="#D0F500" fill-opacity=".1" stroke="#D0F500" stroke-width="2" ${NS}/></g>`;
+  s+=`<g class="hz-t">${f.TR.map(g=>fa(g,35)+`<path d="${sp(g,1)}" fill="#7fd36b" fill-opacity=".12" stroke="#0b110d" stroke-opacity=".5" stroke-width="4" ${NS}/><path d="${sp(g,1)}" fill="none" stroke="#a6e88f" stroke-width="1.6" ${NS}/></g>`).join("")}</g><g class="hz-w">`;
+  for(const l of f.S)s+=fa(l,35)+`<path d="${sp(l,0)}" fill="none" stroke="#0b110d" stroke-opacity=".55" stroke-width="4.5" ${NS}/><path d="${sp(l,0)}" fill="none" stroke="#8fd0ff" stroke-width="2" ${NS}/></g>`;
+  for(const g of f.W)s+=fa(g,35)+`<path d="${sp(g,1)}" fill="#3d8fd6" fill-opacity=".22" stroke="#0b110d" stroke-opacity=".55" stroke-width="4.5" ${NS}/><path d="${sp(g,1)}" fill="none" stroke="#8fd0ff" stroke-width="2" ${NS}/></g>`;
   s+=`</g><g class="hz-b">`;
-  for(const g of f.B)s+=`<path d="${sp(g,1)}" fill="#fff3c4" fill-opacity=".16" stroke="#0b110d" stroke-opacity=".55" stroke-width="4" ${NS}/><path d="${sp(g,1)}" fill="none" stroke="#fff3c4" stroke-width="1.8" ${NS}/>`;
+  for(const g of f.B)s+=fa(g,35)+`<path d="${sp(g,1)}" fill="#fff3c4" fill-opacity=".16" stroke="#0b110d" stroke-opacity=".55" stroke-width="4" ${NS}/><path d="${sp(g,1)}" fill="none" stroke="#fff3c4" stroke-width="1.8" ${NS}/></g>`;
   s+=`</g></g>`;
-  s+=`<path d="${corridor(f.P,HOLES[h-1][0]>3?21:15)}" fill="#ffffff0f" stroke="#fff" stroke-opacity=".85" stroke-width="2" stroke-linejoin="round" vector-effect="non-scaling-stroke"/><circle cx="0" cy="${-f.pin.y}" r="15" fill="none" stroke="#fff" stroke-opacity=".9" stroke-width="1.6" vector-effect="non-scaling-stroke"/>`;
+  s+=`<path class="corr" d="${corridor(f.P,HOLES[h-1][0]>3?21:15)}" fill="#ffffff0f" stroke="#fff" stroke-opacity=".85" stroke-width="2" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>`;
   s+=`<g class="rings">`;for(const m of [50,100,150,200])if(f.pin.y-m>25)s+=`<circle cx="0" cy="${-f.pin.y}" r="${m}" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1" stroke-dasharray="4 6" vector-effect="non-scaling-stroke"/>`;
   return s+`</g>`}
 function corridor(P,w){const N=P.length,d=[],nl=[];for(let i=1;i<N;i++){const dx=P[i].x-P[i-1].x,dy=P[i].y-P[i-1].y,l=Math.hypot(dx,dy)||1;d.push([dx/l,dy/l]);nl.push([-dy/l,dx/l])}
