@@ -682,7 +682,7 @@ function render(){
   if(U.tab==="play"&&$("valley")&&!HOMEDONE&&!RM&&COURSECUM){HOMEDONE=true;const D=3200,C=COURSECUM;
     $("valley").querySelectorAll(".hl").forEach(g=>{const h=+g.dataset.hole,dl=C.cum[h]/C.tot*D;g.animate([{opacity:.08},{opacity:1}],{duration:500,delay:dl+150,fill:"backwards",easing:"ease-out"})});
     const tr=$("tracer"),mo=$("tmo");if(tr&&mo&&mo.beginElement){tr.setAttribute("opacity","1");mo.beginElement();tr.animate([{opacity:1},{opacity:1,offset:.85},{opacity:0}],{duration:D+700,fill:"forwards"})}}
-  if(U.homeIso)$("vwrap")?.classList.add("iso");
+  
   clearInterval(NUDGE);if(U.tab==="play"&&$("nudge")&&!RM){let tapped=null;try{tapped=localStorage.getItem("clovelly-tapped")}catch(e){}
     if(!tapped){const order=[9,16,7,4,2,8,17,6,3,5],nd=$("nudge");let k=0;const hop=()=>{if(!document.body.contains(nd)){clearInterval(NUDGE);return}const h=order[k++%order.length],t=OSM.h[h][0];nd.setAttribute("transform",`translate(${t[0]} ${-t[1]})`);nd.setAttribute("opacity","1");nd.querySelectorAll(".rip").forEach(c=>{c.style.animation="none";void c.getBoundingClientRect();c.style.animation=""});
       const g=$("valley").querySelector(`.hl[data-hole="${h}"]`);g&&g.animate([{transform:"scale(1)"},{transform:"scale(1.0)"}],{duration:1})};
@@ -705,18 +705,18 @@ function playRender(){
   const r=cur(),h=r.hole,H=hs(r,h),key=h+r.tee;
   if(!$("stage")||$("stage").dataset.k!==key){const old=$("stage");let ghost=null;
     if(old&&!RM&&old.animate){ghost=old.cloneNode(true);ghost.querySelectorAll("[id]").forEach(e=>e.removeAttribute("id"));ghost.removeAttribute("id");ghost.classList.add("ghost")}
-    $("play").innerHTML=`<div class="stage ${U.iso?"iso":""}" id="stage" data-k="${key}"><svg id="svg"><g id="world"></g></svg><svg id="ovs"><g id="ovl"></g></svg>
+    $("play").innerHTML=`<div class="stage" id="stage" data-k="${key}"><svg id="svg"><g id="world"></g></svg><svg id="ovs"><g id="ovl"></g></svg>
     <div id="pills"></div><div class="credit">Imagery: Esri, Maxar, Earthstar Geographics · Map data: OpenStreetMap</div>
     <div class="shade" aria-hidden="true"></div>
     <div class="top"><button class="glass ib" data-end aria-label="End round">${IC.x}</button>
       <div class="topmid"><span class="chip lime" id="nowp">Now playing</span><span class="chip live" id="live"><i></i>Live</span><button class="chip dark gh" id="ghost" data-ghost hidden></button></div>
       <button class="glass ib" data-card aria-label="Scorecard">${IC.grid}</button></div>
     <div class="ttl"><h1><img class="crest" src="logo.png" alt="">Clovelly</h1><div class="meta" id="hinfo"></div></div>
-    <div class="fohud" id="fohud"></div><div class="tools"><button class="glass" data-fly aria-label="Fly over this hole"><svg class="ic" viewBox="0 0 24 24"><path d="M5 19c3-1 5-4 6.5-7.5S15 5 19 5"/><circle cx="5" cy="19" r="1.8"/><path d="M19 5v5M19 5h-5"/></svg></button><button class="glass d3 ${U.iso?"on":""}" data-iso aria-label="3D view">3D</button><button class="glass" data-fit aria-label="Reset view">${IC.fit}</button><button class="glass" data-undo aria-label="Undo last shot">${IC.undo}</button><button class="glass" data-score aria-label="Enter score">${IC.plus}</button></div>
+    <div class="fohud" id="fohud"></div><div class="tools"><button class="glass" data-fly aria-label="Fly over this hole"><svg class="ic fly" viewBox="0 0 24 24"><path d="M4.5 20.5C7 13 11 9.5 15.5 9" stroke-dasharray="2.2 2.6"/><path d="M16 3.5v10"/><path d="M16 3.8l5 2.1-5 2.1" fill="currentColor"/><circle cx="4.5" cy="20.5" r="1.7" fill="currentColor"/></svg></button><button class="glass" data-fit aria-label="Reset view">${IC.fit}</button><button class="glass" data-undo aria-label="Undo last shot">${IC.undo}</button><button class="glass" data-score aria-label="Enter score">${IC.plus}</button></div>
     <div class="dialrow"><div class="ypill glass" id="dbox"></div>
       <div class="dial glass"><button data-go="${h>1?h-1:18}" aria-label="Previous hole">‹</button><div class="dv"><b>${HOLES[h-1][0]}</b><span>Par</span></div><div class="dball"><b>${h}</b><span>Hole</span></div><div class="dv"><b>${HOLES[h-1][1]}</b><span>Hcp</span></div><button data-go="${h<18?h+1:1}" aria-label="Next hole">›</button></div></div>
     <div class="panel" id="panel"></div></div>`;
-    FO=null;$("world").innerHTML=worldSvg(r,h);bindStage();bindPanel();TILT=U.iso?1:0;isoCss();
+    FO=null;$("world").innerHTML=worldSvg(r,h);bindStage();bindPanel();U.iso=false;TILT=0;isoCss();
     if(ghost){$("play").appendChild(ghost);ghost.animate([{opacity:1},{opacity:0}],{duration:520,easing:"ease-in-out",fill:"forwards"}).onfinish=()=>ghost.remove()}PK="";LASTK="";
     if(!RM){const dir=U.dir||1;document.querySelectorAll(".dball b,.dv b").forEach((e,i)=>springAnim(e,v=>({transform:`translateX(${(1-v)*dir*26}px)`,opacity:v}),{w:15,z:.8,delay:i*40}));U.dir=0}
   }
@@ -945,7 +945,7 @@ function statPills(){const rs=DONE(),T=rs.map(totals),full=T.filter(t=>t.played=
 function homeView(){
   const L=k=>HOLES.reduce((a,h)=>a+h[TEES[k][1]],0),open=Object.values(S.rounds).filter(r=>!r.done).sort((a,b)=>b.started-a.started)[0];
   const now=new Date();
-  return `<section class="hero"><div class="vwrap" id="vwrap">${courseSvg()}</div><button class="glass d3 homed3 ${U.homeIso?"on":""}" data-hiso aria-label="Tilt the course map into 3D">3D</button><div class="shade" aria-hidden="true"></div>
+  return `<section class="hero"><div class="vwrap" id="vwrap">${courseSvg()}</div><div class="shade" aria-hidden="true"></div>
     <div class="hbar"><button class="av ${CLOUD.user?"on":""}" data-account aria-label="${CLOUD.user?"Your account, synced":"Sign in to save your rounds online"}">${CLOUD.user?esc(CLOUD.user.email[0].toUpperCase()):`<svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c1.2-3.6 4-5.5 7-5.5s5.8 1.9 7 5.5"/></svg>`}</button><span class="brand"><img class="crest" src="logo.png" alt="">Clovelly</span><button class="glass ib" data-t="rounds" aria-label="Your stats">${IC.grid}</button></div>
     <div class="hello"><div class="chips2"><span class="chip lime">${open?"Round open":"Home course"}</span><span class="chip dark">Par 72</span></div><h1>Clovelly Country Club</h1>
       <div class="meta">${IC.cal}<span>${now.toLocaleDateString(undefined,{day:"numeric",month:"short",year:"numeric"})}</span>${IC.clock}<span>${now.toLocaleTimeString(undefined,{hour:"numeric",minute:"2-digit"})}</span></div></div>
