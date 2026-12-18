@@ -493,7 +493,7 @@ html:not(.touch) .panel::before{display:none}
 
 /* v13 add-ons */
 .hi{opacity:0;transition:opacity .6s ease}.hi.on{opacity:1}
-.dlay{display:none}html.drawn .dlay{display:inline}html.drawn .photo,html.drawn .fake{display:none}html.drawn .bgr{fill:#1a2a1c}html.drawn .stage{background:#1a2a1c}html.drawn .hz-t{display:none}
+.dlay{display:none}html.drawn .dlay{display:inline}html.drawn .photo,html.drawn .fake{display:none}html.drawn .bgr{fill:#1a2a1c}html.drawn .stage{background:#1a2a1c}html.drawn .hz-t,html.drawn .hz-f,html.no-f .hz-f{display:none}
 html.no-t .hz-t,html.no-w .hz-w,html.no-b .hz-b,html.no-r .rings{display:none}
 .swr{display:flex;align-items:center;gap:12px;width:100%;padding:10px 12px;margin-bottom:6px;border-radius:14px;background:#ffffff0d;border:1px solid #ffffff14;color:#fff;text-align:left}.swr span{flex:1}.swr b{display:block;font-size:15px}.swr small{font-size:12px;color:#ffffff99}
 .sw{position:relative;width:44px;height:26px;border-radius:13px;background:#ffffff26;transition:background .2s;flex:none}.sw::after{content:"";position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:transform .25s cubic-bezier(.3,1.4,.5,1)}.sw.on{background:var(--lime)}.sw.on::after{transform:translateX(18px);background:#0d130f}
@@ -564,13 +564,13 @@ const NAMES={"-3":"Albatross","-2":"Eagle","-1":"Birdie","0":"Par","1":"Bogey","
 let S={bag:["D","3W","5W","H","5i","6i","7i","8i","9i","PW","GW","SW"],tee:"Y",rounds:{},cur:null};
 let U={tab:"play",club:null,pend:null,mini:(()=>{try{return localStorage.getItem("clovelly-mini")==="1"}catch(e){return false}})()};
 let db=null;
-const MAPDEF={iso:false,rings:true,trees:true,water:true,bunkers:true};
+const MAPDEF={iso:false,fair:true,rings:true,trees:true,water:true,bunkers:true};
 const MS=()=>{const m={...MAPDEF,...(S.map||{})};m.style=m.style||(m.iso?"iso":"gps");m.iso=m.style==="iso";m.drawn=m.style!=="gps";return m};
-function applyMap(){const m=MS(),c=document.documentElement.classList;c.toggle("drawn",m.drawn);c.toggle("no-t",!m.trees);c.toggle("no-w",!m.water);c.toggle("no-b",!m.bunkers);c.toggle("no-r",!m.rings)}
+function applyMap(){const m=MS(),c=document.documentElement.classList;c.toggle("drawn",m.drawn);c.toggle("no-t",!m.trees);c.toggle("no-f",!m.fair);c.toggle("no-w",!m.water);c.toggle("no-b",!m.bunkers);c.toggle("no-r",!m.rings)}
 function mapSheet(){const m=MS(),row=(k,l,sub)=>`<button class="swr" data-mset="${k}" role="switch" aria-checked="${m[k]}"><span><b>${l}</b><small>${sub}</small></span><i class="sw ${m[k]?"on":""}"></i></button>`;
   return`<div class="shead"><h2>Map settings</h2><button class="xbtn" data-x aria-label="Close">${IC.x}</button></div>
   <p class="note" style="margin:0 0 8px">Map style</p><div class="hvs">${[["gps","GPS"],["top","Drawn"],["iso","Isometric"]].map(([k,l])=>`<button data-mview="${k}" class="${m.style===k?"sel":""}">${l}</button>`).join("")}</div><p class="note" style="margin:6px 0 0;font-size:12px">${m.style==="gps"?"The satellite photo, seen from above.":m.style==="top"?"A drawn map in the app's style, seen from above.":"The drawn map, tilted at an angle."}</p>
-  <p class="note" style="margin:10px 0 6px">Show on the map</p>${row("rings","Distance rings","50, 100, 150 and 200 m from the pin")}${row("trees","Trees","Outlines from Meta's tree canopy map")}${row("water","Water and streams","Blue outlines")}${row("bunkers","Bunkers","Sand outlines")}
+  <p class="note" style="margin:10px 0 6px">Show on the map</p>${row("fair","Fairways and greens","White edges on the photo")}${row("rings","Distance rings","50, 100, 150 and 200 m from the pin")}${row("trees","Trees","Outlines from Meta's tree canopy map")}${row("water","Water and streams","Blue outlines")}${row("bunkers","Bunkers","Sand outlines")}
   <button class="btn g" data-x>Done</button>`}
 const $=i=>document.getElementById(i);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
@@ -824,6 +824,7 @@ function worldSvg(r,h){const f=frame(h,r.tee),T=f.T,u=f.u,n=f.n;let s=`<rect cla
   for(const g of f.B)s+=`<path d="${sp(g,1)}" fill="#e9dcae"/>`;
   s+=`<rect x="-5" y="-3" width="10" height="6" rx="2" fill="#2f5a2a" stroke="#fff" stroke-opacity=".7" stroke-width="1.2" ${NV}/><ellipse cx="0" cy="${-f.pin.y}" rx="17" ry="15" fill="#7ccf4f" stroke="#D0F500" stroke-width="2.2" ${NV}/>`;
   s+=`</g><g class="hz">`;const NS='vector-effect="non-scaling-stroke" stroke-linejoin="round" stroke-linecap="round"';
+  s+=`<g class="hz-f">${f.FW.map(g=>`<path d="${sp(g,1)}" fill="#7ccf4f" fill-opacity=".08" stroke="#0b110d" stroke-opacity=".5" stroke-width="4" ${NS}/><path d="${sp(g,1)}" fill="none" stroke="#fff" stroke-opacity=".9" stroke-width="1.6" ${NS}/>`).join("")}<ellipse cx="0" cy="${-f.pin.y}" rx="17" ry="15" fill="none" stroke="#0b110d" stroke-opacity=".5" stroke-width="4.5" ${NS}/><ellipse cx="0" cy="${-f.pin.y}" rx="17" ry="15" fill="#D0F500" fill-opacity=".1" stroke="#D0F500" stroke-width="2" ${NS}/></g>`;
   s+=`<g class="hz-t">${f.TR.map(g=>`<path d="${sp(g,1)}" fill="#7fd36b" fill-opacity=".12" stroke="#0b110d" stroke-opacity=".5" stroke-width="4" ${NS}/><path d="${sp(g,1)}" fill="none" stroke="#a6e88f" stroke-width="1.6" ${NS}/>`).join("")}</g><g class="hz-w">`;
   for(const l of f.S)s+=`<path d="${sp(l,0)}" fill="none" stroke="#0b110d" stroke-opacity=".55" stroke-width="4.5" ${NS}/><path d="${sp(l,0)}" fill="none" stroke="#8fd0ff" stroke-width="2" ${NS}/>`;
   for(const g of f.W)s+=`<path d="${sp(g,1)}" fill="#3d8fd6" fill-opacity=".22" stroke="#0b110d" stroke-opacity=".55" stroke-width="4.5" ${NS}/><path d="${sp(g,1)}" fill="none" stroke="#8fd0ff" stroke-width="2" ${NS}/>`;
