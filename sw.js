@@ -1,5 +1,5 @@
 // Offline cache for the Clovelly round tracker. A new build gets a new cache name.
-const V="clovelly-1797600754";
+const V="clovelly-1797624778";
 const CORE=["./","index.html","course.jpg","logo.png","supabase.js","manifest.json","icon-180.png","icon-192.png"];
 const HOLES=Array.from({length:18},(_,i)=>"holes/h"+(i+1)+".jpg");
 self.addEventListener("install",e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()))});
