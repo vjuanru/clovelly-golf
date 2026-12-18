@@ -801,6 +801,10 @@ function worldSvg(r,h){const f=frame(h,r.tee),T=f.T,u=f.u,n=f.n;let s=`<rect x="
   if(f.F.length>1)s+=`<polyline points="${pl(f.F)}" fill="none" stroke="#5fae68" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/><polyline points="${pl(f.F)}" fill="none" stroke="#fff" stroke-opacity=".07" stroke-width="30" stroke-dasharray="10 10"/>`;
   s+=`<circle cx="0" cy="${-f.pin.y}" r="14" fill="#8fd883" stroke="#6fbf63" stroke-width="2" vector-effect="non-scaling-stroke"/>`;
   for(const g of f.B)s+=`<polygon points="${pl(g)}" fill="#ead9a6" stroke="#cdb978" stroke-width="1" vector-effect="non-scaling-stroke"/>`;
+  s+=`</g><g class="hz">`;const NS='vector-effect="non-scaling-stroke" stroke-linejoin="round" stroke-linecap="round"';
+  for(const l of f.S)s+=`<polyline points="${pl(l)}" fill="none" stroke="#0b110d" stroke-opacity=".55" stroke-width="4.5" ${NS}/><polyline points="${pl(l)}" fill="none" stroke="#8fd0ff" stroke-width="2" ${NS}/>`;
+  for(const g of f.W)s+=`<polygon points="${pl(g)}" fill="#3d8fd6" fill-opacity=".22" stroke="#0b110d" stroke-opacity=".55" stroke-width="4.5" ${NS}/><polygon points="${pl(g)}" fill="none" stroke="#8fd0ff" stroke-width="2" ${NS}/>`;
+  for(const g of f.B)s+=`<polygon points="${pl(g)}" fill="#fff3c4" fill-opacity=".16" stroke="#0b110d" stroke-opacity=".55" stroke-width="4" ${NS}/><polygon points="${pl(g)}" fill="none" stroke="#fff3c4" stroke-width="1.8" ${NS}/>`;
   s+=`</g>`;
   s+=`<path d="${corridor(f.P,HOLES[h-1][0]>3?21:15)}" fill="#ffffff0f" stroke="#fff" stroke-opacity=".85" stroke-width="2" stroke-linejoin="round" vector-effect="non-scaling-stroke"/><circle cx="0" cy="${-f.pin.y}" r="15" fill="none" stroke="#fff" stroke-opacity=".9" stroke-width="1.6" vector-effect="non-scaling-stroke"/>`;
   for(const m of [50,100,150,200])if(f.pin.y-m>25)s+=`<circle cx="0" cy="${-f.pin.y}" r="${m}" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1" stroke-dasharray="4 6" vector-effect="non-scaling-stroke"/>`;
