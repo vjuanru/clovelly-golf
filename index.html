@@ -472,6 +472,13 @@ h3.sh,.cardx h3{font-size:16px}
 .holes18 b{font-size:18px}.kpis b{font-size:24px}
 main{padding:calc(env(safe-area-inset-top) + 6px) 12px 8px}
 body{padding-bottom:calc(52px + env(safe-area-inset-bottom))}
+
+.touch .panel{touch-action:none}
+.touch .panel [data-mini]{display:none}
+.touch .recrow3{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}
+.touch .recrow{grid-template-columns:1fr}
+html:not(.touch) .panel::before{display:none}
+.panel::after{content:"";position:absolute;left:0;right:0;top:0;height:22px}
 </style>
 </head>
 <body>
@@ -636,7 +643,7 @@ function playRender(){
     <div class="dialrow"><div class="ypill glass" id="dbox"></div>
       <div class="dial glass"><button data-go="${h>1?h-1:18}" aria-label="Previous hole">‹</button><div class="dv"><b>${HOLES[h-1][0]}</b><span>Par</span></div><div class="dball"><b>${h}</b><span>Hole</span></div><div class="dv"><b>${HOLES[h-1][1]}</b><span>Hcp</span></div><button data-go="${h<18?h+1:1}" aria-label="Next hole">›</button></div></div>
     <div class="panel" id="panel"></div></div>`;
-    $("world").innerHTML=worldSvg(r,h);bindStage();TILT=U.iso?1:0;isoCss();
+    $("world").innerHTML=worldSvg(r,h);bindStage();bindPanel();TILT=U.iso?1:0;isoCss();
     if(ghost){$("play").appendChild(ghost);ghost.animate([{opacity:1},{opacity:0}],{duration:520,easing:"ease-in-out",fill:"forwards"}).onfinish=()=>ghost.remove()}PK="";LASTK="";
     if(!RM){const dir=U.dir||1;document.querySelectorAll(".dball b,.dv b").forEach((e,i)=>springAnim(e,v=>({transform:`translateX(${(1-v)*dir*26}px)`,opacity:v}),{w:15,z:.8,delay:i*40}));U.dir=0}
   }
@@ -688,6 +695,16 @@ function proj(X,Y){if(!TILT)return{X,Y};const {W,H}=stageSize(),ox=W/2,oy=H*.5,k
 function unproj(X,Y){if(!TILT)return{X,Y};const {W,H}=stageSize(),ox=W/2,oy=H*.5,k=1+(ISO.k-1)*TILT,a=ISO.a*TILT,ys=Y-oy,y=ys*ISO.P/(Math.cos(a)*ISO.P+ys*Math.sin(a)),z=y*Math.sin(a),x=(X-ox)*(ISO.P-z)/ISO.P;return{X:ox+x/k,Y:oy+y/k}}
 function tiltTo(on){U.iso=on;const from=TILT,to=on?1:0,t0=performance.now();document.querySelector("[data-iso]")?.classList.toggle("on",on);
   if(RM){TILT=to;isoCss();draw();return}const f=()=>{const t=(performance.now()-t0)/1000,v=spring(t,9,.9);TILT=from+(to-from)*v;if(t>.75)TILT=to;isoCss();draw();if(TILT!==to)requestAnimationFrame(f)};requestAnimationFrame(f)}
+const TOUCH=matchMedia("(pointer: coarse)").matches;document.documentElement.classList.toggle("touch",TOUCH);
+function setMini(v){if(U.mini===v)return;U.mini=v;try{localStorage.setItem("clovelly-mini",v?"1":"0")}catch(e){};renderPanel();const o={...V};fitView();camFrom(o);draw()}
+function bindPanel(){const p=$("panel");if(!p||!TOUCH)return;let g=null;
+  const ok=()=>{const r=cur(),H=r&&hs(r,r.hole);return r&&!H.done&&!U.pend&&!U.club};
+  p.addEventListener("pointerdown",e=>{if(!ok()||e.target.closest("input,textarea"))return;g={y:e.clientY,dy:0,id:e.pointerId,onBtn:!!e.target.closest("button")}});
+  p.addEventListener("pointermove",e=>{if(!g||e.pointerId!==g.id)return;g.dy=e.clientY-g.y;if(Math.abs(g.dy)>8){if(!g.cap){g.cap=1;try{p.setPointerCapture(e.pointerId)}catch(_){}}const lim=U.mini?Math.min(0,g.dy):Math.max(0,g.dy);p.style.transform=`translateY(${lim*(U.mini?.25:.6)}px)`}});
+  const end=e=>{if(!g||e.pointerId!==g.id)return;const dy=g.dy,tapGrab=!g.onBtn&&Math.abs(dy)<6&&e.clientY-p.getBoundingClientRect().top<26;g=null;p.style.transform="";
+    if(dy<-40)setMini(false);else if(dy>40)setMini(true);else if(tapGrab)setMini(!U.mini)};
+  p.addEventListener("pointerup",end);p.addEventListener("pointercancel",end);
+  p.addEventListener("click",e=>{if(p._drag){e.stopPropagation();e.preventDefault()}},true)}
 function stageSize(){const s=$("stage");return{W:s.clientWidth,H:s.clientHeight}}
 function fitView(){const r=cur(),h=r.hole,f=frame(h,r.tee),H=hs(r,h),bp=ballPos(r,h),{W,H:Hh}=stageSize();
   const top=118,bot=($("panel")?.offsetHeight||200)+84;
