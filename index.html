@@ -493,7 +493,7 @@ html:not(.touch) .panel::before{display:none}
 
 /* v13 add-ons */
 .hi{opacity:0;transition:opacity .6s ease}.hi.on{opacity:1}
-.dlay{display:none}html.drawn .dlay{display:inline}html.drawn .photo,html.drawn .fake{display:none}html.drawn .bgr{fill:#0c140f}html.drawn .stage{background:#0c140f}
+.dlay{display:none}html.drawn .dlay{display:inline}html.drawn .photo,html.drawn .fake{display:none}html.drawn .bgr{fill:#1a2a1c}html.drawn .stage{background:#1a2a1c}html.drawn .hz-t{display:none}
 html.no-t .hz-t,html.no-w .hz-w,html.no-b .hz-b,html.no-r .rings{display:none}
 .swr{display:flex;align-items:center;gap:12px;width:100%;padding:10px 12px;margin-bottom:6px;border-radius:14px;background:#ffffff0d;border:1px solid #ffffff14;color:#fff;text-align:left}.swr span{flex:1}.swr b{display:block;font-size:15px}.swr small{font-size:12px;color:#ffffff99}
 .sw{position:relative;width:44px;height:26px;border-radius:13px;background:#ffffff26;transition:background .2s;flex:none}.sw::after{content:"";position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:transform .25s cubic-bezier(.3,1.4,.5,1)}.sw.on{background:var(--lime)}.sw.on::after{transform:translateX(18px);background:#0d130f}
@@ -565,11 +565,11 @@ let S={bag:["D","3W","5W","H","5i","6i","7i","8i","9i","PW","GW","SW"],tee:"Y",r
 let U={tab:"play",club:null,pend:null,mini:(()=>{try{return localStorage.getItem("clovelly-mini")==="1"}catch(e){return false}})()};
 let db=null;
 const MAPDEF={iso:false,rings:true,trees:true,water:true,bunkers:true};
-const MS=()=>({...MAPDEF,...(S.map||{})});
-function applyMap(){const m=MS(),c=document.documentElement.classList;c.toggle("drawn",!!m.iso);c.toggle("no-t",!m.trees);c.toggle("no-w",!m.water);c.toggle("no-b",!m.bunkers);c.toggle("no-r",!m.rings)}
+const MS=()=>{const m={...MAPDEF,...(S.map||{})};m.style=m.style||(m.iso?"iso":"gps");m.iso=m.style==="iso";m.drawn=m.style!=="gps";return m};
+function applyMap(){const m=MS(),c=document.documentElement.classList;c.toggle("drawn",m.drawn);c.toggle("no-t",!m.trees);c.toggle("no-w",!m.water);c.toggle("no-b",!m.bunkers);c.toggle("no-r",!m.rings)}
 function mapSheet(){const m=MS(),row=(k,l,sub)=>`<button class="swr" data-mset="${k}" role="switch" aria-checked="${m[k]}"><span><b>${l}</b><small>${sub}</small></span><i class="sw ${m[k]?"on":""}"></i></button>`;
   return`<div class="shead"><h2>Map settings</h2><button class="xbtn" data-x aria-label="Close">${IC.x}</button></div>
-  <p class="note" style="margin:0 0 8px">Map style</p><div class="hvs"><button data-mview="flat" class="${m.iso?"":"sel"}">GPS</button><button data-mview="iso" class="${m.iso?"sel":""}">Isometric</button></div><p class="note" style="margin:6px 0 0;font-size:12px">${m.iso?"A drawn, tilted map in the app's style.":"The satellite photo, seen from above."}</p>
+  <p class="note" style="margin:0 0 8px">Map style</p><div class="hvs">${[["gps","GPS"],["top","Drawn"],["iso","Isometric"]].map(([k,l])=>`<button data-mview="${k}" class="${m.style===k?"sel":""}">${l}</button>`).join("")}</div><p class="note" style="margin:6px 0 0;font-size:12px">${m.style==="gps"?"The satellite photo, seen from above.":m.style==="top"?"A drawn map in the app's style, seen from above.":"The drawn map, tilted at an angle."}</p>
   <p class="note" style="margin:10px 0 6px">Show on the map</p>${row("rings","Distance rings","50, 100, 150 and 200 m from the pin")}${row("trees","Trees","Outlines from Meta's tree canopy map")}${row("water","Water and streams","Blue outlines")}${row("bunkers","Bunkers","Sand outlines")}
   <button class="btn g" data-x>Done</button>`}
 const $=i=>document.getElementById(i);
@@ -772,8 +772,8 @@ function renderPanel(){
 let CAM=null,FLY=null,TILT=0,LASTK="";
 function camFrom(o){if(RM||!V)return;const to={...V},from=o||{...to,s:to.s*.8,rot:to.rot-.16,cy:to.cy-40/to.s};V={...from};CAM={from,to,t0:performance.now(),w:o?11:6.5,z:o?.95:1}}
 function stepCam(){if(!CAM)return false;const t=(performance.now()-CAM.t0)/1000,v=spring(t,CAM.w,CAM.z),a=CAM.from,b=CAM.to;V={cx:a.cx+(b.cx-a.cx)*v,cy:a.cy+(b.cy-a.cy)*v,s:a.s*Math.pow(b.s/a.s,v),rot:a.rot+(b.rot-a.rot)*v};if(t>6/(CAM.w*CAM.z)){V={...b};CAM=null}return true}
-const ISO={a:50*Math.PI/180,P:760,k:1.8};
-function isoCss(){const st=$("stage");if(!st)return;const {W,H}=stageSize();$("svg").style.transformOrigin=`${W/2}px ${H*.5}px`;$("svg").style.transform=TILT?`perspective(${ISO.P}px) rotateX(${TILT*50}deg) scale(${1+(ISO.k-1)*TILT})`:"";st.classList.toggle("iso",TILT>0)}
+const ISO={a:34*Math.PI/180,P:900,k:1.35};
+function isoCss(){const st=$("stage");if(!st)return;const {W,H}=stageSize();$("svg").style.transformOrigin=`${W/2}px ${H*.5}px`;$("svg").style.transform=TILT?`perspective(${ISO.P}px) rotateX(${TILT*34}deg) scale(${1+(ISO.k-1)*TILT})`:"";st.classList.toggle("iso",TILT>0)}
 function proj(X,Y){if(!TILT)return{X,Y};const {W,H}=stageSize(),ox=W/2,oy=H*.5,k=1+(ISO.k-1)*TILT,a=ISO.a*TILT,x=(X-ox)*k,y=(Y-oy)*k,z=y*Math.sin(a),sc=ISO.P/(ISO.P-z);return{X:ox+x*sc,Y:oy+y*Math.cos(a)*sc}}
 function unproj(X,Y){if(!TILT)return{X,Y};const {W,H}=stageSize(),ox=W/2,oy=H*.5,k=1+(ISO.k-1)*TILT,a=ISO.a*TILT,ys=Y-oy,y=ys*ISO.P/(Math.cos(a)*ISO.P+ys*Math.sin(a)),z=y*Math.sin(a),x=(X-ox)*(ISO.P-z)/ISO.P;return{X:ox+x/k,Y:oy+y/k}}
 function tiltTo(on){U.iso=on;const from=TILT,to=on?1:0,t0=performance.now();document.querySelector("[data-iso]")?.classList.toggle("on",on);
@@ -816,13 +816,13 @@ function worldSvg(r,h){const f=frame(h,r.tee),T=f.T,u=f.u,n=f.n;let s=`<rect cla
   s+=`<circle cx="0" cy="${-f.pin.y}" r="14" fill="#8fd883" stroke="#6fbf63" stroke-width="2" vector-effect="non-scaling-stroke"/>`;
   for(const g of f.B)s+=`<path d="${sp(g,1)}" fill="#ead9a6" stroke="#cdb978" stroke-width="1" vector-effect="non-scaling-stroke"/>`;
   s+=`</g><g class="dlay">`;const NV='vector-effect="non-scaling-stroke" stroke-linejoin="round"';
-  s+=`<defs><pattern id="dd${h}" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r=".7" fill="#D0F500" fill-opacity=".07"/></pattern><pattern id="mw${h}" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(${Math.atan2(f.pin.x,f.pin.y)*180/Math.PI})"><rect width="16" height="8" fill="#ffffff" fill-opacity=".035"/></pattern></defs><rect x="-3000" y="-3000" width="6000" height="6000" fill="url(#dd${h})"/>`;
-  for(const g of f.TR)s+=`<path d="${sp(g,1)}" fill="#173322"/>`;
-  for(const g of f.FW)s+=`<path d="${sp(g,1)}" fill="#2d5527" stroke="#ffffff" stroke-opacity=".75" stroke-width="1.5" ${NV}/><path d="${sp(g,1)}" fill="url(#mw${h})"/>`;
+  s+=`<defs><pattern id="dd${h}" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r=".7" fill="#D0F500" fill-opacity=".07"/></pattern><pattern id="mw${h}" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(${Math.atan2(f.pin.x,f.pin.y)*180/Math.PI})"><rect width="16" height="8" fill="#ffffff" fill-opacity=".07"/></pattern></defs><rect x="-3000" y="-3000" width="6000" height="6000" fill="url(#dd${h})"/>`;
+  for(const g of f.TR)s+=`<path d="${sp(g,1)}" fill="#0c1a12" stroke="#3d6b45" stroke-width="1.2" vector-effect="non-scaling-stroke"/>`;
+  for(const g of f.FW)s+=`<path d="${sp(g,1)}" fill="#4d9a38" stroke="#ffffff" stroke-opacity=".85" stroke-width="1.6" ${NV}/><path d="${sp(g,1)}" fill="url(#mw${h})"/>`;
   for(const g of f.W)s+=`<path d="${sp(g,1)}" fill="#1f4a73"/>`;
   for(const l of f.S)s+=`<path d="${sp(l,0)}" fill="none" stroke="#1f4a73" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>`;
   for(const g of f.B)s+=`<path d="${sp(g,1)}" fill="#e9dcae"/>`;
-  s+=`<rect x="-5" y="-3" width="10" height="6" rx="2" fill="#2f5a2a" stroke="#fff" stroke-opacity=".7" stroke-width="1.2" ${NV}/><ellipse cx="0" cy="${-f.pin.y}" rx="17" ry="15" fill="#4c8f3e" stroke="#D0F500" stroke-width="2" ${NV}/>`;
+  s+=`<rect x="-5" y="-3" width="10" height="6" rx="2" fill="#2f5a2a" stroke="#fff" stroke-opacity=".7" stroke-width="1.2" ${NV}/><ellipse cx="0" cy="${-f.pin.y}" rx="17" ry="15" fill="#7ccf4f" stroke="#D0F500" stroke-width="2.2" ${NV}/>`;
   s+=`</g><g class="hz">`;const NS='vector-effect="non-scaling-stroke" stroke-linejoin="round" stroke-linecap="round"';
   s+=`<g class="hz-t">${f.TR.map(g=>`<path d="${sp(g,1)}" fill="#7fd36b" fill-opacity=".12" stroke="#0b110d" stroke-opacity=".5" stroke-width="4" ${NS}/><path d="${sp(g,1)}" fill="none" stroke="#a6e88f" stroke-width="1.6" ${NS}/>`).join("")}</g><g class="hz-w">`;
   for(const l of f.S)s+=`<path d="${sp(l,0)}" fill="none" stroke="#0b110d" stroke-opacity=".55" stroke-width="4.5" ${NS}/><path d="${sp(l,0)}" fill="none" stroke="#8fd0ff" stroke-width="2" ${NS}/>`;
@@ -1195,7 +1195,7 @@ document.addEventListener("click",e=>{
   if(has("later")){try{localStorage.setItem("clovelly-asked","1")}catch(e){}sheet("");return}
   if(has("mapset")){sheet(mapSheet());return}
   if(d.mset){S.map={...MS(),[d.mset]:!MS()[d.mset]};persistSettings();applyMap();const sw=b.querySelector(".sw");sw.classList.toggle("on",S.map[d.mset]);b.setAttribute("aria-checked",S.map[d.mset]);return}
-  if(d.mview){const on=d.mview==="iso";S.map={...MS(),iso:on};persistSettings();document.querySelectorAll("[data-mview]").forEach(x=>x.classList.toggle("sel",x===b));applyMap();if($("stage")&&!FO){tiltTo(on)}$("vwrap")?.classList.toggle("iso",on);sheet(mapSheet());return}
+  if(d.mview){const on=d.mview==="iso";S.map={...MS(),style:d.mview,iso:on};persistSettings();document.querySelectorAll("[data-mview]").forEach(x=>x.classList.toggle("sel",x===b));applyMap();if($("stage")&&!FO){tiltTo(on)}$("vwrap")?.classList.toggle("iso",on);sheet(mapSheet());return}
   if(d.tee){S.tee=d.tee;persistSettings();render();return}
   if(d.start){startGPS();const id="r"+Date.now();S.rounds[id]={id,date:today(),started:Date.now(),tee:S.tee,hole:+d.start,holes:{},done:false};S.cur=id;U.club=null;U.pend=null;persistRound(id);persistSettings();render();return}
   if(d.resume){const x=S.rounds[d.resume];x.done=false;S.cur=x.id;x.hole=nextHole(x)||1;persistRound(x.id);persistSettings();U.tab="play";location.hash="play";render();return}
