@@ -557,6 +557,14 @@ html.no-t .hz-t,html.no-w .hz-w,html.no-b .hz-b,html.no-r .rings{display:none}
 .startbox{gap:8px!important;padding:12px!important}
 @media (prefers-reduced-motion:reduce){.wsun,.wdrop,.rstrip i{animation:none}}
 .clubln{display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap}.chgclub{min-height:0!important;font:700 13px/1 Urbanist,sans-serif!important;color:#0d130f;background:#D0F500;border:0;border-radius:999px;padding:7px 12px!important}
+.wbtn{min-height:0!important;display:inline-flex;align-items:center;gap:3px;background:#ffffff1a;border:0;border-radius:999px;padding:2px 8px 2px 4px!important;color:#fff;font:600 11px Urbanist,sans-serif!important}.wbtn em{font-style:normal}
+.wgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
+.wgrid button,.wme{min-height:84px;display:grid;place-items:center;gap:2px;border-radius:18px;background:#ffffff0d;border:1px solid #ffffff14;color:#fff;padding:8px 4px}
+.wgrid button svg,.wme svg{width:28px;height:28px;fill:none;stroke:#D0F500;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.wgrid small,.wme small{font-size:11px;line-height:1.2;color:#ffffffb3;text-align:center}
+.wgrid button.sel{background:#D0F500;border-color:#D0F500}.wgrid button.sel svg{stroke:#0d130f}.wgrid button.sel small{color:#0d130f}
+.wme{background:none;border-style:dashed}.wme svg{stroke:#fff}
+.wspd{margin-bottom:12px;display:grid!important;grid-template-columns:repeat(5,1fr);gap:2px}.wspd button{display:grid;line-height:1.1;font-size:13px!important;padding:8px 2px!important;min-width:0}.wspd small{font-size:10px;opacity:.7}
 </style>
 </head>
 <body>
@@ -801,7 +809,7 @@ function renderPanel(){
   $("panel").innerHTML=html;document.documentElement.style.setProperty("--ph",$("panel").offsetHeight+"px");
   if(kind!==LASTK){if(LASTK)[...$("panel").children].forEach((c,i)=>springAnim(c,v=>({opacity:Math.min(1,v*1.3),transform:`translateY(${(1-v)*16}px)`}),{w:16,z:.85,delay:i*45}));
     const ph1=$("panel").offsetHeight;if(LASTK&&ph0&&ph0!==ph1)springAnim($("panel"),v=>({transform:`translateY(${(ph1-ph0)*(1-v)*-1}px)`}),{w:16,z:.9});LASTK=kind}
-  WREL=windRel(f);$("dbox").innerHTML=`<span>To pin</span><b>${rem} m</b>${WREL==null?"":`<i class="wnd" role="img" aria-label="Wind ${Math.round(WIND.k)} kilometres an hour"><svg viewBox="0 0 24 24"><path d="M12 21V4M6 10l6-6 6 6"/></svg></i><em>${Math.round(WIND.k)}</em>`}`;windArrow();
+  WREL=windRel(f);$("dbox").innerHTML=`<span>To pin</span><b>${rem} m</b>${WREL==null?`<button class="wbtn" data-windset aria-label="Set the wind">Wind</button>`:`<button class="wbtn" data-windset aria-label="Wind, tap to correct it"><i class="wnd" role="img" aria-label="Wind ${Math.round(WIND.k)} kilometres an hour"><svg viewBox="0 0 24 24"><path d="M12 21V4M6 10l6-6 6 6"/></svg></i><em>${Math.round(WIND.k)}</em></button>`}`;windArrow();
 }
 let CAM=null,FLY=null,TILT=0,LASTK="";
 function camFrom(o){if(RM||!V)return;const to={...V},from=o||{...to,s:to.s*.8,rot:to.rot-.16,cy:to.cy-40/to.s};V={...from};CAM={from,to,t0:performance.now(),w:o?11:6.5,z:o?.95:1}}
@@ -1208,8 +1216,19 @@ function ghostSheet(){const r=cur(),g=GHC||ghostRound();if(!r||!g)return;const t
   sheet(`<div class="shead"><h2>Racing your best</h2><button class="xbtn" data-x aria-label="Close">${IC.x}</button></div><p class="note" style="margin:0">Your best 18 was ${t.score} (${vsPar(t.score-t.par)}) on ${esc(fmtDate(g.date))}. Its shots show as faint lime dots on each hole. Tap a hole to go there.</p>
   <div class="holes18" style="margin-top:10px">${Array.from({length:18},(_,i)=>{const k=i+1,G=g.holes[k],H=r.holes[k],d=H&&H.done&&G&&G.done?H.score-G.score:null;return`<button class="gcell ${d==null?"":d<0?"u":d>0?"o":""}" data-gh="${k}"><small>Hole ${k}</small><b class="num">${G&&G.done?G.score:"–"}</b><span>${d==null?"":d<0?d+" today":d>0?"+"+d+" today":"same"}</span></button>`}).join("")}</div><button class="btn g" data-x>Close</button>`)}
 const WIND={k:null,d:null,t:0};let WREL=null,PLX=null;
-async function getWind(){if(Date.now()-WIND.t<6e5)return;WIND.t=Date.now();try{const j=await(await fetch("https://api.open-meteo.com/v1/forecast?latitude=-34.13&longitude=18.43&current=wind_speed_10m,wind_direction_10m&wind_speed_unit=kmh")).json();if(j&&j.current&&j.current.wind_speed_10m!=null){WIND.k=j.current.wind_speed_10m;WIND.d=j.current.wind_direction_10m;if(cur()&&U.tab==="play"&&$("panel"))renderPanel()}}catch(e){WIND.t=Date.now()-5e5}}
+try{const m=JSON.parse(localStorage.getItem("clovelly-wind")||"null");if(m&&Date.now()-m.t<144e5){WIND.k=m.k;WIND.d=m.d;WIND.man=m.t}}catch(e){}
+async function getWind(){if(WIND.man&&Date.now()-WIND.man<144e5)return;WIND.man=0;if(Date.now()-WIND.t<6e5)return;WIND.t=Date.now();try{const j=await(await fetch("https://api.open-meteo.com/v1/forecast?latitude=-34.13&longitude=18.43&current=wind_speed_10m,wind_direction_10m&wind_speed_unit=kmh")).json();if(j&&j.current&&j.current.wind_speed_10m!=null){WIND.fk=j.current.wind_speed_10m;WIND.fd=j.current.wind_direction_10m;WIND.k=j.current.wind_speed_10m;WIND.d=j.current.wind_direction_10m;if(cur()&&U.tab==="play"&&$("panel"))renderPanel()}}catch(e){WIND.t=Date.now()-5e5}}
 function windRel(f){if(WIND.k==null)return null;const hb=Math.atan2(f.u[0],f.u[1])*180/Math.PI;return((WIND.d+180-hb)%360+360)%360}
+
+const WOPT=[[135,"Into, from the left"],[180,"Straight into you"],[225,"Into, from the right"],[90,"Left to right"],null,[270,"Right to left"],[45,"Behind, from the left"],[0,"Straight behind you"],[315,"Behind, from the right"]];
+const WSPD=[[0,"Calm"],[10,"Light"],[20,"Breezy"],[30,"Strong"],[45,"Howling"]];
+function windSheet(){const r=cur(),f=frame(r.hole,r.tee),rel=windRel(f),k=WIND.k==null?0:WIND.k,sp=WSPD.reduce((a,b)=>Math.abs(b[0]-k)<Math.abs(a[0]-k)?b:a)[0];
+  const pick=rel==null?null:WOPT.filter(Boolean).reduce((a,b)=>{const d=x=>Math.min(Math.abs(x-rel),360-Math.abs(x-rel));return d(b[0])<d(a[0])?b:a})[0];
+  U.wsel={rel:pick,k:sp};
+  sheet(`<h2>Which way is the wind blowing?</h2><p class="note" style="margin:0">${WIND.man?"You set this wind yourself.":WIND.k!=null?`The forecast says ${cmp(WIND.d)} ${Math.round(WIND.k)} km/h.`:"No forecast yet."} Set what you feel on hole ${r.hole}. The app turns it for every other hole.</p>
+  <div class="wgrid">${WOPT.map(o=>o?`<button data-wrel="${o[0]}" class="${o[0]===pick?"sel":""}" aria-label="${o[1]}"><svg viewBox="0 0 24 24" style="transform:rotate(${o[0]}deg)"><path d="M12 20V5M6.5 10.5L12 5l5.5 5.5"/></svg><small>${o[1]}</small></button>`:`<div class="wme" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 21V4l8 3.5L9 11"/></svg><small>Pin this way</small></div>`).join("")}</div>
+  <div class="seg wspd">${WSPD.map(([v,n])=>`<button data-wspd="${v}" class="${v===sp?"sel":""}">${n}<small>${v?v+" km/h":""}</small></button>`).join("")}</div>
+  <div class="row2">${WIND.man&&WIND.fk!=null||WIND.man?`<button class="btn g" data-wreset>Use the forecast</button>`:`<button class="btn g" data-x>Back</button>`}<button class="btn y" data-wsave>Save wind</button></div>`)}
 function windArrow(){const w=document.querySelector("#dbox .wnd");if(w&&WREL!=null&&V)w.style.transform=`rotate(${WREL+V.rot*180/Math.PI}deg)`}
 function playsLike(rem,f){const rel=windRel(f);if(rel==null||rem<60)return null;const c=Math.cos(rel*Math.PI/180),head=-WIND.k*c/1.609,cross=WIND.k*Math.sin(rel*Math.PI/180);return{m:Math.round(rem*(1+(head>0?.01:.005)*head)),head,cross,k:Math.round(WIND.k)}}
 function windTip(P){if(!P||P.k<6)return"";if(Math.abs(P.head)*1.609<P.k*.4)return` ${Math.abs(P.cross)>=8?`${P.k} km/h wind ${P.cross>0?"left to right":"right to left"}, so aim a touch ${P.cross>0?"left":"right"}.`:""}`;return P.head>0?` Into a ${P.k} km/h wind it plays like <b>${P.m} m</b>.`:` Downwind (${P.k} km/h) it plays like <b>${P.m} m</b>.`}
@@ -1313,6 +1332,11 @@ document.addEventListener("click",e=>{
   if(d.club&&U.chg&&U.club){U.club=d.club;U.chg=false;sheet("");render();return}
   if(d.club){U.club=d.club;const m=me();U.from=m||ballPos(r,h);if(m&&!H.shots.length&&dist(m,{x:0,y:0})>60)U.from={x:0,y:0};sheet("");render();return}
   if(has("record")){U.chg=false;clubSheet();return}
+  if(has("windset")){windSheet();return}
+  if(has("wrel")){U.wsel.rel=+d.wrel;document.querySelectorAll("[data-wrel]").forEach(x=>x.classList.toggle("sel",x===b));return}
+  if(has("wspd")){U.wsel.k=+d.wspd;document.querySelectorAll("[data-wspd]").forEach(x=>x.classList.toggle("sel",x===b));return}
+  if(has("wsave")){const f=frame(r.hole,r.tee),hb=Math.atan2(f.u[0],f.u[1])*180/Math.PI,rel=U.wsel.rel==null?0:U.wsel.rel;WIND.k=U.wsel.k;WIND.d=((rel+hb+180)%360+360)%360;WIND.man=Date.now();try{localStorage.setItem("clovelly-wind",JSON.stringify({k:WIND.k,d:WIND.d,t:WIND.man}))}catch(e){}sheet("");render();return}
+  if(has("wreset")){WIND.man=0;WIND.t=0;try{localStorage.removeItem("clovelly-wind")}catch(e){}sheet("");getWind();render();return}
   if(has("chgclub")){U.chg=true;clubSheet();return}
   if(has("mini")){U.mini=!U.mini;try{localStorage.setItem("clovelly-mini",U.mini?"1":"0")}catch(e){};renderPanel();const o={...V};fitView();camFrom(o);draw();return}
   if(has("unit")){S.unit=S.unit==="yd"?"m":"yd";persistSettings();renderPanel();return}
