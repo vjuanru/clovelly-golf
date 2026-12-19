@@ -556,6 +556,7 @@ html.no-t .hz-t,html.no-w .hz-w,html.no-b .hz-b,html.no-r .rings{display:none}
 .yourcourse .key{display:flex;flex-wrap:wrap}
 .startbox{gap:8px!important;padding:12px!important}
 @media (prefers-reduced-motion:reduce){.wsun,.wdrop,.rstrip i{animation:none}}
+.clubln{display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap}.chgclub{min-height:0!important;font:700 13px/1 Urbanist,sans-serif!important;color:#0d130f;background:#D0F500;border:0;border-radius:999px;padding:7px 12px!important}
 </style>
 </head>
 <body>
@@ -777,13 +778,13 @@ function renderPanel(){
     html=`<div class="prow">${who}<div class="pmain"><b class="num big2">${H.score}</b> ${esc(NAMES[d]||vsPar(d))} · ${H.putts??"–"} putts</div></div>
     <div class="row3"><button class="btn g" data-score>Edit</button><button class="btn g" data-redo>Redo</button><button class="btn y" data-next>${nextHole(r)?"Next hole":"Finish"}</button></div>`;
   }else if(U.pend){const hit=Math.round(dist(bp,U.pend)),left=Math.round(dist(U.pend,f.pin));
-    html=`<div class="prow"><div class="pmain"><b class="num big2">${hit} m</b> ${esc(clubName(U.club))}<br><span class="pm">${left} m left · tap again to move it</span></div></div>
+    html=`<div class="prow"><div class="pmain"><span class="clubln"><b class="num big2">${hit} m</b> ${esc(clubName(U.club))}<button class="chgclub" data-chgclub aria-label="Change club">Change club</button></span><span class="pm">${left} m left · tap again to move it</span></div></div>
     <div class="fine"><button data-adj="-3" aria-label="3 metres further from the pin">−</button><input id="left" type="number" inputmode="numeric" value="${left}" aria-label="Metres left to pin"><button data-adj="3" aria-label="3 metres closer to the pin">+</button></div>
     <div class="row2"><button class="btn g" data-cancel>Cancel</button><button class="btn y" data-placed>That's it</button></div>`;
   }else{const isTee=bp.x===0&&bp.y===0;PLX=playsLike(rem,f);const rec=recommend(PLX?PLX.m:rem,isTee,par);
     const mp=me();
     if(U.club){const sofar=mp?Math.round(dist(U.from||bp,mp)):null;
-      html=`<div class="prow"><div class="pmain"><span class="chip live"><i></i>Recording</span><br><b class="num big2">${esc(clubName(U.club))}</b><br><span class="pm">${mp?`Recording · ${sofar} m so far. Walk to your ball.`:"At your ball, type how far you are from the green (from your GPS app or a marker). Or tap the map."}</span></div></div>
+      html=`<div class="prow"><div class="pmain"><span class="chip live"><i></i>Recording</span><br><span class="clubln"><b class="num big2">${esc(clubName(U.club))}</b><button class="chgclub" data-chgclub aria-label="Change club">Change club</button></span><br><span class="pm">${mp?`Recording · ${sofar} m so far. Walk to your ball.`:"At your ball, type how far you are from the green (from your GPS app or a marker). Or tap the map."}</span></div></div>
       ${mp?`<button class="btn y" data-recnext>I'm at my ball · record next shot</button><div class="row2"><button class="btn g" data-atgreen>It's on the green</button><button class="btn g" data-stoprec>Cancel</button></div>`:`
       <div class="place"><input id="togreen" type="number" inputmode="decimal" placeholder="Distance to green" value="${esc(U.tg||"")}" aria-label="Distance to the middle of the green"><button data-unit aria-label="Switch metres or yards">${S.unit==="yd"?"yds":"m"}</button></div>
       <div class="seg">${[["L","Left"],["C","Middle"],["R","Right"]].map(([k,n])=>`<button data-side="${k}" class="${(U.side||"C")===k?"sel":""}">${n}</button>`).join("")}</div>
@@ -1250,7 +1251,7 @@ function lieSheet(){const r=cur(),f=frame(r.hole,r.tee),g=guessLie(f,U.pend);
   <label class="chk"><input type="checkbox" id="mis"> Mishit, leave it out of my club distances</label>
   <button class="btn g" data-x>Back</button>`)}
 function clubSheet(){const r=cur(),h=r.hole,f=frame(h,r.tee),bp=me()||ballPos(r,h),rem=dist(bp,f.pin),st=clubStats(),rec=recommend(rem,!hs(r,h).shots.length,HOLES[h-1][0]);
-  sheet(`<h2>Which club?</h2><p class="note" style="margin:0">${Math.round(rem)} m to the pin.${rec?" Suggested: "+esc(clubName(rec.id))+".":""}</p>
+  sheet(`<h2>${U.chg?"Change club":"Which club?"}</h2><p class="note" style="margin:0">${Math.round(rem)} m to the pin.${rec?" Suggested: "+esc(clubName(rec.id))+".":""}</p>
   <div class="clubs">${CLUBS.filter(c=>S.bag.includes(c[0])).map(c=>`<button data-club="${c[0]}" class="${rec&&rec.id===c[0]?"rec":""}">${c[0]}<small>${st[c[0]].est}${st[c[0]].learned?"":"?"} m</small></button>`).join("")}</div>
   <button class="btn g" data-x>Back</button>`)}
 function placeBy(m,side){const r=cur(),f=frame(r.hole,r.tee),Sm=samples(f),pin=f.pin;let i=Sm.length-1;while(i>0&&dist(Sm[i],pin)<m)i--;
@@ -1309,8 +1310,10 @@ document.addEventListener("click",e=>{
   if(d.adj){const i=$("left");setLeft(Math.max(0,(+i.value||0)-(+d.adj)));return}
   if(!r)return;const h=r.hole,H=hs(r,h);
   if(d.go){U.dir=(+d.go===h%18+1)?1:-1;r.hole=+d.go;U.club=null;U.pend=null;persistRound(r.id);render();return}
+  if(d.club&&U.chg&&U.club){U.club=d.club;U.chg=false;sheet("");render();return}
   if(d.club){U.club=d.club;const m=me();U.from=m||ballPos(r,h);if(m&&!H.shots.length&&dist(m,{x:0,y:0})>60)U.from={x:0,y:0};sheet("");render();return}
-  if(has("record")){clubSheet();return}
+  if(has("record")){U.chg=false;clubSheet();return}
+  if(has("chgclub")){U.chg=true;clubSheet();return}
   if(has("mini")){U.mini=!U.mini;try{localStorage.setItem("clovelly-mini",U.mini?"1":"0")}catch(e){};renderPanel();const o={...V};fitView();camFrom(o);draw();return}
   if(has("unit")){S.unit=S.unit==="yd"?"m":"yd";persistSettings();renderPanel();return}
   if(d.side){U.side=d.side;renderPanel();return}
@@ -1335,7 +1338,7 @@ document.addEventListener("click",e=>{
   if(has("sp")){draft.putts=+d.sp;scoreSheet();return}
   if(d.sc){draft.score=Math.max(1,draft.score+ +d.sc);scoreSheet();return}
   if(has("save")){H.score=draft.score;H.putts=draft.putts;H.done=true;persistRound(r.id);sheet("");render();const dd=H.score-HOLES[h-1][0];if(dd<=-1){burst();toast((NAMES[dd]||"Under par")+" on "+h+"!")}else if(dd===0)toast("Par on "+h+". Nicely done.");checkAch();return}
-  if(has("undo")){H.shots.pop();persistRound(r.id);render();return}
+  if(has("undo")){if(U.club||U.pend){U.club=null;U.from=null;U.pend=null;U.chg=false;render();return}H.shots.pop();persistRound(r.id);render();return}
   if(has("redo")){r.holes[h]={shots:[],putts:null,score:null,done:false};persistRound(r.id);render();return}
   if(has("next")){const n=nextHole(r);if(n){U.dir=1;r.hole=n;persistRound(r.id);render();scrollTo(0,0)}else finishRound();return}
   if(has("card")){sheet(`<h2>Scorecard</h2>${cardGrid(r)}<div id="mates">${matesBox(r)}</div><button class="btn g" data-x>Close</button>`);return}
